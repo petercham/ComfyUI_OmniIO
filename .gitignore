@@ -18,3 +18,6 @@ data/*.json
 
 # Embedded third-party git repository metadata (zhenghe/omni -> OmniTools)
 zhenghe/omni/.git/
+
+# WorkBuddy workspace metadata
+.workbuddy/
