@@ -1,0 +1,1159 @@
+{
+  "_metadata": {
+    "schema_version": "1.3",
+    "generator": {
+      "name": "编解码器能力字典生成器",
+      "version": "v3.6.2",
+      "source_hash": "d649fe97e62abb9c"
+    },
+    "environment_hash": "23490772e2e55e50",
+    "environment": {
+      "system": {
+        "name": "Windows",
+        "release": "11",
+        "machine": "AMD64"
+      },
+      "hardware": {
+        "cpu_arch": "amd64",
+        "gpu_backends": [
+          "aac_mf",
+          "ac3_mf",
+          "av1_cuvid",
+          "av1_nvenc",
+          "h264_cuvid",
+          "h264_mf",
+          "h264_nvenc",
+          "hevc_cuvid",
+          "hevc_mf",
+          "hevc_nvenc",
+          "mjpeg_cuvid",
+          "mp3_mf",
+          "mpeg1_cuvid",
+          "mpeg2_cuvid",
+          "mpeg4_cuvid",
+          "vc1_cuvid",
+          "vp8_cuvid",
+          "vp9_cuvid"
+        ]
+      },
+      "dependencies": {
+        "python": "3.12.10 (MSC v.1943 64 bit (AMD64))",
+        "ffmpeg": "7.0-full_build-www.gyan.dev",
+        "pyav": "14.4.0"
+      }
+    },
+    "generated_at": "2026-01-01T21:16:14.367031",
+    "data_hash": "89b46ef61860dd8e",
+    "counter": {
+      "total_families": 55,
+      "video": 31,
+      "audio": 22,
+      "subtitle": 2
+    }
+  },
+  "raw": {
+    "type": "video",
+    "primary_id": 13,
+    "encoder": [
+      "r210",
+      "rawvideo",
+      "v210",
+      "v308",
+      "v408",
+      "v410",
+      "y41p",
+      "yuv4"
+    ],
+    "decoder": [
+      "012v",
+      "avui",
+      "frwu",
+      "m101",
+      "r210",
+      "rawvideo",
+      "v210",
+      "v210x",
+      "v308",
+      "v408",
+      "v410",
+      "y41p",
+      "yuv4"
+    ],
+    "codec_ids": [
+      13,
+      125,
+      127,
+      130,
+      133,
+      156,
+      197,
+      199,
+      200,
+      202,
+      203,
+      204,
+      214
+    ]
+  },
+  "8svx": {
+    "type": "audio",
+    "primary_id": 86070,
+    "encoder": [],
+    "decoder": [
+      "8svx_exp",
+      "8svx_fib"
+    ],
+    "codec_ids": [
+      86070,
+      86071
+    ]
+  },
+  "a64m": {
+    "type": "video",
+    "primary_id": 142,
+    "encoder": [
+      "a64multi",
+      "a64multi5"
+    ],
+    "decoder": [],
+    "codec_ids": [
+      142,
+      143
+    ]
+  },
+  "aac": {
+    "type": "audio",
+    "primary_id": 86018,
+    "encoder": [
+      "aac",
+      "aac_mf"
+    ],
+    "decoder": [
+      "aac",
+      "aac_fixed",
+      "aac_latm"
+    ],
+    "codec_ids": [
+      86018,
+      86065
+    ]
+  },
+  "rle": {
+    "type": "video",
+    "primary_id": 45,
+    "encoder": [
+      "msrle",
+      "qtrle"
+    ],
+    "decoder": [
+      "aasc",
+      "msrle",
+      "qtrle",
+      "sgirle"
+    ],
+    "codec_ids": [
+      45,
+      55,
+      74,
+      181
+    ]
+  },
+  "ac3": {
+    "type": "audio",
+    "ffmpeg_id": 86019,
+    "encoder": [
+      "ac3",
+      "ac3_fixed",
+      "ac3_mf"
+    ],
+    "decoder": [
+      "ac3",
+      "ac3_fixed"
+    ]
+  },
+  "adpcm_x": {
+    "type": "audio",
+    "primary_id": 69638,
+    "encoder": [
+      "adpcm_adx",
+      "adpcm_argo",
+      "adpcm_ms",
+      "adpcm_swf",
+      "adpcm_yamaha",
+      "g722",
+      "g726",
+      "g726le"
+    ],
+    "decoder": [
+      "adpcm_4xm",
+      "adpcm_adx",
+      "adpcm_afc",
+      "adpcm_agm",
+      "adpcm_aica",
+      "adpcm_argo",
+      "adpcm_ct",
+      "adpcm_dtk",
+      "adpcm_ms",
+      "adpcm_mtaf",
+      "adpcm_psx",
+      "adpcm_sbpro_2",
+      "adpcm_sbpro_3",
+      "adpcm_sbpro_4",
+      "adpcm_swf",
+      "adpcm_thp",
+      "adpcm_thp_le",
+      "adpcm_vima",
+      "adpcm_xa",
+      "adpcm_xmd",
+      "adpcm_yamaha",
+      "adpcm_zork",
+      "g722",
+      "g726",
+      "g726le"
+    ],
+    "codec_ids": [
+      69638,
+      69639,
+      69640,
+      69641,
+      69643,
+      69644,
+      69645,
+      69646,
+      69647,
+      69648,
+      69649,
+      69650,
+      69660,
+      69662,
+      69663,
+      69665,
+      69667,
+      69668,
+      69669,
+      69670,
+      69672,
+      69673,
+      69674,
+      69676,
+      69683
+    ]
+  },
+  "adpcm_ea": {
+    "type": "audio",
+    "primary_id": 69642,
+    "encoder": [],
+    "decoder": [
+      "adpcm_ea",
+      "adpcm_ea_maxis_xa",
+      "adpcm_ea_r1",
+      "adpcm_ea_r2",
+      "adpcm_ea_r3",
+      "adpcm_ea_xas"
+    ],
+    "codec_ids": [
+      69642,
+      69652,
+      69653,
+      69654,
+      69657,
+      69658
+    ]
+  },
+  "adpcm_ima": {
+    "type": "audio",
+    "primary_id": 69632,
+    "encoder": [
+      "adpcm_ima_alp",
+      "adpcm_ima_amv",
+      "adpcm_ima_apm",
+      "adpcm_ima_qt",
+      "adpcm_ima_ssi",
+      "adpcm_ima_wav",
+      "adpcm_ima_ws"
+    ],
+    "decoder": [
+      "adpcm_ima_acorn",
+      "adpcm_ima_alp",
+      "adpcm_ima_amv",
+      "adpcm_ima_apc",
+      "adpcm_ima_apm",
+      "adpcm_ima_cunning",
+      "adpcm_ima_dat4",
+      "adpcm_ima_dk3",
+      "adpcm_ima_dk4",
+      "adpcm_ima_ea_eacs",
+      "adpcm_ima_ea_sead",
+      "adpcm_ima_iss",
+      "adpcm_ima_moflex",
+      "adpcm_ima_mtf",
+      "adpcm_ima_oki",
+      "adpcm_ima_qt",
+      "adpcm_ima_rad",
+      "adpcm_ima_smjpeg",
+      "adpcm_ima_ssi",
+      "adpcm_ima_wav",
+      "adpcm_ima_ws"
+    ],
+    "codec_ids": [
+      69632,
+      69633,
+      69634,
+      69635,
+      69636,
+      69637,
+      69651,
+      69655,
+      69656,
+      69659,
+      69661,
+      69664,
+      69666,
+      69671,
+      69675,
+      69677,
+      69678,
+      69679,
+      69680,
+      69681,
+      69682
+    ]
+  },
+  "pix": {
+    "type": "video",
+    "primary_id": 175,
+    "encoder": [
+      "alias_pix"
+    ],
+    "decoder": [
+      "alias_pix",
+      "brender_pix"
+    ],
+    "codec_ids": [
+      175,
+      176
+    ]
+  },
+  "amr": {
+    "type": "audio",
+    "primary_id": 73728,
+    "encoder": [
+      "libopencore_amrnb"
+    ],
+    "decoder": [
+      "amrnb",
+      "amrwb",
+      "libopencore_amrnb",
+      "libopencore_amrwb"
+    ],
+    "codec_ids": [
+      73728,
+      73729
+    ]
+  },
+  "ass": {
+    "type": "subtitle",
+    "ffmpeg_id": 94230,
+    "encoder": [
+      "ass",
+      "ssa"
+    ],
+    "decoder": [
+      "ass",
+      "ssa"
+    ]
+  },
+  "av1": {
+    "type": "video",
+    "ffmpeg_id": 225,
+    "encoder": [
+      "av1",
+      "av1_nvenc",
+      "libaom-av1",
+      "libsvtav1"
+    ],
+    "decoder": [
+      "av1",
+      "av1_cuvid",
+      "libaom-av1",
+      "libdav1d"
+    ]
+  },
+  "interplayvideo": {
+    "type": "video",
+    "primary_id": 39,
+    "encoder": [],
+    "decoder": [
+      "c93",
+      "interplayvideo"
+    ],
+    "codec_ids": [
+      39,
+      102
+    ]
+  },
+  "screen": {
+    "type": "video",
+    "primary_id": 56,
+    "encoder": [
+      "flashsv",
+      "flashsv2"
+    ],
+    "decoder": [
+      "camtasia",
+      "flashsv",
+      "flashsv2",
+      "fmvc",
+      "lscr",
+      "msa1",
+      "mts2",
+      "mwsc",
+      "rasc",
+      "rscc",
+      "scpr",
+      "screenpresso",
+      "srgc",
+      "tscc2",
+      "vmnc"
+    ],
+    "codec_ids": [
+      56,
+      86,
+      89,
+      131,
+      162,
+      163,
+      164,
+      190,
+      191,
+      221,
+      222,
+      228,
+      234,
+      236,
+      240
+    ]
+  },
+  "dpcm": {
+    "type": "audio",
+    "primary_id": 81920,
+    "encoder": [
+      "roq_dpcm"
+    ],
+    "decoder": [
+      "cbd2_dpcm",
+      "derf_dpcm",
+      "gremlin_dpcm",
+      "interplay_dpcm",
+      "roq_dpcm",
+      "sdx2_dpcm",
+      "sol_dpcm",
+      "wady_dpcm",
+      "xan_dpcm"
+    ],
+    "codec_ids": [
+      81920,
+      81921,
+      81922,
+      81923,
+      81924,
+      81925,
+      81926,
+      81927,
+      81928
+    ]
+  },
+  "reala": {
+    "type": "audio",
+    "primary_id": 77824,
+    "encoder": [
+      "real_144"
+    ],
+    "decoder": [
+      "cook",
+      "ralf",
+      "real_144",
+      "real_288",
+      "sipr"
+    ],
+    "codec_ids": [
+      77824,
+      77825,
+      86036,
+      86057,
+      86073
+    ]
+  },
+  "vc": {
+    "type": "video",
+    "primary_id": 70,
+    "encoder": [
+      "dirac",
+      "vc2"
+    ],
+    "decoder": [
+      "dirac",
+      "vc1",
+      "vc1_cuvid",
+      "vc1image"
+    ],
+    "codec_ids": [
+      70,
+      116,
+      151
+    ]
+  },
+  "dsd": {
+    "type": "audio",
+    "primary_id": 86089,
+    "encoder": [],
+    "decoder": [
+      "dsd_lsbf",
+      "dsd_lsbf_planar",
+      "dsd_msbf",
+      "dsd_msbf_planar"
+    ],
+    "codec_ids": [
+      86089,
+      86090,
+      86091,
+      86092
+    ]
+  },
+  "ffv": {
+    "type": "video",
+    "primary_id": 33,
+    "encoder": [
+      "ffv1",
+      "ffvhuff"
+    ],
+    "decoder": [
+      "ffv1",
+      "ffvhuff"
+    ],
+    "codec_ids": [
+      33,
+      67
+    ]
+  },
+  "h264": {
+    "type": "video",
+    "ffmpeg_id": 27,
+    "encoder": [
+      "h264",
+      "h264_mf",
+      "h264_nvenc",
+      "libx264",
+      "libx264rgb"
+    ],
+    "decoder": [
+      "h264",
+      "h264_cuvid"
+    ]
+  },
+  "hevc": {
+    "type": "video",
+    "ffmpeg_id": 173,
+    "encoder": [
+      "hevc",
+      "hevc_d3d12va",
+      "hevc_mf",
+      "hevc_nvenc"
+    ],
+    "decoder": [
+      "hevc",
+      "hevc_cuvid"
+    ]
+  },
+  "indeo": {
+    "type": "video",
+    "primary_id": 28,
+    "encoder": [],
+    "decoder": [
+      "indeo2",
+      "indeo3",
+      "indeo4",
+      "indeo5"
+    ],
+    "codec_ids": [
+      28,
+      75,
+      111,
+      112
+    ]
+  },
+  "mp3": {
+    "type": "audio",
+    "primary_id": 86017,
+    "encoder": [
+      "mp3",
+      "libmp3lame",
+      "mp3_mf"
+    ],
+    "decoder": [
+      "mp3",
+      "mp3adu",
+      "mp3adufloat",
+      "mp3float",
+      "mp3on4",
+      "mp3on4float"
+    ],
+    "codec_ids": [
+      86017,
+      86029,
+      86030
+    ]
+  },
+  "opus": {
+    "type": "audio",
+    "ffmpeg_id": 86076,
+    "encoder": [
+      "opus",
+      "libopus"
+    ],
+    "decoder": [
+      "opus",
+      "libopus"
+    ]
+  },
+  "speex": {
+    "type": "audio",
+    "ffmpeg_id": 86051,
+    "encoder": [
+      "speex",
+      "libspeex"
+    ],
+    "decoder": [
+      "speex",
+      "libspeex"
+    ]
+  },
+  "mpx": {
+    "type": "audio",
+    "primary_id": 86016,
+    "encoder": [
+      "libtwolame",
+      "mp2",
+      "mp2fixed"
+    ],
+    "decoder": [
+      "mp1",
+      "mp1float",
+      "mp2",
+      "mp2float"
+    ],
+    "codec_ids": [
+      86016,
+      86058
+    ]
+  },
+  "vorbis": {
+    "type": "audio",
+    "ffmpeg_id": 86021,
+    "encoder": [
+      "vorbis",
+      "libvorbis"
+    ],
+    "decoder": [
+      "vorbis",
+      "libvorbis"
+    ]
+  },
+  "vp8": {
+    "type": "video",
+    "ffmpeg_id": 139,
+    "encoder": [
+      "vp8",
+      "libvpx"
+    ],
+    "decoder": [
+      "vp8",
+      "libvpx",
+      "vp8_cuvid"
+    ]
+  },
+  "vp9": {
+    "type": "video",
+    "ffmpeg_id": 167,
+    "encoder": [
+      "vp9",
+      "libvpx-vp9"
+    ],
+    "decoder": [
+      "vp9",
+      "libvpx-vp9",
+      "vp9_cuvid"
+    ]
+  },
+  "webp": {
+    "type": "video",
+    "ffmpeg_id": 171,
+    "encoder": [
+      "webp",
+      "libwebp",
+      "libwebp_anim"
+    ],
+    "decoder": [
+      "webp"
+    ]
+  },
+  "mace": {
+    "type": "audio",
+    "primary_id": 86025,
+    "encoder": [],
+    "decoder": [
+      "mace3",
+      "mace6"
+    ],
+    "codec_ids": [
+      86025,
+      86026
+    ]
+  },
+  "mjpeg": {
+    "type": "video",
+    "ffmpeg_id": 7,
+    "encoder": [
+      "mjpeg"
+    ],
+    "decoder": [
+      "mjpeg",
+      "mjpeg_cuvid"
+    ]
+  },
+  "mpeg1video": {
+    "type": "video",
+    "ffmpeg_id": 1,
+    "encoder": [
+      "mpeg1video"
+    ],
+    "decoder": [
+      "mpeg1_cuvid",
+      "mpeg1video"
+    ]
+  },
+  "mpeg2video": {
+    "type": "video",
+    "ffmpeg_id": 2,
+    "encoder": [
+      "mpeg2video"
+    ],
+    "decoder": [
+      "mpeg2_cuvid",
+      "mpeg2video",
+      "mpegvideo"
+    ]
+  },
+  "mpeg4": {
+    "type": "video",
+    "ffmpeg_id": 12,
+    "encoder": [
+      "mpeg4"
+    ],
+    "decoder": [
+      "mpeg4",
+      "mpeg4_cuvid"
+    ]
+  },
+  "msm": {
+    "type": "video",
+    "primary_id": 14,
+    "encoder": [
+      "msmpeg4",
+      "msmpeg4v2"
+    ],
+    "decoder": [
+      "msmpeg4",
+      "msmpeg4v1",
+      "msmpeg4v2"
+    ],
+    "codec_ids": [
+      14,
+      15,
+      16
+    ]
+  },
+  "mv": {
+    "type": "video",
+    "primary_id": 243,
+    "encoder": [],
+    "decoder": [
+      "mv30",
+      "mvdv",
+      "mvha"
+    ],
+    "codec_ids": [
+      243,
+      244,
+      246
+    ]
+  },
+  "mvc": {
+    "type": "video",
+    "primary_id": 182,
+    "encoder": [],
+    "decoder": [
+      "mvc1",
+      "mvc2"
+    ],
+    "codec_ids": [
+      182,
+      183
+    ]
+  },
+  "pxm": {
+    "type": "video",
+    "primary_id": 62,
+    "encoder": [
+      "pam",
+      "pbm",
+      "pfm",
+      "pgm",
+      "pgmyuv",
+      "phm",
+      "ppm"
+    ],
+    "decoder": [
+      "pam",
+      "pbm",
+      "pfm",
+      "pgm",
+      "pgmyuv",
+      "phm",
+      "ppm"
+    ],
+    "codec_ids": [
+      62,
+      63,
+      64,
+      65,
+      66,
+      248,
+      260
+    ]
+  },
+  "pcm_x": {
+    "type": "audio",
+    "primary_id": 65542,
+    "encoder": [
+      "pcm_alaw",
+      "pcm_bluray",
+      "pcm_dvd",
+      "pcm_mulaw",
+      "pcm_vidc"
+    ],
+    "decoder": [
+      "pcm_alaw",
+      "pcm_bluray",
+      "pcm_dvd",
+      "pcm_lxf",
+      "pcm_mulaw",
+      "pcm_vidc"
+    ],
+    "codec_ids": [
+      65542,
+      65543,
+      65555,
+      65560,
+      65561,
+      65571
+    ]
+  },
+  "pcm_f": {
+    "type": "audio",
+    "primary_id": 65556,
+    "encoder": [
+      "pcm_f32be",
+      "pcm_f32le",
+      "pcm_f64be",
+      "pcm_f64le"
+    ],
+    "decoder": [
+      "pcm_f16le",
+      "pcm_f24le",
+      "pcm_f32be",
+      "pcm_f32le",
+      "pcm_f64be",
+      "pcm_f64le"
+    ],
+    "codec_ids": [
+      65556,
+      65557,
+      65558,
+      65559,
+      65569,
+      65570
+    ]
+  },
+  "pcm_s": {
+    "type": "audio",
+    "primary_id": 65536,
+    "encoder": [
+      "pcm_s16be",
+      "pcm_s16be_planar",
+      "pcm_s16le",
+      "pcm_s16le_planar",
+      "pcm_s24be",
+      "pcm_s24daud",
+      "pcm_s24le",
+      "pcm_s24le_planar",
+      "pcm_s32be",
+      "pcm_s32le",
+      "pcm_s32le_planar",
+      "pcm_s64be",
+      "pcm_s64le",
+      "pcm_s8",
+      "pcm_s8_planar"
+    ],
+    "decoder": [
+      "pcm_s16be",
+      "pcm_s16be_planar",
+      "pcm_s16le",
+      "pcm_s16le_planar",
+      "pcm_s24be",
+      "pcm_s24daud",
+      "pcm_s24le",
+      "pcm_s24le_planar",
+      "pcm_s32be",
+      "pcm_s32le",
+      "pcm_s32le_planar",
+      "pcm_s64be",
+      "pcm_s64le",
+      "pcm_s8",
+      "pcm_s8_planar",
+      "pcm_sga"
+    ],
+    "codec_ids": [
+      65536,
+      65537,
+      65540,
+      65544,
+      65545,
+      65548,
+      65549,
+      65552,
+      65554,
+      65563,
+      65564,
+      65565,
+      65566,
+      65567,
+      65568,
+      65572
+    ]
+  },
+  "pcm_u": {
+    "type": "audio",
+    "primary_id": 65538,
+    "encoder": [
+      "pcm_u16be",
+      "pcm_u16le",
+      "pcm_u24be",
+      "pcm_u24le",
+      "pcm_u32be",
+      "pcm_u32le",
+      "pcm_u8"
+    ],
+    "decoder": [
+      "pcm_u16be",
+      "pcm_u16le",
+      "pcm_u24be",
+      "pcm_u24le",
+      "pcm_u32be",
+      "pcm_u32le",
+      "pcm_u8"
+    ],
+    "codec_ids": [
+      65538,
+      65539,
+      65541,
+      65546,
+      65547,
+      65550,
+      65551
+    ]
+  },
+  "prores": {
+    "type": "video",
+    "ffmpeg_id": 147,
+    "encoder": [
+      "prores",
+      "prores_aw",
+      "prores_ks"
+    ],
+    "decoder": [
+      "prores"
+    ]
+  },
+  "realv": {
+    "type": "video",
+    "primary_id": 5,
+    "encoder": [
+      "rv10",
+      "rv20"
+    ],
+    "decoder": [
+      "rv10",
+      "rv20",
+      "rv30",
+      "rv40"
+    ],
+    "codec_ids": [
+      5,
+      6,
+      68,
+      69
+    ]
+  },
+  "subrip": {
+    "type": "subtitle",
+    "ffmpeg_id": 94225,
+    "encoder": [
+      "srt",
+      "subrip"
+    ],
+    "decoder": [
+      "srt",
+      "subrip"
+    ]
+  },
+  "svq": {
+    "type": "video",
+    "primary_id": 22,
+    "encoder": [
+      "svq1"
+    ],
+    "decoder": [
+      "svq1",
+      "svq3"
+    ],
+    "codec_ids": [
+      22,
+      23
+    ]
+  },
+  "targa": {
+    "type": "video",
+    "primary_id": 93,
+    "encoder": [
+      "targa"
+    ],
+    "decoder": [
+      "targa",
+      "targa_y216"
+    ],
+    "codec_ids": [
+      93,
+      201
+    ]
+  },
+  "tmo": {
+    "type": "video",
+    "primary_id": 51,
+    "encoder": [],
+    "decoder": [
+      "truemotion1",
+      "truemotion2",
+      "truemotion2rt"
+    ],
+    "codec_ids": [
+      51,
+      77,
+      213
+    ]
+  },
+  "internal": {
+    "type": "video",
+    "primary_id": 135169,
+    "encoder": [
+      "vnull",
+      "wrapped_avframe"
+    ],
+    "decoder": [
+      "vnull",
+      "wrapped_avframe"
+    ],
+    "codec_ids": [
+      135169,
+      135170
+    ]
+  },
+  "vpx": {
+    "type": "video",
+    "primary_id": 29,
+    "encoder": [],
+    "decoder": [
+      "vp3",
+      "vp4",
+      "vp5",
+      "vp6",
+      "vp6a",
+      "vp6f",
+      "vp7"
+    ],
+    "codec_ids": [
+      29,
+      90,
+      91,
+      92,
+      106,
+      179,
+      241
+    ]
+  },
+  "wma": {
+    "type": "audio",
+    "primary_id": 86023,
+    "encoder": [
+      "wmav1",
+      "wmav2"
+    ],
+    "decoder": [
+      "wmalossless",
+      "wmapro",
+      "wmav1",
+      "wmav2",
+      "wmavoice"
+    ],
+    "codec_ids": [
+      86023,
+      86024,
+      86052,
+      86053,
+      86054
+    ]
+  },
+  "wmv": {
+    "type": "video",
+    "primary_id": 17,
+    "encoder": [
+      "wmv1",
+      "wmv2"
+    ],
+    "decoder": [
+      "wmv1",
+      "wmv2",
+      "wmv3",
+      "wmv3image"
+    ],
+    "codec_ids": [
+      17,
+      18,
+      71,
+      150
+    ]
+  },
+  "xma": {
+    "type": "audio",
+    "primary_id": 86095,
+    "encoder": [],
+    "decoder": [
+      "xma1",
+      "xma2"
+    ],
+    "codec_ids": [
+      86095,
+      86096
+    ]
+  }
+}

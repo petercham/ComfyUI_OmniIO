@@ -1,0 +1,144 @@
+{
+  "version": "v2.0.0",
+  "standards": {
+    "CONSUMER": {
+      "name": "消费级",
+      "description": "适合网页、移动设备、流媒体基础质量",
+      
+      "visual": {
+        "min_resolution": { "width": 1280, "height": 720 },
+        "min_frame_rate": 30,
+        "min_bit_depth": 8,
+        "min_chroma_subsampling": "4:2:0",
+        "min_color_space": "sRGB",
+        "min_transfer_function": "gamma_2.2",
+        "min_dynamic_range": "SDR",
+        "supported_pixel_dtypes": ["uint8"]
+      },
+      
+      "audio": {
+        "min_sample_rate": 44100,
+        "min_bit_depth": 16,
+        "min_dtype": "int16",
+        "supported_sample_dtypes": ["int16"]
+      },
+      
+      "bitrate_mbps": {
+        "720p": { "min": 1.0, "typical": 2.0 },
+        "1080p": { "min": 2.0, "typical": 4.0 },
+        "4K": { "min": 8.0, "typical": 15.0 }
+      }
+    },
+    
+    "PROFESSIONAL": {
+      "name": "专业级",
+      "description": "专业制作、印刷、高质量流媒体",
+      
+      "visual": {
+        "min_resolution": { "width": 1920, "height": 1080 },
+        "min_frame_rate": 60,
+        "min_bit_depth": 10,
+        "min_chroma_subsampling": "4:2:2",
+        "min_color_space": "bt709",
+        "min_transfer_function": "gamma_2.4",
+        "min_dynamic_range": "SDR",
+        "supported_pixel_dtypes": ["uint8", "uint16"]
+      },
+      
+      "audio": {
+        "min_sample_rate": 48000,
+        "min_bit_depth": 24,
+        "min_dtype": "int24",
+        "supported_sample_dtypes": ["int16", "int24"]
+      },
+      
+      "bitrate_mbps": {
+        "1080p": { "min": 5.0, "typical": 10.0 },
+        "4K": { "min": 20.0, "typical": 35.0 },
+        "8K": { "min": 50.0, "typical": 80.0 }
+      }
+    },
+    
+    "STUDIO": {
+      "name": "工作室级",
+      "description": "录音棚、专业摄影、广播级制作 (对标Hi-Res小金标)",
+      
+      "visual": {
+        "min_resolution": { "width": 3840, "height": 2160 },
+        "min_frame_rate": 120,
+        "min_bit_depth": 16,
+        "min_chroma_subsampling": "4:4:4",
+        "min_color_space": "bt2020",
+        "min_transfer_function": "pq",
+        "min_dynamic_range": "HDR10",
+        "supported_pixel_dtypes": ["uint16"]
+      },
+      
+      "audio": {
+        "min_sample_rate": 96000,
+        "min_bit_depth": 24,
+        "min_dtype": "int24",
+        "supported_sample_dtypes": ["int24", "int32"]
+      },
+      
+      "bitrate_mbps": {
+        "4K": { "min": 60.0, "typical": 100.0 },
+        "8K": { "min": 120.0, "typical": 200.0 }
+      }
+    },
+    
+    "ARCHIVAL": {
+      "name": "存档级",
+      "description": "长期存档、博物馆数字化、科研数据",
+      
+      "visual": {
+        "min_resolution": { "width": 7680, "height": 4320 },
+        "min_frame_rate": 60,
+        "min_bit_depth": 32,
+        "min_chroma_subsampling": "RGB",
+        "min_color_space": "bt2020",
+        "min_transfer_function": "hlg",
+        "min_dynamic_range": "HDR10/HLG",
+        "supported_pixel_dtypes": ["uint16", "float32"]
+      },
+      
+      "audio": {
+        "min_sample_rate": 192000,
+        "min_bit_depth": 32,
+        "min_dtype": "float32",
+        "supported_sample_dtypes": ["int32", "float32"]
+      },
+      
+      "bitrate_mbps": {
+        "8K": { "min": 240.0, "typical": 400.0 }
+      }
+    },
+    
+    "MASTER": {
+      "name": "母带级",
+      "description": "电影母带、科学研究、极限质量",
+      
+      "visual": {
+        "min_resolution": { "width": 7680, "height": 4320 },
+        "min_frame_rate": 120,
+        "min_bit_depth": 64,
+        "min_chroma_subsampling": "RGB",
+        "min_color_space": "linear",
+        "min_transfer_function": "linear",
+        "min_dynamic_range": "HDR10+/Dolby Vision",
+        "supported_pixel_dtypes": ["float32", "float64"]
+      },
+      
+      "audio": {
+        "min_sample_rate": 384000,
+        "min_bit_depth": 64,
+        "min_dtype": "float64",
+        "supported_sample_dtypes": ["float64"]
+      },
+      
+      "bitrate_mbps": {
+        "8K": { "min": 400.0, "typical": 600.0 }
+      }
+    }
+  }
+}

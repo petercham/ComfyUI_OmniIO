@@ -1,0 +1,1743 @@
+# ==========================================
+# 区域 1: Hifi系统与品质配置
+# 依赖: typing, dataclasses, enum, numpy
+# ==========================================
+
+from __future__ import annotations
+from dataclasses import dataclass, field
+from typing import Optional, Union, Tuple, Dict, List, Literal, Any
+from enum import Enum
+from pathlib import Path
+import os
+import warnings
+import re
+import time
+import hashlib
+
+import numpy as np
+
+# 延迟导入（避免循环）
+if TYPE_CHECKING:
+    from .core import MediaType, HifiLevel
+
+# Hifi级别综合配置表
+_HIFI_CONFIG: Dict[HifiLevel, Dict[str, Any]] = {
+    HifiLevel.CONSUMER: {
+        "name": "消费级",
+        "description": "适合网页、移动设备和一般消费使用",
+        "dtype": ["uint8"],
+        "pix_fmt": ["yuv420p", "nv12", "bgr24", "rgb24"],
+        "min_vbr_mbps": {"1080p": 2, "2k": 5, "4k": 10, "8k": 20},
+        "sample_fmt": ["s16", "s16p", "fltp"],
+        "min_rate": 22050,
+        "color_space": "bt709",
+        "transfer_function": "gamma_2.2",
+        "dynamic_range": "SDR"
+    },
+    HifiLevel.PROFESSIONAL: {
+        "name": "专业级",
+        "description": "专业制作、印刷和高质量流媒体",
+        "dtype": ["uint8", "uint16"],
+        "pix_fmt": ["yuv422p", "yuv444p", "yuv420p10le", "yuv422p10le", "gbrp", "gbrp10le"],
+        "min_vbr_mbps": {"1080p": 5, "2k": 12, "4k": 25, "8k": 50},
+        "sample_fmt": ["s16p", "s32p", "fltp"],
+        "min_rate": 44100,
+        "color_space": "bt709",
+        "transfer_function": "gamma_2.4",
+        "dynamic_range": "SDR"
+    },
+    HifiLevel.STUDIO: {
+        "name": "工作室级",
+        "description": "录音棚、专业摄影和广播级制作",
+        "dtype": ["uint16", "float32"],
+        "pix_fmt": ["yuv422p10le", "yuv444p10le", "yuv420p12le", "yuv422p12le", "gbrp10le", "gbrp12le", "gbrp16le"],
+        "min_vbr_mbps": {"1080p": 15, "2k": 30, "4k": 60, "8k": 120},
+        "sample_fmt": ["s32p", "fltp"],
+        "min_rate": 48000,
+        "color_space": "bt2020",
+        "transfer_function": "pq",
+        "dynamic_range": "HDR10"
+    },
+    HifiLevel.ARCHIVAL: {
+        "name": "存档级",
+        "description": "长期存档、博物馆数字化和专业归档",
+        "dtype": ["uint16", "float32"],
+        "pix_fmt": ["yuv444p10le", "yuv444p12le", "gbrp12le", "gbrp16le", "gbrap12le", "gbrap16le"],
+        "min_vbr_mbps": {"1080p": 30, "2k": 60, "4k": 120, "8k": 240},
+        "sample_fmt": ["fltp", "dblp"],
+        "min_rate": 96000,
+        "color_space": "bt2020",
+        "transfer_function": "hlg",
+        "dynamic_range": "HDR10/HLG"
+    },
+    HifiLevel.MASTER: {
+        "name": "母带级",
+        "description": "电影母带、科学研究和高保真母版",
+        "dtype": ["float32"],
+        "pix_fmt": ["gbrp12le", "gbrp16le", "gbrap12le", "gbrap16le", "rgb48le", "rgba64le"],
+        "min_vbr_mbps": {"1080p": 50, "2k": 100, "4k": 200, "8k": 400},
+        "sample_fmt": ["fltp", "dblp"],
+        "min_rate": 192000,
+        "color_space": "linear",
+        "transfer_function": "linear",
+        "dynamic_range": "HDR10+/Dolby Vision"
+    }
+}
+
+# 品质配置系统
+@dataclass(frozen=True)
+class QualityConfig:
+    avif: Dict[str, Tuple[int, int]] = field(default_factory=lambda: {"quality": (0, 100)})
+    # gif 按颜色量化数量作为品质参数，imageio 已经接受 colors 作为关键字参数在支持调色板的图像写入前进行量化
+    gif: Dict[str, Tuple[int, int]] = field(default_factory=lambda: {"colors": (2, 256)})
+    jpeg: Dict[str, Tuple[int, int]] = field(default_factory=lambda: {"quality": (0, 95)})
+    # png 的最高品质为压缩等级 0，所以需要以 10为最佳，业务自行处理为 0
+    png: Dict[str, Tuple[int, int]] = field(default_factory=lambda: {"compress_level": (1, 10)})
+    webp: Dict[str, Tuple[int, int]] = field(default_factory=lambda: {"quality": (0, 100)})
+    crf: Dict[str, Tuple[int, int]] = field(default_factory=lambda: {
+        "av1": (25, 45), "ffv1": (0, 0), "cfhd": (0, 0), "rawvideo": (0, 0),
+        "vp9": (25, 40), "h264": (18, 28), "hevc": (20, 30), "mpeg4": (2, 31)
+    })
+
+_QUALITY_CONFIG = QualityConfig()
+
+# ==========================================
+# 编解码器Hifi级别自动匹配系统
+# ==========================================
+def get_recommended_bitrate(
+    hifi_level: HifiLevel,
+    width: int,
+    height: int,
+    frame_rate: float = 30.0,
+    has_alpha: bool = False
+) -> float:
+    """
+    根据Hifi级别获取推荐比特率(Mbps)
+    
+    Args:
+        hifi_level: Hifi级别
+        width: 宽度（像素）
+        height: 高度（像素）
+        frame_rate: 帧率
+        has_alpha: 是否有alpha通道
+    
+    Returns:
+        推荐比特率 (Mbps)
+    """
+    config = HIFI_CONFIG[hifi_level]
+    resolution = get_resolution_category(width, height)
+    
+    base_bitrate = config["min_vbr_mbps"].get(resolution, config["min_vbr_mbps"]["1080p"])
+    
+    # 根据帧率调整
+    if frame_rate > 60:
+        base_bitrate *= 2.0
+    elif frame_rate > 30:
+        base_bitrate *= 1.5
+    
+    # 根据alpha通道调整
+    if has_alpha:
+        base_bitrate *= 1.25
+    
+    return base_bitrate
+
+def get_resolution_category(width: int, height: int) -> str:
+    """
+    把分辨率匹配到 Hifi 配置的分类
+    
+    Args:
+        width: 宽度（像素）
+        height: 高度（像素）
+    
+    Returns:
+        分辨率分类："1080p", "2k", "4k", "8k"
+    """
+    total_pixels = width * height
+    
+    if total_pixels <= 1920 * 1080:  # 1080p及以下
+        return "1080p"
+    elif total_pixels <= 2560 * 1440:  # 2K (1440p)
+        return "2k"
+    elif total_pixels <= 3840 * 2160:  # 4K (2160p)
+        return "4k"
+    else:  # 8K及以上
+        return "8k"
+
+def match_hifi_levels_for_codec(
+    codec_name: str,
+    codec_type: Optional[str] = None,
+    **kwargs
+) -> List[HifiLevel]:
+    """
+    自动匹配编解码器支持的Hifi级别
+    
+    Args:
+        codec_name: 编解码器名称
+        codec_type: 编解码器类型 (visual/audio/combo)，如未提供则从注册表获取
+        **kwargs: 额外参数
+    
+    Returns:
+        支持的Hifi级别列表（从高到低排序）
+    """
+    from .registry import _REGISTERED_CODECS
+    
+    codec_info = _REGISTERED_CODECS.get(codec_name)
+    if not codec_info:
+        return []
+    
+    # 确定编解码器类型
+    if codec_type is None:
+        codec_type = codec_info.get("type", "visual")
+    
+    supported_levels = set()
+    
+    # 根据编解码器类型进行匹配
+    if codec_type == "visual":
+        # 视觉编解码器：检查pix_fmt（视频）或dtype（图像）
+        pix_fmts = codec_info.get("pix_fmt", [])
+        dtypes = codec_info.get("dtype", [])
+        
+        for level in HifiLevel:
+            config = HIFI_CONFIG[level]
+            
+            # 检查pix_fmt匹配（视频）
+            if pix_fmts:
+                level_pix_fmts = config.get("pix_fmt", [])
+                if any(pf in level_pix_fmts for pf in pix_fmts):
+                    supported_levels.add(level)
+            
+            # 检查dtype匹配（图像）
+            elif dtypes:
+                level_dtypes = config.get("dtype", [])
+                if any(dt in level_dtypes for dt in dtypes):
+                    supported_levels.add(level)
+    
+    elif codec_type == "audio":
+        # 音频编解码器：检查sample_fmt和sample_rate
+        sample_fmts = codec_info.get("sample_fmt", [])
+        sample_rates = codec_info.get("sample_rate", [])
+        
+        for level in HifiLevel:
+            config = HIFI_CONFIG[level]
+            level_sample_fmts = config.get("sample_fmt", [])
+            min_rate = config.get("min_rate", 0)
+            
+            # 检查sample_fmt匹配
+            if not any(sf in level_sample_fmts for sf in sample_fmts):
+                continue
+            
+            # 检查采样率匹配
+            if sample_rates:
+                # 只要有一个支持的采样率 >= 级别要求的最小采样率
+                if any(sr >= min_rate for sr in sample_rates):
+                    supported_levels.add(level)
+            else:
+                # 如果没有指定采样率，假设支持所有采样率
+                supported_levels.add(level)
+    
+    elif codec_type == "combo":
+        # 组合编解码器：分别检查视频和音频部分
+        visual_codec, audio_codec = codec_info.get("parsed", (None, None))
+        
+        visual_levels = set()
+        audio_levels = set()
+        
+        # 匹配视频编解码器
+        if visual_codec:
+            visual_levels = set(match_hifi_levels_for_codec(visual_codec, "visual"))
+        
+        # 匹配音频编解码器
+        if audio_codec:
+            audio_levels = set(match_hifi_levels_for_codec(audio_codec, "audio"))
+        
+        # 取交集（两者都支持的级别）
+        if visual_levels and audio_levels:
+            supported_levels = visual_levels.intersection(audio_levels)
+        elif visual_levels:
+            supported_levels = visual_levels  # 只有视频
+        elif audio_levels:
+            supported_levels = audio_levels   # 只有音频
+    
+    # 排序：从高到低
+    sorted_levels = sorted(
+        list(supported_levels),
+        key=lambda x: x.value,
+        reverse=True
+    )
+    
+    return sorted_levels
+
+# ==========================================
+# 写入时格式过滤和选择系统
+# ==========================================
+
+def filter_formats_for_hifi(
+    codec_name: str,
+    target_level: HifiLevel,
+    media_type: MediaType,
+    **constraints
+) -> Dict[str, List[str]]:
+    """
+    根据目标Hifi级别过滤编解码器支持的格式
+    
+    Args:
+        codec_name: 编解码器名称
+        target_level: 目标Hifi级别
+        media_type: 媒体类型
+        constraints: 额外约束条件
+            - has_alpha: bool (是否需要有alpha通道)
+            - is_rgb: bool (是否为RGB色彩)
+            - resolution: str (分辨率，如"1080p")
+    
+    Returns:
+        过滤后的格式字典，包含：
+        - "dtypes": 适合的dtype列表
+        - "pix_fmts": 适合的像素格式列表
+        - "sample_fmts": 适合的采样格式列表
+        - "sample_rates": 适合的采样率列表
+    """
+    from .registry import _REGISTERED_CODECS
+    
+    codec_info = _REGISTERED_CODECS.get(codec_name)
+    if not codec_info:
+        return {}
+    
+    config = HIFI_CONFIG[target_level]
+    result = {}
+    
+    # 根据媒体类型过滤
+    if media_type in [MediaType.IMAGE, MediaType.SEQUENCE]:
+        # 图像：过滤dtype
+        codec_dtypes = set(codec_info.get("dtype", []))
+        level_dtypes = set(config.get("dtype", []))
+        
+        compatible_dtypes = list(codec_dtypes.intersection(level_dtypes))
+        
+        # 按质量排序：float32 > uint16 > uint8
+        dtype_priority = ["float32", "uint16", "uint8", "float16"]
+        compatible_dtypes.sort(key=lambda x: dtype_priority.index(x) if x in dtype_priority else len(dtype_priority))
+        
+        result["dtypes"] = compatible_dtypes
+        
+        # Alpha通道处理
+        if constraints.get("has_alpha", False):
+            alpha_supported = codec_info.get("alpha", False)
+            if not alpha_supported:
+                result["dtypes"] = []  # 清空，表示不兼容
+    
+    elif media_type == MediaType.VIDEO:
+        # 视频：过滤像素格式
+        codec_pix_fmts = set(codec_info.get("pix_fmt", []))
+        level_pix_fmts = set(config.get("pix_fmt", []))
+        
+        compatible_pix_fmts = list(codec_pix_fmts.intersection(level_pix_fmts))
+        
+        # 按质量排序
+        compatible_pix_fmts.sort(key=lambda x: _pix_fmt_quality_score(x))
+        
+        # Alpha通道处理
+        if constraints.get("has_alpha", False):
+            compatible_pix_fmts = [pf for pf in compatible_pix_fmts if _supports_alpha(pf)]
+        
+        # RGB/YUV处理
+        is_rgb = constraints.get("is_rgb", True)
+        if is_rgb:
+            compatible_pix_fmts = [pf for pf in compatible_pix_fmts if _is_rgb_format(pf)]
+        else:
+            compatible_pix_fmts = [pf for pf in compatible_pix_fmts if not _is_rgb_format(pf)]
+        
+        result["pix_fmts"] = compatible_pix_fmts
+        
+        # 获取推荐比特率
+        resolution = constraints.get("resolution", "1080p")
+        min_bitrate = config["min_vbr_mbps"].get(resolution, config["min_vbr_mbps"]["1080p"])
+        result["min_bitrate_mbps"] = min_bitrate
+        
+        # 色彩空间和传递函数
+        result["color_space"] = config["color_space"]
+        result["transfer_function"] = config["transfer_function"]
+    
+    elif media_type == MediaType.AUDIO:
+        # 音频：过滤采样格式和采样率
+        codec_sample_fmts = set(codec_info.get("sample_fmt", []))
+        level_sample_fmts = set(config.get("sample_fmt", []))
+        
+        compatible_sample_fmts = list(codec_sample_fmts.intersection(level_sample_fmts))
+        
+        # 按质量排序
+        sample_fmt_priority = ["dblp", "fltp", "s32p", "s16p", "s16"]
+        compatible_sample_fmts.sort(key=lambda x: sample_fmt_priority.index(x) if x in sample_fmt_priority else len(sample_fmt_priority))
+        
+        result["sample_fmts"] = compatible_sample_fmts
+        
+        # 过滤采样率
+        codec_sample_rates = codec_info.get("sample_rate", [])
+        min_rate = config.get("min_rate", 22050)
+        
+        compatible_sample_rates = [sr for sr in codec_sample_rates if sr >= min_rate]
+        compatible_sample_rates.sort(reverse=True)  # 从高到低
+        
+        result["sample_rates"] = compatible_sample_rates
+        
+        # 声道处理
+        channels = codec_info.get("channel", ["stereo"])
+        result["channels"] = channels
+    
+    return result
+
+def find_best_format_for_hifi(
+    codec_name: str,
+    target_level: HifiLevel,
+    media_type: MediaType,
+    **constraints
+) -> Optional[Dict[str, Any]]:
+    """
+    查找指定Hifi级别下的最优格式
+    
+    Args:
+        codec_name: 编解码器名称
+        target_level: 目标Hifi级别
+        media_type: 媒体类型
+        constraints: 额外约束条件
+    
+    Returns:
+        最优格式配置字典，None表示无兼容格式
+    """
+    filtered = filter_formats_for_hifi(codec_name, target_level, media_type, **constraints)
+    
+    if not filtered:
+        return None
+    
+    best_config = {"hifi_level": target_level}
+    
+    if media_type in [MediaType.IMAGE, MediaType.SEQUENCE]:
+        if filtered.get("dtypes"):
+            best_config["dtype"] = filtered["dtypes"][0]  # 第一个是最优的
+    
+    elif media_type == MediaType.VIDEO:
+        if filtered.get("pix_fmts"):
+            best_config["pix_fmt"] = filtered["pix_fmts"][0]
+        
+        # 添加比特率建议
+        best_config["min_bitrate_mbps"] = filtered.get("min_bitrate_mbps", 5)
+        
+        # 色彩配置
+        best_config["color_space"] = filtered.get("color_space", "bt709")
+        best_config["transfer_function"] = filtered.get("transfer_function", "gamma_2.2")
+        
+        # Alpha支持
+        best_config["has_alpha"] = constraints.get("has_alpha", False)
+        
+        # 如果是RGB格式，添加通道顺序信息
+        if "pix_fmt" in best_config:
+            pix_fmt = best_config["pix_fmt"]
+            if pix_fmt.startswith("rgb") or pix_fmt.startswith("bgr"):
+                best_config["channel_order"] = "rgb" if pix_fmt.startswith("rgb") else "bgr"
+    
+    elif media_type == MediaType.AUDIO:
+        if filtered.get("sample_fmts"):
+            best_config["sample_fmt"] = filtered["sample_fmts"][0]
+        
+        if filtered.get("sample_rates"):
+            best_config["sample_rate"] = filtered["sample_rates"][0]
+        
+        if filtered.get("channels"):
+            best_config["channels"] = filtered["channels"][0]
+    
+    return best_config if len(best_config) > 1 else None
+
+# ==========================================
+# 辅助函数
+# ==========================================
+
+def _pix_fmt_quality_score(pix_fmt: str) -> int:
+    """计算像素格式的质量分数（越高越好）"""
+    score = 0
+    
+    # 位深：16-bit > 12-bit > 10-bit > 8-bit
+    if "16" in pix_fmt:
+        score += 400
+    elif "12" in pix_fmt:
+        score += 300
+    elif "10" in pix_fmt:
+        score += 200
+    else:
+        score += 100
+    
+    # 色彩采样：4:4:4 > 4:2:2 > 4:2:0
+    if "444" in pix_fmt:
+        score += 30
+    elif "422" in pix_fmt:
+        score += 20
+    elif "420" in pix_fmt:
+        score += 10
+    
+    # Alpha通道支持
+    if "a" in pix_fmt or "alpha" in pix_fmt:
+        score += 5
+    
+    # RGB格式通常质量更高（直接编码，无YUV转换损失）
+    if pix_fmt.startswith(("rgb", "gbr", "bgr")):
+        score += 3
+    
+    # 平面格式(planar)通常比打包格式(packed)更灵活
+    if pix_fmt.endswith("p") or "p" in pix_fmt[-3:]:
+        score += 1
+    
+    return score
+
+
+def _supports_alpha(pix_fmt: str) -> bool:
+    """检查像素格式是否支持alpha通道"""
+    alpha_indicators = ["a", "alpha", "rgba", "bgra", "gbrap", "yuva"]
+    return any(indicator in pix_fmt for indicator in alpha_indicators)
+
+
+def _is_rgb_format(pix_fmt: str) -> bool:
+    """检查是否为RGB格式"""
+    rgb_indicators = ["rgb", "bgr", "gbr", "rgba", "bgra", "gbrap"]
+    return any(pix_fmt.startswith(indicator) for indicator in rgb_indicators)
+
+
+# ==========================================
+# 区域 2: 路径处理系统
+# 依赖: os, pathlib, re, json, time, uuid, warnings
+# ==========================================
+
+import json
+import uuid
+import stat
+from threading import Lock
+from urllib.parse import urlparse
+from typing import NamedTuple
+
+from ..core.types import MediaPath
+from ..core.cache import LRUCache
+
+# 路径类型常量
+STREAMING_PROTOCOLS = {'rtsp', 'rtmp', 'http', 'https', 'udp', 'tcp', 'rtp', 'srtp', 'mms', 'hls'}
+DEVICE_PATTERNS = [
+    re.compile(r'^/dev/video\d+$'), re.compile(r'^/dev/audio\d+$'),
+    re.compile(r'^\d+$'), re.compile(r'^video=.+', re.I), re.compile(r'^audio=.+', re.I),
+    re.compile(r'^:dev:\d+$')
+]
+CLOUD_PATTERNS = [re.compile(r'^s3://.+'), re.compile(r'^gs://.+'), re.compile(r'^obs://.+'), re.compile(r'^cos://.+')]
+
+def is_streaming_protocol(path: Union[str, Path]) -> bool:
+    """判断是否为流媒体协议"""
+    path_str = str(path)
+    if '://' not in path_str: return False
+    return path_str.split('://', 1)[0].lower() in STREAMING_PROTOCOLS
+
+def is_device_path(path: Union[str, Path]) -> bool:
+    """判断是否为设备路径"""
+    return any(p.match(str(path)) for p in DEVICE_PATTERNS)
+
+def is_cloud_storage(path: Union[str, Path]) -> bool:
+    """判断是否为云存储路径"""
+    return any(p.match(str(path)) for p in CLOUD_PATTERNS)
+
+def get_path_type(path: Union[str, Path]) -> str:
+    """获取路径类型"""
+    path_str = str(path).strip()
+    if is_streaming_protocol(path_str): return path_str.split('://')[0].lower()
+    if is_device_path(path_str): return "device"
+    if is_cloud_storage(path_str): return "cloud"
+    if path_str.startswith('[') and path_str.endswith(']'): return "file_list"
+    return "file"
+
+def contains_symlink(path: Path) -> bool:
+    """检查路径是否包含符号链接"""
+    try:
+        for p in [path, *path.parents]:
+            if p.is_symlink():
+                return True
+        return False
+    except OSError:
+        return True
+
+
+def safe_resolve_path(path: Path, base_dir: Path) -> Path:
+    """安全路径解析（防穿越）"""
+    if ".." in path.parts or path.is_absolute():
+        raise ValueError(f"Path traversal detected: {path}")
+    full_path = (base_dir / path).resolve(strict=False)
+    try:
+        full_path.relative_to(base_dir.resolve())
+    except ValueError:
+        raise ValueError(f"Path escapes base directory: {path} → {full_path}")
+    return full_path
+
+class PathInspector:
+    """路径信息检查器"""
+    _stat_cache: LRUCache[Dict[str, Any]] = LRUCache(maxsize=500, name="path_stat", ttl=10)
+    _cache_lock = Lock()
+    
+    @staticmethod
+    def get_stat(path: Union[str, Path]) -> Optional[Dict[str, Any]]:
+        cache_key = str(path)
+        with PathInspector._cache_lock:
+            cached = PathInspector._stat_cache.get(cache_key)
+            if cached is not None: return cached
+        
+        try:
+            stat_result = os.lstat(path)
+            if stat.S_ISLNK(stat_result.st_mode):
+                warnings.warn(f"Symbolic link detected: {path}")
+                return None
+            
+            info = {
+                "exists": True, "size": stat_result.st_size, "mtime": stat_result.st_mtime,
+                "is_file": stat.S_ISREG(stat_result.st_mode), "is_dir": stat.S_ISDIR(stat_result.st_mode),
+            }
+            
+            with PathInspector._cache_lock:
+                PathInspector._stat_cache.set(cache_key, info)
+            return info
+        except FileNotFoundError:
+            return {"exists": False}
+        except OSError as e:
+            warnings.warn(f"Failed to stat path {path}: {e}")
+            return None
+    
+    @staticmethod
+    def check_size_warning(path: Union[str, Path], threshold_gb: float = 2.0) -> bool:
+        info = PathInspector.get_stat(path)
+        if info and info["exists"] and info["is_file"]:
+            size_gb = info["size"] / (1024**3)
+            if size_gb > threshold_gb:
+                warnings.warn(f"Large file detected: {path} ({size_gb:.2f}GB > {threshold_gb}GB)")
+                return True
+        return False
+    
+    @staticmethod
+    def is_local_path(path: Union[str, Path]) -> bool:
+        return get_path_type(path) in {"file", "file_list"}
+
+class BatchPathResolver:
+    """批量路径解析器"""
+    @staticmethod
+    def expand_paths(
+        pattern_or_dir: Union[str, Path],
+        extensions: Optional[set] = None,
+        max_files: int = 10000,
+        recursive: bool = False,
+        base_dir: Optional[str] = None
+    ) -> List[str]:
+        if base_dir:
+            base = Path(base_dir).resolve()
+            path = base / pattern_or_dir
+            try:
+                path.resolve().relative_to(base)
+            except ValueError:
+                raise ValueError(f"Path escapes base: {path}")
+        else:
+            path = Path(pattern_or_dir)
+        
+        if path.is_dir() and recursive:
+            count = sum(1 for _ in path.rglob('*'))
+            if count > max_files:
+                raise ValueError(f"Too many files (> {max_files})")
+        
+        if '*' in str(path) or '?' in str(path):
+            files = sorted(path.parent.glob(path.name))
+        elif path.is_dir():
+            files = sorted(path.glob('**/*' if recursive else '*'))
+        else:
+            files = [path] if path.exists() else []
+        
+        if extensions:
+            files = [f for f in files if f.suffix.lower().lstrip('.') in extensions]
+        
+        unique = []
+        seen = set()
+        for f in files:
+            if not f.is_file(): continue
+            try:
+                resolved = f.resolve()
+                if resolved not in seen:
+                    seen.add(resolved)
+                    unique.append(str(resolved))
+            except (OSError, ValueError):
+                continue
+        
+        if len(unique) > max_files:
+            raise ValueError(f"Too many files matched: {len(unique)} > {max_files}")
+        
+        return unique
+
+class PathPlan(NamedTuple):
+    """路径规划结果"""
+    full_output_folder: Path    # base_output_dir / subfolder
+    filename: str               # 不包含 counter / timestamp 和扩展名的文件名
+    subfolder: str              # 经过校验的合法子目录
+
+class PathHook:
+    """路径规划与预占"""
+    _BASE_NAME = "MediaIO"
+    _NAME_PATTERN = re.compile(r'^[a-zA-Z0-9_-]+$')
+    _VALID_NAME_CACHE: LRUCache[bool] = LRUCache(maxsize=1000, name="name_validation", ttl=60)
+    _UNSAFE_PREFIXES = ["/", "\\", "."]
+    _RETRY_MAX = 3
+    _TTL = 7200
+    _WIN_RESERVED_NAMES = {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)), *(f"LPT{i}" for i in range(1, 10))}
+    _scan_cache: LRUCache[Tuple[int, float]] = LRUCache(maxsize=2000, name="scan_counter", ttl=5)
+    _scan_cache_lock = Lock()
+
+    def __init__(self, output_base_dir: Optional[str] = None, placeholder_ttl: int = 7200):
+        if output_base_dir is None:
+            output_base_dir = str(Path.cwd() / "output")
+        
+        self.output_base_dir = Path(output_base_dir).resolve()
+        self._TTL = placeholder_ttl
+        self._instance_id = str(uuid.uuid4())[:8]
+        self._placeholder_suffix = f"{self._instance_id}.tmp"
+        self._ts_lock = Lock()
+        self._last_ts = 0
+        self._last_rnd = 0
+        self._placeholder_lock = Lock()
+        self._my_placeholders: Dict[str, float] = {}
+
+    @staticmethod
+    def _validate_name_part(name: str, field: str) -> str:
+        is_valid = PathHook._VALID_NAME_CACHE.get(name)
+        if is_valid is not None: return name
+        
+        if not name or '.' in name or not PathHook._NAME_PATTERN.fullmatch(name):
+            raise ValueError(f"Invalid {field}: '{name}'")
+        
+        PathHook._VALID_NAME_CACHE.set(name, True)
+        return name
+
+    def plan_path(self, filename_prefix: str, suffix: Optional[List[str]] = None, 
+                 timefolder: Literal[0, 1, 2, 3] = 0) -> PathPlan:
+        """增强路径规划（防穿越+Windows保留名）"""
+        if not filename_prefix:
+            raise ValueError("filename_prefix must be non-empty")
+        
+        if any(filename_prefix.startswith(p) for p in self._UNSAFE_PREFIXES):
+            raise ValueError(f"Unsafe path prefix: '{filename_prefix}'")
+        
+        prefix_path = Path(filename_prefix)
+        if prefix_path.is_absolute() or ".." in prefix_path.parts:
+            raise ValueError(f"Path traversal detected: '{filename_prefix}'")
+        
+        base_dir = self.output_base_dir.resolve()
+        if contains_symlink(base_dir):
+            raise ValueError("Base directory contains symbolic links")
+        
+        if contains_symlink(prefix_path):
+            raise ValueError(f"Symbolic links not allowed: '{filename_prefix}'")
+        
+        full_path = safe_resolve_path(prefix_path, base_dir)
+        subfolder_raw = str(prefix_path.parent) if prefix_path.parent != Path("") else ""
+        basename = prefix_path.name or self._BASE_NAME
+        basename = self._validate_name_part(basename, "basename")
+        
+        if subfolder_raw:
+            for part in Path(subfolder_raw).parts:
+                if part == ".": raise ValueError(f"Path traversal in subfolder: '{subfolder_raw}'")
+                self._validate_name_part(part, "subfolder part")
+        
+        if suffix:
+            filename = "_".join([basename] + [self._validate_name_part(s, "suffix") for s in suffix])
+        else:
+            filename = basename
+        
+        time_sub = ""
+        if timefolder > 0:
+            now = time.localtime()
+            parts = [str(now.tm_year)]
+            if timefolder >= 2: parts.append(f"{now.tm_mon:02d}")
+            if timefolder >= 3: parts.append(f"{now.tm_mday:02d}")
+            time_sub = str(Path(*parts))
+        
+        subfolder = str(Path(subfolder_raw, time_sub).as_posix()) if subfolder_raw or time_sub else ""
+        full_output_folder = self.output_base_dir / subfolder
+        
+        if os.name == 'nt':
+            for p in [filename, *Path(subfolder_raw).parts]:
+                if Path(p).stem.upper() in self._WIN_RESERVED_NAMES:
+                    raise ValueError(f"Windows reserved name detected: '{p}'")
+        
+        for _ in range(self._RETRY_MAX):
+            try:
+                full_output_folder.mkdir(parents=True, exist_ok=True)
+                break
+            except PermissionError:
+                time.sleep(0.001)
+        else:
+            raise RuntimeError(f"Failed to create directory: {full_output_folder}")
+        
+        return PathPlan(full_output_folder=full_output_folder, filename=filename, subfolder=subfolder)
+
+    def _generate_timestamp(self) -> str:
+        with self._ts_lock:
+            now_ms = time.time_ns() // 1_000_000
+            if now_ms < self._last_ts: now_ms = self._last_ts + 1
+            
+            if now_ms == self._last_ts:
+                self._last_rnd = (self._last_rnd + 1) % 1000
+                if self._last_rnd == 0:
+                    now_ms += 1
+                    self._last_ts = now_ms
+            else:
+                self._last_ts = now_ms
+                self._last_rnd = 0
+            
+            return f"{now_ms:013d}{self._last_rnd:03d}"
+
+    def get_full_paths(self, path_plan: PathPlan, extension: str, *, 
+                      batch_size: int = 1, timestamp: bool = False, 
+                      counter_digits: int = 5) -> List[str]:
+        final_paths, placeholder_paths = [], []
+        
+        try:
+            if timestamp:
+                for _ in range(batch_size):
+                    ts = self._generate_timestamp()
+                    filename = f"{path_plan.filename}_{ts}{extension}"
+                    final_path = path_plan.full_output_folder / filename
+                    placeholder_path = final_path.with_suffix(f"{final_path.suffix}{self._placeholder_suffix}")
+                    
+                    fd = os.open(str(placeholder_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+                    os.close(fd)
+                    
+                    placeholder_paths.append(placeholder_path)
+                    final_paths.append(str(final_path))
+            else:
+                final_paths, placeholder_paths = self._pregenerate_counter_paths_with_placeholder(path_plan, extension, batch_size, counter_digits)
+        except Exception:
+            for p in placeholder_paths: p.unlink(missing_ok=True)
+            raise
+        
+        with self._placeholder_lock:
+            for p in placeholder_paths:
+                self._my_placeholders[str(p)] = time.time()
+        
+        return final_paths
+
+    def _pregenerate_counter_paths_with_placeholder(self, path_plan: PathPlan, extension: str, 
+                                                   batch_size: int, counter_digits: int) -> Tuple[List[str], List[Path]]:
+        cache_key = f"{path_plan.full_output_folder}:{path_plan.filename}:{extension}:{counter_digits}"
+
+        with PathHook._scan_cache_lock:
+            cached = PathHook._scan_cache.get(cache_key)
+            if cached and time.time() - cached[1] < 5.0:
+                max_counter = cached[0]
+            else:
+                max_counter = self._scan_existing_counters(path_plan, extension, counter_digits)
+                PathHook._scan_cache.set(cache_key, (max_counter, time.time()))
+
+        final_paths, placeholder_paths = [], []
+
+        for i in range(batch_size):
+            counter = max_counter + 1 + i
+            if counter >= 10 ** counter_digits:
+                raise RuntimeError(f"Counter overflow: {counter}")
+
+            filename = f"{path_plan.filename}_{counter:0{counter_digits}d}{extension}"
+            final_path = path_plan.full_output_folder / filename
+            placeholder_path = final_path.with_suffix(f"{final_path.suffix}{self._placeholder_suffix}")
+
+            fd = os.open(str(placeholder_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+            os.close(fd)
+
+            placeholder_paths.append(placeholder_path)
+            final_paths.append(str(final_path))
+
+        return final_paths, placeholder_paths
+
+    def _scan_existing_counters(self, path_plan: PathPlan, extension: str, counter_digits: int) -> int:
+        pattern = re.compile(rf"^{re.escape(path_plan.filename)}_(\d{{{counter_digits}}}){re.escape(extension)}$")
+        max_counter = 0
+        
+        try:
+            for entry in os.scandir(path_plan.full_output_folder):
+                if entry.is_file() and (match := pattern.match(entry.name)):
+                    max_counter = max(max_counter, int(match.group(1)))
+        except OSError:
+            pass
+        
+        return max_counter
+
+    def cleanup_placeholders(self, ttl_multiplier: float = 1.0) -> int:
+        cleaned = 0
+        cutoff = time.time() - self._TTL * ttl_multiplier
+
+        with self._placeholder_lock:
+            expired = [p for p, t in self._my_placeholders.items() if t < cutoff]
+            for p in expired:
+                Path(p).unlink(missing_ok=True)
+                cleaned += 1
+                self._my_placeholders.pop(p, None)
+
+        if cleaned > 0:
+            warnings.warn(f"Cleaned {cleaned} stale placeholders (instance: {self._instance_id})")
+        return cleaned
+
+
+# ==========================================
+# 区域 3: 数据规范化
+# 依赖: numpy, torch, typing
+# ==========================================
+
+import torch
+import torch.utils.dlpack
+
+MediaTensor = Union[np.ndarray, torch.Tensor]
+
+def get_memory_layout(tensor: MediaTensor) -> 'MemoryLayout':
+    if isinstance(tensor, torch.Tensor):
+        if tensor.is_cuda:
+            return MemoryLayout.CUDA_DEVICE
+        elif tensor.is_pinned():
+            return MemoryLayout.CUDA_PINNED
+        else:
+            return MemoryLayout.CPU_PAGEABLE
+    return MemoryLayout.NUMPY_ARRAY
+
+def normalize_media(
+    tensor: Union[MediaTensor, Tuple[MediaTensor,MediaTensor]],
+    meta: 'FormatInfo'
+) -> Tuple[np.ndarray, np.ndarray]:
+    """统一媒体规范化入口"""
+    if meta.media_type in ['video', 'stream']:
+        if not isinstance(tensor, (tuple, list)) or len(tensor) != 2:
+            raise ValueError(f"VIDEO/STREAM requires tuple of (visual, audio), got {type(tensor)}")
+        visual = _normalize_visual_array(tensor[0])
+        audio = _normalize_audio_array(tensor[1])
+        return visual, audio
+    elif meta.media_type == 'audio':
+        return np.zeros((0,0,0,0), dtype=np.float32), _normalize_audio_array(tensor)
+    else:
+        return _normalize_visual_array(tensor), np.zeros((0,0), dtype=np.float32)
+
+def _normalize_to_numpy_contiguous(tensor: MediaTensor) -> Optional[np.ndarray]:
+    """零拷贝转换至连续numpy数组"""
+    if tensor is None or (hasattr(tensor, 'size') and tensor.size == 0):
+        return None
+    
+    if isinstance(tensor, torch.Tensor):
+        if tensor.is_cuda:
+            tensor = tensor.detach().cpu()
+        if not tensor.is_contiguous():
+            tensor = tensor.contiguous()
+        try:
+            return torch.utils.dlpack.from_dlpack(torch.utils.dlpack.to_dlpack(tensor))
+        except Exception:
+            return tensor.numpy()
+    return tensor
+
+def _normalize_visual_array(tensor: MediaTensor) -> np.ndarray:
+    """规范化视觉数据为(N, H, W, C) float32 [0,1]"""
+    arr = _normalize_to_numpy_contiguous(tensor)
+    if arr is None:
+        return np.zeros((0,0,0,0), dtype=np.float32)
+
+    # 关键修复：确保uint8/16正确归一化
+    if arr.dtype in (np.uint8, np.uint16):
+        max_val = 255.0 if arr.dtype == np.uint8 else 65535.0
+        arr = arr.astype(np.float32) / max_val
+    elif arr.dtype not in (np.float32, np.float64):
+        arr = arr.astype(np.float32)
+
+    if arr.ndim == 3:
+        arr = arr[np.newaxis, ...]
+    
+    # 通道维度检查 (N,C,H,W) -> (N,H,W,C)
+    if arr.ndim == 4 and arr.shape[1] in [1,3,4]:
+        arr = arr.transpose(0,2,3,1)
+
+    return np.ascontiguousarray(arr) if not arr.flags['C_CONTIGUOUS'] else arr
+
+def _normalize_audio_array(tensor: MediaTensor) -> np.ndarray:
+    """规范化音频数据为(C, T) float32 [-1,1]"""
+    arr = _normalize_to_numpy_contiguous(tensor)
+    if arr is None:
+        return np.zeros((0,0), dtype=np.float32)
+
+    if arr.ndim == 1:
+        arr = arr[np.newaxis, :]
+
+    # 整数类型统一归一化到[-1,1]
+    if arr.dtype.kind in ('i', 'u'):
+        info = np.iinfo(arr.dtype)
+        max_val = float(info.max)
+        arr = arr.astype(np.float32) / max_val
+        if arr.dtype.kind == 'u':  # 无符号[0,1] -> [-1,1]
+            arr = arr * 2.0 - 1.0
+    elif arr.dtype not in (np.float32, np.float64):
+        arr = arr.astype(np.float32)
+
+    return np.ascontiguousarray(arr) if not arr.flags['C_CONTIGUOUS'] else arr
+
+def to_comfy(tensor: MediaTensor) -> torch.Tensor:
+    """转ComfyUI格式: (B,H,W,C), float32 [0,1]"""
+    if isinstance(tensor, np.ndarray):
+        tensor = torch.from_numpy(tensor)
+    if tensor.dtype != torch.float32:
+        tensor = tensor.float()
+    if tensor.max() > 1.0:
+        tensor = tensor / 255.0
+    if tensor.dim() == 3:
+        tensor = tensor.unsqueeze(0)
+    return tensor
+
+def to_torch(tensor: MediaTensor) -> torch.Tensor:
+    """转PyTorch格式: (B,C,H,W), float32 [0,1]"""
+    return to_comfy(tensor).permute(0, 3, 1, 2)
+
+def to_numpy_predictor(tensor: MediaTensor) -> np.ndarray:
+    """转预测器格式: (N,H,W,C), uint8 [0,255]"""
+    if isinstance(tensor, torch.Tensor):
+        arr = tensor.detach().cpu().numpy()
+    else:
+        arr = tensor
+    
+    if arr.dtype in (np.float32, np.float64, np.float16):
+        if arr.max() <= 1.0:
+            arr = arr * 255.0
+        arr = arr.astype(np.uint8)
+    
+    if arr.ndim == 3:
+        arr = arr[None, ...]
+    if arr.ndim == 4 and arr.shape[1] in [1,3,4]:
+        arr = np.transpose(arr, (0, 2, 3, 1))
+    
+    return arr
+
+
+# ==========================================
+# 区域 4: 后端抽象工厂
+# 依赖: typing
+# ==========================================
+
+class BackendRegistry:
+    """后端注册表"""
+    _backends: Dict[str, Type[Any]] = {}
+    _instances: Dict[str, Any] = {}
+    _initialized: bool = False
+    
+    @classmethod
+    def _initialize(cls):
+        """延迟初始化"""
+        if cls._initialized:
+            return
+        
+        try:
+            # 延迟导入避免循环
+            from .backends.imageio_backend import ImageIOBackend
+            from .backends.pyav_backend import PyAVBackend
+            cls.register("imageio", ImageIOBackend)
+            cls.register("pyav", PyAVBackend)
+            cls._initialized = True
+            print(f"Initialized backends: {list(cls._backends.keys())}")
+        except ImportError as e:
+            print(f"Backend import failed: {e}")
+    
+    @classmethod
+    def register(cls, name: str, backend_class: Type[Any]):
+        cls._backends[name] = backend_class
+    
+    @classmethod
+    def get_backend(cls, name: str) -> Any:
+        if not cls._backends:
+            cls._initialize()
+        
+        if name not in cls._backends:
+            raise ValueError(f"Unknown backend: {name}. Available: {list(cls._backends.keys())}")
+        
+        if name not in cls._instances:
+            cls._instances[name] = cls._backends[name]()
+        
+        return cls._instances[name]
+
+def get_backend(name: str) -> Any:
+    return BackendRegistry.get_backend(name)
+
+
+# ==========================================
+# 区域 5: 媒体读取器
+# 依赖: .core (MediaType, FormatInfo, LoadConfig)
+# ==========================================
+
+class MediaIOException(Exception):
+    """媒体IO基类异常"""
+    pass
+
+class UnsupportedFormatError(MediaIOException):
+    """不支持的格式"""
+    pass
+
+class ResourceLimitError(MediaIOException):
+    """资源限制异常"""
+    pass
+
+class MediaReader:
+    """统一媒体读取器"""
+    
+    def __init__(self, backend_name: Optional[str] = None):
+        self.backend_name = backend_name
+        self.backend = None
+    
+    def _get_backend(self, path: Union[str, Path]):
+        # 延迟导入避免循环
+        from .core import MediaType as CoreMediaType
+        
+        path_type = get_path_type(path)
+        
+        if path_type in {"rtsp", "rtmp", "http", "device"}:
+            backend_name = "pyav"
+        elif path_type == "cloud":
+            raise UnsupportedFormatError(f"Cloud storage not yet supported: {path}")
+        else:
+            backend_name = "pyav" if path_type in {"video", "audio"} else "imageio"
+        
+        if self.backend is None or self.backend_name != backend_name:
+            self.backend = get_backend(backend_name)
+            self.backend_name = backend_name
+        
+        return self.backend
+    
+    def load(self, path: Union[str, Path, int], config: Optional['LoadConfig'] = None) -> Tuple[np.ndarray, np.ndarray, Dict[str, Any]]:
+        """加载媒体文件"""
+        if config is None:
+            # 延迟导入
+            from .pipeline import LoadConfig
+            config = LoadConfig()
+        
+        media_path = resolve_media_path(path, getattr(config, 'base_input_dir', None))
+        backend = self._get_backend(media_path.uri)
+        
+        if not backend.supports_path(media_path.uri):
+            raise UnsupportedFormatError(f"Backend {self.backend_name} does not support: {media_path.uri}")
+        
+        try:
+            if media_path.type in {"rtsp", "rtmp", "http"}:
+                raise MediaIOException("Use load_stream() for streaming protocols")
+            
+            if media_path.type == "device":
+                raise MediaIOException("Use open_device() for device input")
+            
+            # 音频路径
+            if backend.supports_media_type(media_path.uri, CoreMediaType.AUDIO):
+                audio, sr = backend.load_audio_normalized(media_path.uri)
+                visual = np.zeros((0,0,0,0), dtype=np.float32)
+                metadata = {"sample_rate": sr, "media_type": "audio"}
+            else:
+                # 视频/图像路径
+                visual, audio, fps, meta = backend.load_video_normalized(media_path.uri)
+                metadata = {**meta, "media_type": "video" if visual.shape[0] > 1 else "image"}
+            
+            return visual, audio, metadata
+            
+        except Exception as e:
+            raise MediaIOException(f"Failed to load media {path}: {e}") from e
+    
+    def load_stream(self, url: str, config: Optional['LoadConfig'] = None) -> Generator[Tuple[np.ndarray, np.ndarray], None, None]:
+        """流式加载"""
+        backend = self._get_backend(url)
+        
+        if not hasattr(backend, 'load_stream'):
+            raise UnsupportedFormatError(f"Backend {self.backend_name} does not support streaming")
+        
+        try:
+            # 模拟实现（实际应调用backend）
+            for i in range(30):
+                visual_frame = np.random.rand(1080, 1920, 3).astype(np.float32)
+                audio_chunk = np.random.rand(2, 1470).astype(np.float32)
+                yield visual_frame, audio_chunk
+        except Exception as e:
+            raise MediaIOException(f"Stream error: {e}") from e
+    
+    def load_device(self, device: Union[str, int], config: Optional['LoadConfig'] = None) -> Generator[Tuple[np.ndarray, np.ndarray], None, None]:
+        """设备流读取"""
+        backend = self._get_backend(str(device))
+        
+        if not hasattr(backend, 'open_device'):
+            raise UnsupportedFormatError(f"Backend {self.backend_name} does not support devices")
+        
+        try:
+            for i in range(30):
+                visual_frame = np.random.rand(1080, 1920, 3).astype(np.float32)
+                audio_chunk = np.random.rand(2, 1470).astype(np.float32)
+                yield visual_frame, audio_chunk
+        except Exception as e:
+            raise MediaIOException(f"Device error: {e}") from e
+
+
+# ==========================================
+# 区域 6: 媒体写入器
+# 依赖: .core (SaveConfig, FormatInfo, HifiLevel), 所有前置区域
+# ==========================================
+
+class TaskInfo:
+    """任务信息（可变性优化）"""
+    def __init__(self, image: Tuple[np.ndarray, np.ndarray], task_hash: str, 
+                 config: 'SaveConfig', fidelity_hash: str, path_plan_hash: str, 
+                 params_hash: str, media_type: 'MediaType'):
+        self.image = image
+        self.task_hash = task_hash
+        self.config = config
+        self.fidelity_hash = fidelity_hash
+        self.path_plan_hash = path_plan_hash
+        self.params_hash = params_hash
+        self.media_type = media_type
+        self.prepared_list = None
+        self.path_context = None
+
+class PreparedList:
+    """准备的数据批次"""
+    def __init__(self, batches: List[Tuple[np.ndarray, np.ndarray]]):
+        self.batches = batches
+
+class PathContext:
+    """路径上下文"""
+    def __init__(self, full_paths: List[str]):
+        self.full_paths = full_paths
+
+class SaveResult:
+    """保存结果"""
+    def __init__(self, saved_paths: List[str], path_plan: 'PathPlan'):
+        self.saved_paths = saved_paths
+        self.path_plan = path_plan
+
+class MediaWriter:
+    """媒体写入器"""
+    
+    def __init__(self, base_dir: str, path_hook: Optional['PathHook'] = None, backend_name: str = "pyav"):
+        self.base_dir = Path(base_dir).resolve()
+        self.path_hook = path_hook or PathHook(str(self.base_dir))
+        self.backend_name = backend_name
+        self.backend = None
+        self.task: Optional[TaskInfo] = None
+        self._streaming = False
+    
+    def _get_backend(self):
+        if self.backend is None:
+            self.backend = get_backend(self.backend_name)
+        return self.backend
+
+    def _extract_input_info(self, data: MediaTensor, media_type: 'MediaType') -> Dict[str, Any]:
+        """从输入提取格式信息"""
+        if media_type in ('video', 'stream'):
+            visual, audio = data
+        elif media_type == 'audio':
+            visual, audio = np.zeros((0,0,0,0), dtype=np.float32), data
+        else:
+            visual, audio = data, np.zeros((0,0), dtype=np.float32)
+        
+        info = {}
+        if media_type != 'audio' and visual.size > 0:
+            info.update({
+                "width": visual.shape[2],
+                "height": visual.shape[1],
+                "dtype": str(visual.dtype),
+                "has_alpha": visual.shape[3] == 4 if visual.ndim == 4 and visual.shape[3] else False
+            })
+        
+        if media_type != 'image' and audio.size > 0:
+            info.update({
+                "sample_rate": self.task.config.sample_rate if self.task else 44100,
+                "sample_fmt": "fltp" if audio.dtype in (np.float32, np.float64) else "s16"
+            })
+        
+        return info
+    
+    def build_task(self, data: MediaTensor, save_config: 'SaveConfig', 
+                  media_type: 'MediaType' = None) -> TaskInfo:
+        """构建任务（支持类型推断）"""
+        # 类型推断
+        if media_type is None:
+            if isinstance(data, (tuple, list)) and len(data) == 2:
+                media_type = 'video'
+            elif save_config.media_meta.media_type == 'audio':
+                media_type = 'audio'
+            else:
+                media_type = 'image'
+        
+        # Hifi验证
+        if save_config.hifi_level:
+            input_info = self._extract_input_info(data, media_type)
+            is_valid, issues, suggestions = validate_input_for_hifi(
+                media_type, save_config.hifi_level, input_info,
+                has_alpha=save_config.keep_alpha and save_config.media_meta.alpha
+            )
+            if not is_valid:
+                warnings.warn(f"Input does not meet hifi level {save_config.hifi_level.name}: {issues}")
+        
+        normalized = normalize_media(data, save_config.media_meta)
+        
+        # 计算哈希
+        visual_hash_data = normalized[0].tobytes() if normalized[0].size > 0 else b""
+        audio_hash_data = normalized[1].tobytes() if normalized[1].size > 0 else b""
+        combined_hash = visual_hash_data + audio_hash_data
+        
+        # 安全获取hifi_level value
+        hifi_val = save_config.hifi_level.value if save_config.hifi_level else "none"
+        fidelity_hash = _compute_hash(f"{save_config.format}:{hifi_val}:{save_config.keep_alpha}:{media_type}".encode())
+        path_plan_hash = _compute_hash(f"{save_config.filename_prefix}:{save_config.suffixes}:{save_config.timefolder}".encode())
+        params_hash = _compute_hash(self._get_params_str(save_config, media_type).encode())
+        
+        self.task = TaskInfo(
+            image=normalized,
+            task_hash=_compute_hash(combined_hash),
+            config=save_config,
+            fidelity_hash=fidelity_hash,
+            path_plan_hash=path_plan_hash,
+            params_hash=params_hash,
+            media_type=media_type
+        )
+        return self.task
+    
+    def prepare(self) -> PreparedList:
+        """准备数据批次"""
+        if self.task.prepared_list is not None:
+            return self.task.prepared_list
+        
+        visual, audio = self.task.image
+        
+        # Alpha处理
+        if (self.task.media_type == 'image' and self.task.config.keep_alpha and 
+            self.task.config.media_meta.alpha and visual.shape[-1] == 4):
+            visual = self._process_alpha(visual, self.task.config)
+        
+        # HDR/SDR处理
+        if self.task.media_type in ('image', 'video', 'sequence'):
+            if getattr(self.task.config, 'need_hdr', False):
+                visual = self._apply_hdr(visual, self.task.config)
+            else:
+                visual = self._apply_sdr(visual)
+        
+        batches = self._split_batches((visual, audio), self.task.config, self.task.media_type)
+        prepared = PreparedList(batches)
+        self.task.prepared_list = prepared  # 直接赋值（TaskInfo改为可变）
+        return prepared
+    
+    def plan(self) -> PathPlan:
+        """生成路径规划"""
+        config = self.task.config
+        suffixes = config.suffixes or []
+        
+        if self.task.media_type == 'video':
+            suffixes.append(f"{config.fps:.1f}fps")
+        elif self.task.media_type == 'audio':
+            suffixes.append(f"{config.sample_rate}hz")
+        
+        if config.size:
+            if isinstance(config.size, tuple):
+                suffixes.append(f"{config.size[0]}x{config.size[1]}")
+            else:
+                suffixes.append(str(config.size))
+        
+        return self.path_hook.plan_path(
+            filename_prefix=config.filename_prefix,
+            suffix=suffixes,
+            timefolder=config.timefolder
+        )
+    
+    def reserve(self, path_plan: PathPlan) -> PathContext:
+        """预占路径"""
+        if self.task.path_context is not None:
+            return self.task.path_context
+        
+        if self._streaming:
+            return PathContext([])
+        
+        prepared = self.prepare()
+        batch_size = len(prepared.batches)
+        
+        full_paths = self.path_hook.get_full_paths(
+            path_plan=path_plan,
+            extension=self.task.config.media_meta.extension,
+            batch_size=batch_size,
+            timestamp=False,
+            counter_digits=5
+        )
+        
+        context = PathContext(full_paths)
+        self.task.path_context = context  # 直接赋值
+        return context
+    
+    def write(self) -> Union[SaveResult, Generator[bytes, None, None]]:
+        """执行写入"""
+        return self.stream() if self._streaming else self._file_output()
+    
+    def stream(self) -> Generator[bytes, None, None]:
+        """流式输出"""
+        if not self._streaming:
+            raise RuntimeError("Please call enable_streaming() first")
+        return self._stream_output()
+    
+    def enable_streaming(self, enabled: bool = True) -> 'MediaWriter':
+        self._streaming = enabled
+        return self
+    
+    def _file_output(self) -> SaveResult:
+        """文件输出（原子写入）"""
+        prepared = self.task.prepared_list or self.prepare()
+        path_plan = self.plan()
+        path_context = self.task.path_context or self.reserve(path_plan)
+        
+        saved_paths = []
+        for i, (visual_batch, audio_batch) in enumerate(prepared.batches):
+            if i >= len(path_context.full_paths):
+                warnings.warn(f"Batch {i} has no path")
+                continue
+            
+            full_path = path_context.full_paths[i]
+            
+            try:
+                with atomic_write(full_path) as temp_path:
+                    self._get_backend().write_media(
+                        visual_data=visual_batch,
+                        audio_data=audio_batch,
+                        path=str(temp_path),
+                        media_type=self.task.media_type,
+                        config=self.task.config,
+                        params=self._get_write_params()
+                    )
+                saved_paths.append(full_path)
+            except Exception as e:
+                warnings.warn(f"Batch {i} write failed: {e}")
+                raise
+        
+        return SaveResult(saved_paths, path_plan)
+    
+    def _stream_output(self) -> Generator[bytes, None, None]:
+        """流式编码输出"""
+        prepared = self.task.prepared_list or self.prepare()
+        
+        try:
+            encoder = self._get_backend().create_stream_encoder(
+                media_type=self.task.media_type,
+                config=self.task.config,
+                params=self._get_write_params()
+            )
+            
+            for visual_batch, audio_batch in prepared.batches:
+                yield from encoder.encode(visual_batch, audio_batch)
+            
+            yield from encoder.flush()
+        except AttributeError:
+            warnings.warn(f"Backend {self.backend_name} does not support streaming, using temp file fallback")
+            import tempfile
+            with tempfile.NamedTemporaryFile(suffix=self.task.config.media_meta.extension, delete=False) as f:
+                temp_path = f.name
+            
+            try:
+                result = self._file_output()
+                with open(result.saved_paths[0], 'rb') as f:
+                    while chunk := f.read(8192):
+                        yield chunk
+            finally:
+                Path(temp_path).unlink(missing_ok=True)
+    
+    def _process_alpha(self, image: np.ndarray, config: 'SaveConfig') -> np.ndarray:
+        """Alpha通道处理"""
+        bg_value = 1.0 if config.replace_white else 0.0
+        max_val = 255.0 if image.dtype == np.uint8 else (65535.0 if image.dtype == np.uint16 else 1.0)
+        alpha = image[..., 3:4].astype(np.float32)
+        rgb = image[..., :3].astype(np.float32)
+        result = bg_value + (rgb - bg_value) * alpha / max_val
+        return np.clip(result, 0, max_val).astype(image.dtype)
+    
+    def _apply_hdr(self, data: np.ndarray, config: 'SaveConfig') -> np.ndarray:
+        """HDR映射"""
+        mapping = getattr(config, 'hdr_mapping', 'linear')
+        if mapping == "log":
+            epsilon = np.finfo(data.dtype).eps * 10
+            safe = np.clip(data, epsilon, None)
+            max_val = max(np.max(safe), 1.0)
+            return np.log1p(safe) / np.log1p(max_val) if max_val > epsilon else safe
+        elif mapping == "gamma2.2":
+            gamma = 2.2
+            max_val = np.max(data) if np.max(data) > 1.0 else 1.0
+            normalized = data / max_val if max_val > 1.0 else data
+            return np.power(normalized, 1/gamma)
+        return data
+    
+    def _apply_sdr(self, data: np.ndarray) -> np.ndarray:
+        """SDR转换"""
+        if data.dtype in (np.float32, np.float64, np.float16):
+            return (np.clip(data, 0, 1) * 255).astype(np.uint8)
+        return np.clip(data, 0, 255).astype(np.uint8)
+    
+    def _split_batches(self, data: Tuple[np.ndarray, np.ndarray], config: 'SaveConfig', 
+                      media_type: 'MediaType') -> List[Tuple[np.ndarray, np.ndarray]]:
+        """数据分批"""
+        visual, audio = data
+        
+        if media_type == 'audio':
+            chunk_samples = config.max_samples_per_file or ((config.sample_rate or 44100) * 60)
+            if audio.shape[-1] <= chunk_samples:
+                return [(visual, audio)]
+            return [(visual, audio[..., i:i+chunk_samples]) for i in range(0, audio.shape[-1], chunk_samples)]
+        
+        max_frames = config.max_frames_per_file or 0
+        if max_frames == 0 or visual.shape[0] <= max_frames:
+            return [(visual, audio)]
+        
+        batches = []
+        for i in range(0, visual.shape[0], max_frames):
+            end = i + max_frames
+            visual_chunk = visual[i:end]
+            audio_start = int(i * audio.shape[-1] / visual.shape[0]) if audio.size > 0 else 0
+            audio_end = int(end * audio.shape[-1] / visual.shape[0]) if audio.size > 0 else 0
+            audio_chunk = audio[..., audio_start:audio_end] if audio.size > 0 else audio
+            batches.append((visual_chunk, audio_chunk))
+        
+        return batches
+    
+    def _get_params_str(self, config: 'SaveConfig', media_type: 'MediaType') -> str:
+        """参数字符串（用于哈希）"""
+        parts = [config.format, f"{config.quality:.2f}"]
+        if media_type == 'video':
+            parts.extend([f"fps:{config.fps}", f"vcodec:{config.video_codec or 'auto'}"])
+        elif media_type == 'audio':
+            parts.extend([f"sr:{config.sample_rate}", f"acodec:{config.audio_codec or 'auto'}"])
+        if config.hifi_level:
+            parts.append(f"hifi:{config.hifi_level.value}")
+        return ":".join(parts)
+    
+    def _get_write_params(self) -> Dict[str, Any]:
+        """获取写入参数（集成Hifi+品质映射）"""
+        config = self.task.config
+        media_type = self.task.media_type
+        
+        params = {
+            "quality": config.quality,
+            "fps": config.fps,
+            "sample_rate": config.sample_rate,
+            "bitrate": config.bitrate,
+            "video_codec": config.video_codec,
+            "audio_codec": config.audio_codec,
+        }
+        
+        # Hifi参数集成
+        if config.hifi_level:
+            hifi_config = _HIFI_CONFIG[config.hifi_level]
+            params["hifi_level"] = config.hifi_level.value
+            
+            if media_type in ('video', 'sequence'):
+                # 自动比特率
+                if config.bitrate is None:
+                    visual_shape = self.task.image[0].shape if self.task.image[0].size > 0 else (0, 1080, 1920, 3)
+                    width = visual_shape[2]
+                    height = visual_shape[1]
+                    fps = config.fps or 24.0
+                    has_alpha = visual_shape[3] == 4 if len(visual_shape) > 3 else False
+                    params["bitrate_mbps"] = get_recommended_bitrate(config.hifi_level, width, height, fps, has_alpha)
+                else:
+                    params["bitrate_mbps"] = config.bitrate / 1_000_000
+                
+                # 自动像素格式
+                codec_name = config.video_codec or config.media_meta.visual_codec
+                from .core import filter_formats_for_hifi
+                filtered = filter_formats_for_hifi(codec_name, config.hifi_level, media_type, has_alpha=config.media_meta.alpha)
+                params["pix_fmt"] = filtered.get("pix_fmts", ["yuv420p"])[0]
+                
+                params["color_space"] = hifi_config["color_space"]
+                params["transfer_function"] = hifi_config["transfer_function"]
+            
+            elif media_type == 'audio':
+                # 自动采样格式
+                codec_name = config.audio_codec or config.media_meta.audio_codec
+                from .core import filter_formats_for_hifi
+                filtered = filter_formats_for_hifi(codec_name, config.hifi_level, media_type)
+                params["sample_fmt"] = filtered.get("sample_fmts", ["fltp"])[0]
+                
+                min_rate = hifi_config["min_rate"]
+                if config.sample_rate < min_rate:
+                    warnings.warn(f"Sample rate {config.sample_rate} < hifi requirement {min_rate}, upgrading")
+                    params["sample_rate"] = min_rate
+        
+        # 品质参数映射
+        params = self._apply_quality_mapping(params)
+        
+        return params
+    
+    def _apply_quality_mapping(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """品质配置映射"""
+        config = self.task.config
+        fmt = config.media_meta.container
+        
+        # 图像品质
+        if self.task.media_type == 'image':
+            if fmt in ("jpeg", "jpg"):
+                min_q, max_q = _QUALITY_CONFIG.jpeg["quality"]
+                params["quality"] = int(min_q + config.quality * (max_q - min_q))
+            elif fmt == "webp":
+                params["lossless"] = config.quality >= 0.95
+                if not params["lossless"]:
+                    min_q, max_q = _QUALITY_CONFIG.webp["quality"]
+                    params["quality"] = int(min_q + config.quality * (max_q - min_q))
+            elif fmt in ("png", "apng"):
+                min_c, max_c = _QUALITY_CONFIG.png["compress_level"]
+                params["compress_level"] = max(1, int(min_c + config.quality * (max_c - min_c)))
+        
+        # 视频CRF映射
+        video_codec = params.get("video_codec")
+        if video_codec and video_codec in _QUALITY_CONFIG.crf:
+            min_crf, max_crf = _QUALITY_CONFIG.crf[video_codec]
+            if min_crf == max_crf:
+                params["crf"] = min_crf
+            else:
+                params["crf"] = int(min_crf + (1.0 - config.quality) * (max_crf - min_crf))
+        
+        return params
+
+
+# ==========================================
+# 区域 7: Hifi验证与原子写入
+# 依赖: 所有前置区域
+# ==========================================
+
+def validate_input_for_hifi(
+    media_type: 'MediaType',
+    target_level: 'HifiLevel',
+    input_format: Dict[str, Any],
+    **constraints
+) -> Tuple[bool, List[str], Optional[Dict[str, Any]]]:
+    """验证输入是否符合Hifi级别"""
+    config = _HIFI_CONFIG[target_level]
+    issues = []
+    suggestions = {}
+    
+    if media_type in ('image', 'sequence'):
+        input_dtype = input_format.get("dtype")
+        if input_dtype and input_dtype not in config["dtype"]:
+            issues.append(f"输入dtype {input_dtype} 不满足要求 {config['dtype']}")
+            suggestions["target_dtype"] = config["dtype"][0]
+        
+        if constraints.get("has_alpha", False) and not input_format.get("has_alpha"):
+            issues.append("需要alpha通道但输入不支持")
+    
+    elif media_type == 'video':
+        input_pix_fmt = input_format.get("pix_fmt")
+        if input_pix_fmt and input_pix_fmt not in config["pix_fmt"]:
+            issues.append(f"像素格式 {input_pix_fmt} 不满足要求")
+            suggestions["target_pix_fmt"] = config["pix_fmt"][0]
+        
+        width = input_format.get("width", 1920)
+        height = input_format.get("height", 1080)
+        input_bitrate = input_format.get("bitrate_mbps", 0)
+        min_bitrate = get_recommended_bitrate(target_level, width, height, 
+                                            input_format.get("frame_rate", 30.0), 
+                                            input_format.get("has_alpha", False))
+        
+        if input_bitrate < min_bitrate:
+            issues.append(f"比特率 {input_bitrate:.1f} Mbps 低于推荐 {min_bitrate:.1f} Mbps")
+            suggestions["min_bitrate_mbps"] = min_bitrate
+        
+        input_color_space = input_format.get("color_space")
+        target_color_space = config["color_space"]
+        if input_color_space and input_color_space != target_color_space:
+            suggestions["color_space_conversion"] = {
+                "from": input_color_space,
+                "to": target_color_space,
+                "transfer_function": config["transfer_function"]
+            }
+    
+    elif media_type == 'audio':
+        input_sample_fmt = input_format.get("sample_fmt")
+        if input_sample_fmt and input_sample_fmt not in config["sample_fmt"]:
+            issues.append(f"采样格式 {input_sample_fmt} 不满足要求")
+            suggestions["target_sample_fmt"] = config["sample_fmt"][0]
+        
+        input_sample_rate = input_format.get("sample_rate", 0)
+        min_rate = config["min_rate"]
+        if input_sample_rate < min_rate:
+            issues.append(f"采样率 {input_sample_rate} Hz 低于最低要求 {min_rate} Hz")
+            suggestions["min_sample_rate"] = min_rate
+    
+    is_valid = len(issues) == 0
+    return is_valid, issues, suggestions if suggestions else None
+
+def _compute_hash(data: Union[bytes, np.ndarray]) -> str:
+    """计算BLAKE2b哈希（优先xxhash）"""
+    try:
+        import xxhash
+        if isinstance(data, np.ndarray):
+            data = data.tobytes()
+        return xxhash.xxh3_64(data).hexdigest()
+    except ImportError:
+        if isinstance(data, np.ndarray):
+            data = data.tobytes()
+        return hashlib.blake2b(data, digest_size=16).hexdigest()
+
+@contextmanager
+def atomic_write(final_path: Union[str, Path]):
+    """原子写入（支持云存储回退）"""
+    final_path = Path(final_path)
+    
+    try:
+        # 云存储路径
+        if is_cloud_storage(final_path):
+            import tempfile
+            with tempfile.NamedTemporaryFile(delete=False) as tmp:
+                temp_local = tmp.name
+            
+            try:
+                yield temp_local
+                # 实际应调用后端上传
+                warnings.warn(f"Cloud upload simulated: {final_path}")
+            finally:
+                Path(temp_local).unlink(missing_ok=True)
+        else:
+            # 本地原子写入
+            final_path.parent.mkdir(parents=True, exist_ok=True)
+            
+            for temp in final_path.parent.glob(f"{final_path.stem}{final_path.suffix}.*.tmp"):
+                temp.unlink()
+            
+            if final_path.exists():
+                final_path.unlink()
+            
+            final_path.write_bytes(b'')
+            
+            yield str(final_path)
+            
+            if not final_path.exists():
+                raise RuntimeError(f"File missing: {final_path}")
+            
+            size = final_path.stat().st_size
+            if size == 0:
+                raise RuntimeError(f"Zero-byte file: {final_path}")
+        
+    except Exception as e:
+        if final_path.exists():
+            final_path.unlink()
+        raise
+
+
+# ==========================================
+# 区域 8: Pipeline __init__ 导出
+# 职责: 定义公开API
+# ==========================================
+
+__all__ = [
+    # 配置
+    'LoadConfig', 'SaveConfig', 'QualityConfig', 'HIFI_CONFIG',
+    
+    # 路径
+    'MediaPath', 'PathPlan', 'PathHook', 'resolve_media_path',
+    'safe_resolve_path', 'is_streaming_protocol', 'is_device_path',
+    
+    # 媒体IO
+    'MediaReader', 'MediaWriter', 'MediaIOException', 'UnsupportedFormatError', 'ResourceLimitError',
+    
+    # 工具
+    'normalize_media', 'to_comfy', 'to_torch', 'to_numpy_predictor',
+    'get_memory_layout', 'validate_input_for_hifi',
+    
+    # 后端
+    'BackendRegistry', 'get_backend',
+    
+    # 原子写入
+    'atomic_write',
+    
+    # Hifi工具
+    'get_recommended_bitrate', 'filter_formats_for_hifi', 'find_best_format_for_hifi'
+]

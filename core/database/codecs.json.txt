@@ -1,0 +1,8841 @@
+{
+  "012v": {
+    "id": 199,
+    "name": "012v",
+    "long_name": "Uncompressed 4:2:2 10-bit",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "012v"
+  },
+  "4xm": {
+    "id": 34,
+    "name": "4xm",
+    "long_name": "4X Movie",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "4xm"
+  },
+  "8bps": {
+    "id": 48,
+    "name": "8bps",
+    "long_name": "QuickTime 8BPS video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "8bps"
+  },
+  "8svx_exp": {
+    "id": 86070,
+    "name": "8svx_exp",
+    "long_name": "8SVX exponential",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "u8p"
+    ],
+    "type": "audio",
+    "family": "8svx_exp"
+  },
+  "8svx_fib": {
+    "id": 86071,
+    "name": "8svx_fib",
+    "long_name": "8SVX fibonacci",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "u8p"
+    ],
+    "type": "audio",
+    "family": "8svx_fib"
+  },
+  "a64multi": {
+    "id": 142,
+    "name": "a64multi",
+    "long_name": "Multicolor charset for Commodore 64",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 34,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "gray"
+    ],
+    "type": "video",
+    "family": "a64multi"
+  },
+  "a64multi5": {
+    "id": 143,
+    "name": "a64multi5",
+    "long_name": "Multicolor charset for Commodore 64, extended with 5th color (colram)",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 34,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "gray"
+    ],
+    "type": "video",
+    "family": "a64multi5"
+  },
+  "aac": {
+    "id": 86018,
+    "name": "aac",
+    "long_name": "AAC (Advanced Audio Coding)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 98,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "aac"
+  },
+  "aac_fixed": {
+    "id": 86018,
+    "name": "aac_fixed",
+    "long_name": "AAC (Advanced Audio Coding)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "s32p"
+    ],
+    "type": "audio",
+    "family": "aac"
+  },
+  "aac_latm": {
+    "id": 86065,
+    "name": "aac_latm",
+    "long_name": "AAC LATM (Advanced Audio Coding LATM syntax)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "aac_latm"
+  },
+  "aac_mf": {
+    "id": 86018,
+    "name": "aac_mf",
+    "long_name": "AAC via MediaFoundation",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 589858,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "aac"
+  },
+  "aasc": {
+    "id": 74,
+    "name": "aasc",
+    "long_name": "Autodesk RLE",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "aasc"
+  },
+  "ac3": {
+    "id": 86019,
+    "name": "ac3",
+    "long_name": "ATSC A/52A (AC-3)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "ac3"
+  },
+  "ac3_fixed": {
+    "id": 86019,
+    "name": "ac3_fixed",
+    "long_name": "ATSC A/52A (AC-3)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s32p"
+    ],
+    "type": "audio",
+    "family": "ac3"
+  },
+  "ac3_mf": {
+    "id": 86019,
+    "name": "ac3_mf",
+    "long_name": "AC3 via MediaFoundation",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 589858,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "ac3"
+  },
+  "acelp.kelvin": {
+    "id": 86106,
+    "name": "acelp.kelvin",
+    "long_name": "Sipro ACELP.KELVIN",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 258,
+    "cap_flags": [
+      "dr1",
+      "frame_threads"
+    ],
+    "type": "audio",
+    "family": "acelp.kelvin"
+  },
+  "adpcm_4xm": {
+    "id": 69639,
+    "name": "adpcm_4xm",
+    "long_name": "ADPCM 4X Movie",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_adx": {
+    "id": 69641,
+    "name": "adpcm_adx",
+    "long_name": "SEGA CRI ADX ADPCM",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048610,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_afc": {
+    "id": 69663,
+    "name": "adpcm_afc",
+    "long_name": "ADPCM Nintendo Gamecube AFC",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_agm": {
+    "id": 69673,
+    "name": "adpcm_agm",
+    "long_name": "ADPCM AmuseGraphics Movie",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_aica": {
+    "id": 69670,
+    "name": "adpcm_aica",
+    "long_name": "ADPCM Yamaha AICA",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_argo": {
+    "id": 69674,
+    "name": "adpcm_argo",
+    "long_name": "ADPCM Argonaut Games",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ct": {
+    "id": 69644,
+    "name": "adpcm_ct",
+    "long_name": "ADPCM Creative Technology",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_dtk": {
+    "id": 69665,
+    "name": "adpcm_dtk",
+    "long_name": "ADPCM Nintendo Gamecube DTK",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ea": {
+    "id": 69642,
+    "name": "adpcm_ea",
+    "long_name": "ADPCM Electronic Arts",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ea_maxis_xa": {
+    "id": 69658,
+    "name": "adpcm_ea_maxis_xa",
+    "long_name": "ADPCM Electronic Arts Maxis CDROM XA",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ea_r1": {
+    "id": 69652,
+    "name": "adpcm_ea_r1",
+    "long_name": "ADPCM Electronic Arts R1",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ea_r2": {
+    "id": 69654,
+    "name": "adpcm_ea_r2",
+    "long_name": "ADPCM Electronic Arts R2",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ea_r3": {
+    "id": 69653,
+    "name": "adpcm_ea_r3",
+    "long_name": "ADPCM Electronic Arts R3",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ea_xas": {
+    "id": 69657,
+    "name": "adpcm_ea_xas",
+    "long_name": "ADPCM Electronic Arts XAS",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_acorn": {
+    "id": 69682,
+    "name": "adpcm_ima_acorn",
+    "long_name": "ADPCM IMA Acorn Replay",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_alp": {
+    "id": 69678,
+    "name": "adpcm_ima_alp",
+    "long_name": "ADPCM IMA High Voltage Software ALP",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048642,
+    "cap_flags": [
+      "dr1",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_amv": {
+    "id": 69651,
+    "name": "adpcm_ima_amv",
+    "long_name": "ADPCM IMA AMV",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_apc": {
+    "id": 69661,
+    "name": "adpcm_ima_apc",
+    "long_name": "ADPCM IMA CRYO APC",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_apm": {
+    "id": 69677,
+    "name": "adpcm_ima_apm",
+    "long_name": "ADPCM IMA Ubisoft APM",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048642,
+    "cap_flags": [
+      "dr1",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_cunning": {
+    "id": 69680,
+    "name": "adpcm_ima_cunning",
+    "long_name": "ADPCM IMA Cunning Developments",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_dat4": {
+    "id": 69671,
+    "name": "adpcm_ima_dat4",
+    "long_name": "ADPCM IMA Eurocom DAT4",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_dk3": {
+    "id": 69634,
+    "name": "adpcm_ima_dk3",
+    "long_name": "ADPCM IMA Duck DK3",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_dk4": {
+    "id": 69635,
+    "name": "adpcm_ima_dk4",
+    "long_name": "ADPCM IMA Duck DK4",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_ea_eacs": {
+    "id": 69656,
+    "name": "adpcm_ima_ea_eacs",
+    "long_name": "ADPCM IMA Electronic Arts EACS",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_ea_sead": {
+    "id": 69655,
+    "name": "adpcm_ima_ea_sead",
+    "long_name": "ADPCM IMA Electronic Arts SEAD",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_iss": {
+    "id": 69659,
+    "name": "adpcm_ima_iss",
+    "long_name": "ADPCM IMA Funcom ISS",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_moflex": {
+    "id": 69681,
+    "name": "adpcm_ima_moflex",
+    "long_name": "ADPCM IMA MobiClip MOFLEX",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_mtf": {
+    "id": 69679,
+    "name": "adpcm_ima_mtf",
+    "long_name": "ADPCM IMA Capcom's MT Framework",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_oki": {
+    "id": 69664,
+    "name": "adpcm_ima_oki",
+    "long_name": "ADPCM IMA Dialogic OKI",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_qt": {
+    "id": 69632,
+    "name": "adpcm_ima_qt",
+    "long_name": "ADPCM IMA QuickTime",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_rad": {
+    "id": 69666,
+    "name": "adpcm_ima_rad",
+    "long_name": "ADPCM IMA Radical",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_smjpeg": {
+    "id": 69637,
+    "name": "adpcm_ima_smjpeg",
+    "long_name": "ADPCM IMA Loki SDL MJPEG",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_ssi": {
+    "id": 69675,
+    "name": "adpcm_ima_ssi",
+    "long_name": "ADPCM IMA Simon & Schuster Interactive",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048642,
+    "cap_flags": [
+      "dr1",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_wav": {
+    "id": 69633,
+    "name": "adpcm_ima_wav",
+    "long_name": "ADPCM IMA WAV",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ima_ws": {
+    "id": 69636,
+    "name": "adpcm_ima_ws",
+    "long_name": "ADPCM IMA Westwood",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048642,
+    "cap_flags": [
+      "dr1",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_ms": {
+    "id": 69638,
+    "name": "adpcm_ms",
+    "long_name": "ADPCM Microsoft",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_mtaf": {
+    "id": 69672,
+    "name": "adpcm_mtaf",
+    "long_name": "ADPCM MTAF",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_psx": {
+    "id": 69669,
+    "name": "adpcm_psx",
+    "long_name": "ADPCM Playstation",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_sbpro_2": {
+    "id": 69649,
+    "name": "adpcm_sbpro_2",
+    "long_name": "ADPCM Sound Blaster Pro 2-bit",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_sbpro_3": {
+    "id": 69648,
+    "name": "adpcm_sbpro_3",
+    "long_name": "ADPCM Sound Blaster Pro 2.6-bit",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_sbpro_4": {
+    "id": 69647,
+    "name": "adpcm_sbpro_4",
+    "long_name": "ADPCM Sound Blaster Pro 4-bit",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_swf": {
+    "id": 69645,
+    "name": "adpcm_swf",
+    "long_name": "ADPCM Shockwave Flash",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_thp": {
+    "id": 69650,
+    "name": "adpcm_thp",
+    "long_name": "ADPCM Nintendo THP",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_thp_le": {
+    "id": 69668,
+    "name": "adpcm_thp_le",
+    "long_name": "ADPCM Nintendo THP (little-endian)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_vima": {
+    "id": 69662,
+    "name": "adpcm_vima",
+    "long_name": "LucasArts VIMA audio",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_xa": {
+    "id": 69640,
+    "name": "adpcm_xa",
+    "long_name": "ADPCM CDROM XA",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_xmd": {
+    "id": 69683,
+    "name": "adpcm_xmd",
+    "long_name": "ADPCM Konami XMD",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_yamaha": {
+    "id": 69646,
+    "name": "adpcm_yamaha",
+    "long_name": "ADPCM Yamaha",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "adpcm_zork": {
+    "id": 69676,
+    "name": "adpcm_zork",
+    "long_name": "ADPCM Zork",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "adpcm"
+  },
+  "agm": {
+    "id": 239,
+    "name": "agm",
+    "long_name": "Amuse Graphics Movie",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "agm"
+  },
+  "aic": {
+    "id": 168,
+    "name": "aic",
+    "long_name": "Apple Intermediate Codec",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "aic"
+  },
+  "alac": {
+    "id": 86032,
+    "name": "alac",
+    "long_name": "ALAC (Apple Lossless Audio Codec)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048642,
+    "cap_flags": [
+      "dr1",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s32p",
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "alac"
+  },
+  "alias_pix": {
+    "id": 175,
+    "name": "alias_pix",
+    "long_name": "Alias/Wavefront PIX image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "bgr24",
+      "gray"
+    ],
+    "type": "video",
+    "family": "alias_pix"
+  },
+  "als": {
+    "id": 86061,
+    "name": "als",
+    "long_name": "MPEG-4 Audio Lossless Coding (ALS)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1282,
+    "cap_flags": [
+      "dr1",
+      "frame_threads",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "als"
+  },
+  "amrnb": {
+    "id": 73728,
+    "name": "amrnb",
+    "long_name": "AMR-NB (Adaptive Multi-Rate NarrowBand)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "amr"
+  },
+  "amrwb": {
+    "id": 73729,
+    "name": "amrwb",
+    "long_name": "AMR-WB (Adaptive Multi-Rate WideBand)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "amr"
+  },
+  "amv": {
+    "id": 107,
+    "name": "amv",
+    "long_name": "AMV Video",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048576,
+    "cap_flags": [
+      "raw_mask_1048576"
+    ],
+    "pix_fmt": [
+      "yuvj420p"
+    ],
+    "type": "video",
+    "family": "amv"
+  },
+  "anm": {
+    "id": 134,
+    "name": "anm",
+    "long_name": "Deluxe Paint Animation",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "anm"
+  },
+  "ansi": {
+    "id": 141,
+    "name": "ansi",
+    "long_name": "ASCII/ANSI art",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "ansi"
+  },
+  "anull": {
+    "id": 135171,
+    "name": "anull",
+    "long_name": "null audio",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 65536,
+    "cap_flags": [
+      "raw_mask_65536"
+    ],
+    "sample_fmt": [
+      "u8",
+      "u8p",
+      "s16",
+      "s16p",
+      "s32",
+      "s32p",
+      "s64",
+      "s64p",
+      "flt",
+      "fltp",
+      "dbl",
+      "dblp"
+    ],
+    "type": "audio",
+    "family": "anull"
+  },
+  "apac": {
+    "id": 86115,
+    "name": "apac",
+    "long_name": "Marian's A-pac audio",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 290,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "frame_threads"
+    ],
+    "sample_fmt": [
+      "u8p",
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "apac"
+  },
+  "ape": {
+    "id": 86048,
+    "name": "ape",
+    "long_name": "Monkey's Audio",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 290,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "frame_threads"
+    ],
+    "sample_fmt": [
+      "u8p",
+      "s16p",
+      "s32p"
+    ],
+    "type": "audio",
+    "family": "ape"
+  },
+  "apng": {
+    "id": 210,
+    "name": "apng",
+    "long_name": "APNG (Animated Portable Network Graphics) image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048610,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "rgb24",
+      "rgba",
+      "rgb48be",
+      "rgba64be",
+      "pal8",
+      "gray",
+      "ya8",
+      "gray16be",
+      "ya16be"
+    ],
+    "type": "video",
+    "family": "apng"
+  },
+  "aptx": {
+    "id": 86101,
+    "name": "aptx",
+    "long_name": "aptX (Audio Processing Technology for Bluetooth)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s32p"
+    ],
+    "type": "audio",
+    "family": "aptx"
+  },
+  "aptx_hd": {
+    "id": 86102,
+    "name": "aptx_hd",
+    "long_name": "aptX HD (Audio Processing Technology for Bluetooth)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s32p"
+    ],
+    "type": "audio",
+    "family": "aptx_hd"
+  },
+  "arbc": {
+    "id": 238,
+    "name": "arbc",
+    "long_name": "Gryphon's Anim Compressor",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "arbc"
+  },
+  "argo": {
+    "id": 252,
+    "name": "argo",
+    "long_name": "Argonaut Games Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "argo"
+  },
+  "ass": {
+    "id": 94230,
+    "name": "ass",
+    "long_name": "ASS (Advanced SubStation Alpha) subtitle",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "ass"
+  },
+  "asv1": {
+    "id": 31,
+    "name": "asv1",
+    "long_name": "ASUS V1",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "asv1"
+  },
+  "asv2": {
+    "id": 32,
+    "name": "asv2",
+    "long_name": "ASUS V2",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "asv2"
+  },
+  "atrac1": {
+    "id": 86062,
+    "name": "atrac1",
+    "long_name": "ATRAC1 (Adaptive TRansform Acoustic Coding)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "atrac1"
+  },
+  "atrac3": {
+    "id": 86047,
+    "name": "atrac3",
+    "long_name": "ATRAC3 (Adaptive TRansform Acoustic Coding 3)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 258,
+    "cap_flags": [
+      "dr1",
+      "frame_threads"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "atrac3"
+  },
+  "atrac3al": {
+    "id": 86098,
+    "name": "atrac3al",
+    "long_name": "ATRAC3 AL (Adaptive TRansform Acoustic Coding 3 Advanced Lossless)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 258,
+    "cap_flags": [
+      "dr1",
+      "frame_threads"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "atrac3al"
+  },
+  "atrac3plus": {
+    "id": 86055,
+    "name": "atrac3plus",
+    "long_name": "ATRAC3+ (Adaptive TRansform Acoustic Coding 3+)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "atrac3plus"
+  },
+  "atrac3plusal": {
+    "id": 86099,
+    "name": "atrac3plusal",
+    "long_name": "ATRAC3+ AL (Adaptive TRansform Acoustic Coding 3+ Advanced Lossless)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "atrac3plusal"
+  },
+  "atrac9": {
+    "id": 86104,
+    "name": "atrac9",
+    "long_name": "ATRAC9 (Adaptive TRansform Acoustic Coding 9)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1282,
+    "cap_flags": [
+      "dr1",
+      "frame_threads",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "atrac9"
+  },
+  "aura": {
+    "id": 123,
+    "name": "aura",
+    "long_name": "Auravision AURA",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "aura"
+  },
+  "aura2": {
+    "id": 124,
+    "name": "aura2",
+    "long_name": "Auravision Aura 2",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "aura2"
+  },
+  "av1": {
+    "id": 225,
+    "name": "av1",
+    "long_name": "libaom AV1",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4227106,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuv422p",
+      "yuv444p",
+      "gbrp",
+      "yuv420p10le",
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuv420p12le",
+      "yuv422p12le",
+      "yuv444p12le",
+      "gbrp10le",
+      "gbrp12le",
+      "gray",
+      "gray10le",
+      "gray12le"
+    ],
+    "type": "video",
+    "family": "av1"
+  },
+  "av1_cuvid": {
+    "id": 225,
+    "name": "av1_cuvid",
+    "long_name": "Nvidia CUVID AV1 decoder",
+    "is_decoder": true,
+    "is_hw_accelerated": true,
+    "capabilities": 393248,
+    "cap_flags": [
+      "subframes"
+    ],
+    "hardware_acceleration": {
+      "vendor": "NVIDIA",
+      "tech": "CUVID",
+      "enabled": true
+    },
+    "type": "video",
+    "family": "av1"
+  },
+  "av1_nvenc": {
+    "id": 225,
+    "name": "av1_nvenc",
+    "long_name": "NVIDIA NVENC av1 encoder",
+    "is_encoder": true,
+    "is_hw_accelerated": true,
+    "capabilities": 3407906,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "hardware_acceleration": {
+      "vendor": "NVIDIA",
+      "tech": "NVENC",
+      "enabled": true
+    },
+    "pix_fmt": [
+      "yuv420p",
+      "nv12",
+      "p010le",
+      "yuv444p",
+      "p016le",
+      "yuv444p16le",
+      "bgr0",
+      "bgra",
+      "rgb0",
+      "rgba",
+      "x2rgb10le",
+      "x2bgr10le",
+      "gbrp",
+      "gbrp16le",
+      "cuda",
+      "d3d11"
+    ],
+    "type": "video",
+    "family": "av1"
+  },
+  "avrn": {
+    "id": 205,
+    "name": "avrn",
+    "long_name": "Avid AVI Codec",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "avrn"
+  },
+  "avrp": {
+    "id": 198,
+    "name": "avrp",
+    "long_name": "Avid 1:1 10-bit RGB Packer",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "gbrp10le"
+    ],
+    "type": "video",
+    "family": "avrp"
+  },
+  "avs": {
+    "id": 82,
+    "name": "avs",
+    "long_name": "AVS (Audio Video Standard) video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "avs"
+  },
+  "avui": {
+    "id": 200,
+    "name": "avui",
+    "long_name": "Avid Meridien Uncompressed",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "avui"
+  },
+  "bethsoftvid": {
+    "id": 103,
+    "name": "bethsoftvid",
+    "long_name": "Bethesda VID video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "bethsoftvid"
+  },
+  "bfi": {
+    "id": 117,
+    "name": "bfi",
+    "long_name": "Brute Force & Ignorance",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "bfi"
+  },
+  "binkaudio_dct": {
+    "id": 86064,
+    "name": "binkaudio_dct",
+    "long_name": "Bink Audio (DCT)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "binkaudio_dct"
+  },
+  "binkaudio_rdft": {
+    "id": 86063,
+    "name": "binkaudio_rdft",
+    "long_name": "Bink Audio (RDFT)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "binkaudio_rdft"
+  },
+  "binkvideo": {
+    "id": 135,
+    "name": "binkvideo",
+    "long_name": "Bink video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "binkvideo"
+  },
+  "bintext": {
+    "id": 98307,
+    "name": "bintext",
+    "long_name": "Binary text",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "bintext"
+  },
+  "bitpacked": {
+    "id": 226,
+    "name": "bitpacked",
+    "long_name": "Bitpacked",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "yuv422p10le"
+    ],
+    "type": "video",
+    "family": "bitpacked"
+  },
+  "bmp": {
+    "id": 78,
+    "name": "bmp",
+    "long_name": "BMP (Windows and OS/2 bitmap)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "bgra",
+      "bgr24",
+      "rgb565le",
+      "rgb555le",
+      "rgb444le",
+      "rgb8",
+      "bgr8",
+      "rgb4_byte",
+      "bgr4_byte",
+      "gray",
+      "pal8",
+      "monob"
+    ],
+    "type": "video",
+    "family": "bmp"
+  },
+  "bmv_audio": {
+    "id": 86072,
+    "name": "bmv_audio",
+    "long_name": "Discworld II BMV audio",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "bmv_audio"
+  },
+  "bmv_video": {
+    "id": 153,
+    "name": "bmv_video",
+    "long_name": "Discworld II BMV video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "bmv_video"
+  },
+  "bonk": {
+    "id": 86113,
+    "name": "bonk",
+    "long_name": "Bonk audio",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 290,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "frame_threads"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "bonk"
+  },
+  "brender_pix": {
+    "id": 176,
+    "name": "brender_pix",
+    "long_name": "BRender PIX image",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "brender_pix"
+  },
+  "c93": {
+    "id": 102,
+    "name": "c93",
+    "long_name": "Interplay C93",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "c93"
+  },
+  "camstudio": {
+    "id": 79,
+    "name": "camstudio",
+    "long_name": "CamStudio",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "camstudio"
+  },
+  "camtasia": {
+    "id": 56,
+    "name": "camtasia",
+    "long_name": "TechSmith Screen Capture Codec",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "camtasia"
+  },
+  "cavs": {
+    "id": 87,
+    "name": "cavs",
+    "long_name": "Chinese AVS (Audio Video Standard) (AVS1-P2, JiZhun profile)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 34,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "type": "video",
+    "family": "cavs"
+  },
+  "cbd2_dpcm": {
+    "id": 81928,
+    "name": "cbd2_dpcm",
+    "long_name": "DPCM Cuberoot-Delta-Exact",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "cbd2_dpcm"
+  },
+  "cc_dec": {
+    "id": 94218,
+    "name": "cc_dec",
+    "long_name": "Closed Captions (EIA-608 / CEA-708)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 32,
+    "cap_flags": [
+      "subframes"
+    ],
+    "type": "subtitle",
+    "family": "cc_dec"
+  },
+  "cdgraphics": {
+    "id": 132,
+    "name": "cdgraphics",
+    "long_name": "CD Graphics video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "cdgraphics"
+  },
+  "cdtoons": {
+    "id": 245,
+    "name": "cdtoons",
+    "long_name": "CDToons video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "cdtoons"
+  },
+  "cdxl": {
+    "id": 158,
+    "name": "cdxl",
+    "long_name": "Commodore CDXL video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "cdxl"
+  },
+  "cfhd": {
+    "id": 212,
+    "name": "cfhd",
+    "long_name": "GoPro CineForm HD",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "yuv422p10le",
+      "gbrp12le",
+      "gbrap12le"
+    ],
+    "type": "video",
+    "family": "cfhd"
+  },
+  "cinepak": {
+    "id": 43,
+    "name": "cinepak",
+    "long_name": "Cinepak",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "rgb24",
+      "gray"
+    ],
+    "type": "video",
+    "family": "cinepak"
+  },
+  "clearvideo": {
+    "id": 223,
+    "name": "clearvideo",
+    "long_name": "Iterated Systems ClearVideo",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "clearvideo"
+  },
+  "cljr": {
+    "id": 36,
+    "name": "cljr",
+    "long_name": "Cirrus Logic AccuPak",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "yuv411p"
+    ],
+    "type": "video",
+    "family": "cljr"
+  },
+  "cllc": {
+    "id": 165,
+    "name": "cllc",
+    "long_name": "Canopus Lossless Codec",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "cllc"
+  },
+  "comfortnoise": {
+    "id": 86077,
+    "name": "comfortnoise",
+    "long_name": "RFC 3389 comfort noise generator",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "comfortnoise"
+  },
+  "cook": {
+    "id": 86036,
+    "name": "cook",
+    "long_name": "Cook / Cooker / Gecko (RealAudio G2)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "cook"
+  },
+  "cpia": {
+    "id": 206,
+    "name": "cpia",
+    "long_name": "CPiA video format",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "cpia"
+  },
+  "cri": {
+    "id": 253,
+    "name": "cri",
+    "long_name": "Cintel RAW",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "cri"
+  },
+  "cyuv": {
+    "id": 26,
+    "name": "cyuv",
+    "long_name": "Creative YUV (CYUV)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "cyuv"
+  },
+  "dca": {
+    "id": 86020,
+    "name": "dca",
+    "long_name": "DCA (DTS Coherent Acoustics)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "s16p",
+      "s32p",
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "dca"
+  },
+  "dds": {
+    "id": 188,
+    "name": "dds",
+    "long_name": "DirectDraw Surface image decoder",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 8194,
+    "cap_flags": [
+      "dr1",
+      "intra_only"
+    ],
+    "type": "video",
+    "family": "dds"
+  },
+  "derf_dpcm": {
+    "id": 81926,
+    "name": "derf_dpcm",
+    "long_name": "DPCM Xilam DERF",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "derf_dpcm"
+  },
+  "dfa": {
+    "id": 149,
+    "name": "dfa",
+    "long_name": "Chronomaster DFA",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "dfa"
+  },
+  "dfpwm": {
+    "id": 86112,
+    "name": "dfpwm",
+    "long_name": "DFPWM1a audio",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "u8"
+    ],
+    "type": "audio",
+    "family": "dfpwm"
+  },
+  "dirac": {
+    "id": 116,
+    "name": "dirac",
+    "long_name": "SMPTE VC-2",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1056770,
+    "cap_flags": [
+      "dr1",
+      "intra_only"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuv422p",
+      "yuv444p",
+      "yuv420p10le",
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuv420p12le",
+      "yuv422p12le",
+      "yuv444p12le"
+    ],
+    "type": "video",
+    "family": "dirac"
+  },
+  "dnxhd": {
+    "id": 99,
+    "name": "dnxhd",
+    "long_name": "VC3/DNxHD",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1060866,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size",
+      "intra_only"
+    ],
+    "pix_fmt": [
+      "yuv422p",
+      "yuv422p10le",
+      "yuv444p10le",
+      "gbrp10le"
+    ],
+    "type": "video",
+    "family": "dnxhd"
+  },
+  "dolby_e": {
+    "id": 86100,
+    "name": "dolby_e",
+    "long_name": "Dolby E",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "dolby_e"
+  },
+  "dpx": {
+    "id": 128,
+    "name": "dpx",
+    "long_name": "DPX (Digital Picture Exchange) image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "gray",
+      "rgb24",
+      "rgba",
+      "abgr",
+      "gray16le",
+      "gray16be",
+      "rgb48le",
+      "rgb48be",
+      "rgba64le",
+      "rgba64be",
+      "gbrp10le",
+      "gbrp10be",
+      "gbrp12le",
+      "gbrp12be"
+    ],
+    "type": "video",
+    "family": "dpx"
+  },
+  "dsd_lsbf": {
+    "id": 86089,
+    "name": "dsd_lsbf",
+    "long_name": "DSD (Direct Stream Digital), least significant bit first",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 8194,
+    "cap_flags": [
+      "dr1",
+      "intra_only"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "dsd"
+  },
+  "dsd_lsbf_planar": {
+    "id": 86091,
+    "name": "dsd_lsbf_planar",
+    "long_name": "DSD (Direct Stream Digital), least significant bit first, planar",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 8194,
+    "cap_flags": [
+      "dr1",
+      "intra_only"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "dsd"
+  },
+  "dsd_msbf": {
+    "id": 86090,
+    "name": "dsd_msbf",
+    "long_name": "DSD (Direct Stream Digital), most significant bit first",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 8194,
+    "cap_flags": [
+      "dr1",
+      "intra_only"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "dsd"
+  },
+  "dsd_msbf_planar": {
+    "id": 86092,
+    "name": "dsd_msbf_planar",
+    "long_name": "DSD (Direct Stream Digital), most significant bit first, planar",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 8194,
+    "cap_flags": [
+      "dr1",
+      "intra_only"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "dsd"
+  },
+  "dsicinaudio": {
+    "id": 86042,
+    "name": "dsicinaudio",
+    "long_name": "Delphine Software International CIN audio",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "dsicinaudio"
+  },
+  "dsicinvideo": {
+    "id": 94,
+    "name": "dsicinvideo",
+    "long_name": "Delphine Software International CIN video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "dsicinvideo"
+  },
+  "dss_sp": {
+    "id": 86082,
+    "name": "dss_sp",
+    "long_name": "Digital Speech Standard - Standard Play mode (DSS SP)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "dss_sp"
+  },
+  "dst": {
+    "id": 86097,
+    "name": "dst",
+    "long_name": "DST (Digital Stream Transfer)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "flt"
+    ],
+    "type": "audio",
+    "family": "dst"
+  },
+  "dvaudio": {
+    "id": 86022,
+    "name": "dvaudio",
+    "long_name": "Ulead DV Audio",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "dvaudio"
+  },
+  "dvbsub": {
+    "id": 94209,
+    "name": "dvbsub",
+    "long_name": "DVB subtitles",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "dvbsub"
+  },
+  "dvdsub": {
+    "id": 94208,
+    "name": "dvdsub",
+    "long_name": "DVD subtitles",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "dvdsub"
+  },
+  "dvvideo": {
+    "id": 24,
+    "name": "dvvideo",
+    "long_name": "DV (Digital Video)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1060866,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size",
+      "intra_only"
+    ],
+    "pix_fmt": [
+      "yuv411p",
+      "yuv422p",
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "dvvideo"
+  },
+  "dxa": {
+    "id": 98,
+    "name": "dxa",
+    "long_name": "Feeble Files/ScummVM DXA",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "dxa"
+  },
+  "dxtory": {
+    "id": 155,
+    "name": "dxtory",
+    "long_name": "Dxtory",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "dxtory"
+  },
+  "dxv": {
+    "id": 189,
+    "name": "dxv",
+    "long_name": "Resolume DXV",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 12290,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size",
+      "intra_only"
+    ],
+    "pix_fmt": [
+      "rgba"
+    ],
+    "type": "video",
+    "family": "dxv"
+  },
+  "eac3": {
+    "id": 86056,
+    "name": "eac3",
+    "long_name": "ATSC A/52 E-AC-3",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "eac3"
+  },
+  "eacmv": {
+    "id": 118,
+    "name": "eacmv",
+    "long_name": "Electronic Arts CMV video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "eacmv"
+  },
+  "eamad": {
+    "id": 129,
+    "name": "eamad",
+    "long_name": "Electronic Arts Madcow Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "eamad"
+  },
+  "eatgq": {
+    "id": 121,
+    "name": "eatgq",
+    "long_name": "Electronic Arts TGQ video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "eatgq"
+  },
+  "eatgv": {
+    "id": 120,
+    "name": "eatgv",
+    "long_name": "Electronic Arts TGV video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "eatgv"
+  },
+  "eatqi": {
+    "id": 122,
+    "name": "eatqi",
+    "long_name": "Electronic Arts TQI Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "eatqi"
+  },
+  "escape124": {
+    "id": 115,
+    "name": "escape124",
+    "long_name": "Escape 124",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "escape124"
+  },
+  "escape130": {
+    "id": 169,
+    "name": "escape130",
+    "long_name": "Escape 130",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "escape130"
+  },
+  "evrc": {
+    "id": 86087,
+    "name": "evrc",
+    "long_name": "EVRC (Enhanced Variable Rate Codec)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "evrc"
+  },
+  "exr": {
+    "id": 178,
+    "name": "exr",
+    "long_name": "OpenEXR image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "grayf32le",
+      "gbrpf32le",
+      "gbrapf32le"
+    ],
+    "type": "video",
+    "family": "exr"
+  },
+  "fastaudio": {
+    "id": 86110,
+    "name": "fastaudio",
+    "long_name": "MobiClip FastAudio",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "fastaudio"
+  },
+  "ffv1": {
+    "id": 33,
+    "name": "ffv1",
+    "long_name": "FFmpeg video codec #1",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1056802,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "intra_only"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuva420p",
+      "yuva422p",
+      "yuv444p",
+      "yuva444p",
+      "yuv440p",
+      "yuv422p",
+      "yuv411p",
+      "yuv410p",
+      "bgr0",
+      "bgra",
+      "yuv420p16le",
+      "yuv422p16le",
+      "yuv444p16le",
+      "yuv444p9le",
+      "yuv422p9le",
+      "yuv420p9le",
+      "yuv420p10le",
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuv420p12le",
+      "yuv422p12le",
+      "yuv444p12le",
+      "yuva444p16le",
+      "yuva422p16le",
+      "yuva420p16le",
+      "yuva444p12le",
+      "yuva422p12le",
+      "yuva444p10le",
+      "yuva422p10le",
+      "yuva420p10le",
+      "yuva444p9le",
+      "yuva422p9le",
+      "yuva420p9le",
+      "gray16le",
+      "gray",
+      "gbrp9le",
+      "gbrp10le",
+      "gbrp12le",
+      "gbrp14le",
+      "gbrap14le",
+      "gbrap10le",
+      "gbrap12le",
+      "ya8",
+      "gray10le",
+      "gray12le",
+      "gray14le",
+      "gbrp16le",
+      "rgb48le",
+      "gbrap16le",
+      "rgba64le",
+      "gray9le",
+      "yuv420p14le",
+      "yuv422p14le",
+      "yuv444p14le",
+      "yuv440p10le",
+      "yuv440p12le"
+    ],
+    "type": "video",
+    "family": "ffv1"
+  },
+  "ffvhuff": {
+    "id": 67,
+    "name": "ffvhuff",
+    "long_name": "Huffyuv FFmpeg variant",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuv422p",
+      "yuv444p",
+      "yuv411p",
+      "yuv410p",
+      "yuv440p",
+      "gbrp",
+      "gbrp9le",
+      "gbrp10le",
+      "gbrp12le",
+      "gbrp14le",
+      "gbrp16le",
+      "gray",
+      "gray16le",
+      "yuva420p",
+      "yuva422p",
+      "yuva444p",
+      "gbrap",
+      "yuv420p9le",
+      "yuv420p10le",
+      "yuv420p12le",
+      "yuv420p14le",
+      "yuv420p16le",
+      "yuv422p9le",
+      "yuv422p10le",
+      "yuv422p12le",
+      "yuv422p14le",
+      "yuv422p16le",
+      "yuv444p9le",
+      "yuv444p10le",
+      "yuv444p12le",
+      "yuv444p14le",
+      "yuv444p16le",
+      "yuva420p9le",
+      "yuva420p10le",
+      "yuva420p16le",
+      "yuva422p9le",
+      "yuva422p10le",
+      "yuva422p16le",
+      "yuva444p9le",
+      "yuva444p10le",
+      "yuva444p16le",
+      "rgb24",
+      "bgra"
+    ],
+    "type": "video",
+    "family": "ffvhuff"
+  },
+  "fic": {
+    "id": 174,
+    "name": "fic",
+    "long_name": "Mirillis FIC",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 8194,
+    "cap_flags": [
+      "dr1",
+      "intra_only"
+    ],
+    "type": "video",
+    "family": "fic"
+  },
+  "fits": {
+    "id": 231,
+    "name": "fits",
+    "long_name": "Flexible Image Transport System",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "gbrap16be",
+      "gbrp16be",
+      "gbrp",
+      "gbrap",
+      "gray16be",
+      "gray"
+    ],
+    "type": "video",
+    "family": "fits"
+  },
+  "flac": {
+    "id": 86028,
+    "name": "flac",
+    "long_name": "FLAC (Free Lossless Audio Codec)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048674,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s16",
+      "s32"
+    ],
+    "type": "audio",
+    "family": "flac"
+  },
+  "flashsv": {
+    "id": 86,
+    "name": "flashsv",
+    "long_name": "Flash Screen Video",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "bgr24"
+    ],
+    "type": "video",
+    "family": "flashsv"
+  },
+  "flashsv2": {
+    "id": 131,
+    "name": "flashsv2",
+    "long_name": "Flash Screen Video Version 2",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "bgr24"
+    ],
+    "type": "video",
+    "family": "flashsv2"
+  },
+  "flic": {
+    "id": 50,
+    "name": "flic",
+    "long_name": "Autodesk Animator Flic video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "flic"
+  },
+  "flv": {
+    "id": 21,
+    "name": "flv",
+    "long_name": "FLV / Sorenson Spark / Sorenson H.263 (Flash Video)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048576,
+    "cap_flags": [
+      "raw_mask_1048576"
+    ],
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "flv"
+  },
+  "fmvc": {
+    "id": 221,
+    "name": "fmvc",
+    "long_name": "FM Screen Capture Codec",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "fmvc"
+  },
+  "fraps": {
+    "id": 76,
+    "name": "fraps",
+    "long_name": "Fraps",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "fraps"
+  },
+  "frwu": {
+    "id": 130,
+    "name": "frwu",
+    "long_name": "Forward Uncompressed",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "frwu"
+  },
+  "ftr": {
+    "id": 86116,
+    "name": "ftr",
+    "long_name": "FTR Voice",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 258,
+    "cap_flags": [
+      "dr1",
+      "frame_threads"
+    ],
+    "type": "audio",
+    "family": "ftr"
+  },
+  "g2m": {
+    "id": 170,
+    "name": "g2m",
+    "long_name": "Go2Meeting",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "g2m"
+  },
+  "g722": {
+    "id": 69660,
+    "name": "g722",
+    "long_name": "G.722 ADPCM",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048642,
+    "cap_flags": [
+      "dr1",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "g722"
+  },
+  "g723_1": {
+    "id": 86068,
+    "name": "g723_1",
+    "long_name": "G.723.1",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "g723_1"
+  },
+  "g726": {
+    "id": 69643,
+    "name": "g726",
+    "long_name": "G.726 ADPCM",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048642,
+    "cap_flags": [
+      "dr1",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "g726"
+  },
+  "g726le": {
+    "id": 69667,
+    "name": "g726le",
+    "long_name": "G.726 little endian ADPCM (\"right-justified\")",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048642,
+    "cap_flags": [
+      "dr1",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "g726le"
+  },
+  "g729": {
+    "id": 86069,
+    "name": "g729",
+    "long_name": "G.729",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 258,
+    "cap_flags": [
+      "dr1",
+      "frame_threads"
+    ],
+    "type": "audio",
+    "family": "g729"
+  },
+  "gdv": {
+    "id": 230,
+    "name": "gdv",
+    "long_name": "Gremlin Digital Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "gdv"
+  },
+  "gem": {
+    "id": 256,
+    "name": "gem",
+    "long_name": "GEM Raster image",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "gem"
+  },
+  "gif": {
+    "id": 97,
+    "name": "gif",
+    "long_name": "GIF (Graphics Interchange Format)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "rgb8",
+      "bgr8",
+      "rgb4_byte",
+      "bgr4_byte",
+      "gray",
+      "pal8"
+    ],
+    "type": "video",
+    "family": "gif"
+  },
+  "gremlin_dpcm": {
+    "id": 81925,
+    "name": "gremlin_dpcm",
+    "long_name": "DPCM Gremlin",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "gremlin_dpcm"
+  },
+  "gsm": {
+    "id": 86034,
+    "name": "gsm",
+    "long_name": "GSM",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "gsm"
+  },
+  "gsm_ms": {
+    "id": 86046,
+    "name": "gsm_ms",
+    "long_name": "GSM Microsoft variant",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "gsm_ms"
+  },
+  "h261": {
+    "id": 3,
+    "name": "h261",
+    "long_name": "H.261",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048576,
+    "cap_flags": [
+      "raw_mask_1048576"
+    ],
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "h261"
+  },
+  "h263": {
+    "id": 4,
+    "name": "h263",
+    "long_name": "H.263 / H.263-1996",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048576,
+    "cap_flags": [
+      "raw_mask_1048576"
+    ],
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "h263"
+  },
+  "h263i": {
+    "id": 20,
+    "name": "h263i",
+    "long_name": "Intel H.263",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 3,
+    "cap_flags": [
+      "draw_horiz_band",
+      "dr1"
+    ],
+    "type": "video",
+    "family": "h263i"
+  },
+  "h263p": {
+    "id": 19,
+    "name": "h263p",
+    "long_name": "H.263+ / H.263-1998 / H.263 version 2",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1056768,
+    "cap_flags": [
+      "intra_only"
+    ],
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "h263p"
+  },
+  "h264": {
+    "id": 27,
+    "name": "h264",
+    "long_name": "libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 7372834,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuvj420p",
+      "yuv422p",
+      "yuvj422p",
+      "yuv444p",
+      "yuvj444p",
+      "nv12",
+      "nv16",
+      "nv21",
+      "yuv420p10le",
+      "yuv422p10le",
+      "yuv444p10le",
+      "nv20le",
+      "gray",
+      "gray10le"
+    ],
+    "type": "video",
+    "family": "h264"
+  },
+  "h264_cuvid": {
+    "id": 27,
+    "name": "h264_cuvid",
+    "long_name": "Nvidia CUVID H264 decoder",
+    "is_decoder": true,
+    "is_hw_accelerated": true,
+    "capabilities": 393248,
+    "cap_flags": [
+      "subframes"
+    ],
+    "hardware_acceleration": {
+      "vendor": "NVIDIA",
+      "tech": "CUVID",
+      "enabled": true
+    },
+    "type": "video",
+    "family": "h264"
+  },
+  "h264_mf": {
+    "id": 27,
+    "name": "h264_mf",
+    "long_name": "H264 via MediaFoundation",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 524322,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "nv12",
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "h264"
+  },
+  "h264_nvenc": {
+    "id": 27,
+    "name": "h264_nvenc",
+    "long_name": "NVIDIA NVENC H.264 encoder",
+    "is_encoder": true,
+    "is_hw_accelerated": true,
+    "capabilities": 3407906,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "hardware_acceleration": {
+      "vendor": "NVIDIA",
+      "tech": "NVENC",
+      "enabled": true
+    },
+    "pix_fmt": [
+      "yuv420p",
+      "nv12",
+      "p010le",
+      "yuv444p",
+      "p016le",
+      "yuv444p16le",
+      "bgr0",
+      "bgra",
+      "rgb0",
+      "rgba",
+      "x2rgb10le",
+      "x2bgr10le",
+      "gbrp",
+      "gbrp16le",
+      "cuda",
+      "d3d11"
+    ],
+    "type": "video",
+    "family": "h264"
+  },
+  "hap": {
+    "id": 187,
+    "name": "hap",
+    "long_name": "Vidvox Hap",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 12290,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size",
+      "intra_only"
+    ],
+    "type": "video",
+    "family": "hap"
+  },
+  "hca": {
+    "id": 86109,
+    "name": "hca",
+    "long_name": "CRI HCA",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "hca"
+  },
+  "hcom": {
+    "id": 86105,
+    "name": "hcom",
+    "long_name": "HCOM Audio",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "hcom"
+  },
+  "hdr": {
+    "id": 261,
+    "name": "hdr",
+    "long_name": "HDR (Radiance RGBE format) image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "gbrpf32le"
+    ],
+    "type": "video",
+    "family": "hdr"
+  },
+  "hevc": {
+    "id": 173,
+    "name": "hevc",
+    "long_name": "D3D12VA hevc encoder",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1310754,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "d3d12"
+    ],
+    "type": "video",
+    "family": "hevc"
+  },
+  "hevc_cuvid": {
+    "id": 173,
+    "name": "hevc_cuvid",
+    "long_name": "Nvidia CUVID HEVC decoder",
+    "is_decoder": true,
+    "is_hw_accelerated": true,
+    "capabilities": 393248,
+    "cap_flags": [
+      "subframes"
+    ],
+    "hardware_acceleration": {
+      "vendor": "NVIDIA",
+      "tech": "CUVID",
+      "enabled": true
+    },
+    "type": "video",
+    "family": "hevc"
+  },
+  "hevc_d3d12va": {
+    "id": 173,
+    "name": "hevc_d3d12va",
+    "long_name": "D3D12VA hevc encoder",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1310754,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "d3d12"
+    ],
+    "type": "video",
+    "family": "hevc_d3d12va"
+  },
+  "hevc_mf": {
+    "id": 173,
+    "name": "hevc_mf",
+    "long_name": "HEVC via MediaFoundation",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 524322,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "nv12",
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "hevc"
+  },
+  "hevc_nvenc": {
+    "id": 173,
+    "name": "hevc_nvenc",
+    "long_name": "NVIDIA NVENC hevc encoder",
+    "is_encoder": true,
+    "is_hw_accelerated": true,
+    "capabilities": 3407906,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "hardware_acceleration": {
+      "vendor": "NVIDIA",
+      "tech": "NVENC",
+      "enabled": true
+    },
+    "pix_fmt": [
+      "yuv420p",
+      "nv12",
+      "p010le",
+      "yuv444p",
+      "p016le",
+      "yuv444p16le",
+      "bgr0",
+      "bgra",
+      "rgb0",
+      "rgba",
+      "x2rgb10le",
+      "x2bgr10le",
+      "gbrp",
+      "gbrp16le",
+      "cuda",
+      "d3d11"
+    ],
+    "type": "video",
+    "family": "hevc"
+  },
+  "hnm4video": {
+    "id": 172,
+    "name": "hnm4video",
+    "long_name": "HNM 4 video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "hnm4video"
+  },
+  "hq_hqa": {
+    "id": 186,
+    "name": "hq_hqa",
+    "long_name": "Canopus HQ/HQA",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "hq_hqa"
+  },
+  "hqx": {
+    "id": 184,
+    "name": "hqx",
+    "long_name": "Canopus HQX",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 12290,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size",
+      "intra_only"
+    ],
+    "type": "video",
+    "family": "hqx"
+  },
+  "huffyuv": {
+    "id": 25,
+    "name": "huffyuv",
+    "long_name": "Huffyuv / HuffYUV",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "yuv422p",
+      "rgb24",
+      "bgra"
+    ],
+    "type": "video",
+    "family": "huffyuv"
+  },
+  "hymt": {
+    "id": 237,
+    "name": "hymt",
+    "long_name": "HuffYUV MT",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4099,
+    "cap_flags": [
+      "draw_horiz_band",
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "hymt"
+  },
+  "iac": {
+    "id": 86074,
+    "name": "iac",
+    "long_name": "IAC (Indeo Audio Coder)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "iac"
+  },
+  "idcinvideo": {
+    "id": 47,
+    "name": "idcinvideo",
+    "long_name": "id Quake II CIN video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "idcinvideo"
+  },
+  "idf": {
+    "id": 98309,
+    "name": "idf",
+    "long_name": "iCEDraw text",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "idf"
+  },
+  "iff": {
+    "id": 136,
+    "name": "iff",
+    "long_name": "IFF ACBM/ANIM/DEEP/ILBM/PBM/RGB8/RGBN",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "iff"
+  },
+  "ilbc": {
+    "id": 86075,
+    "name": "ilbc",
+    "long_name": "iLBC (Internet Low Bitrate Codec)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "ilbc"
+  },
+  "imc": {
+    "id": 86043,
+    "name": "imc",
+    "long_name": "IMC (Intel Music Coder)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "imc"
+  },
+  "imm4": {
+    "id": 232,
+    "name": "imm4",
+    "long_name": "Infinity IMM4",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "imm4"
+  },
+  "imm5": {
+    "id": 242,
+    "name": "imm5",
+    "long_name": "Infinity IMM5",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "video",
+    "family": "imm5"
+  },
+  "indeo2": {
+    "id": 75,
+    "name": "indeo2",
+    "long_name": "Intel Indeo 2",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "indeo2"
+  },
+  "indeo3": {
+    "id": 28,
+    "name": "indeo3",
+    "long_name": "Intel Indeo 3",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "indeo3"
+  },
+  "indeo4": {
+    "id": 111,
+    "name": "indeo4",
+    "long_name": "Intel Indeo Video Interactive 4",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "indeo4"
+  },
+  "indeo5": {
+    "id": 112,
+    "name": "indeo5",
+    "long_name": "Intel Indeo Video Interactive 5",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "indeo5"
+  },
+  "interplay_dpcm": {
+    "id": 81921,
+    "name": "interplay_dpcm",
+    "long_name": "DPCM Interplay",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "interplay_dpcm"
+  },
+  "interplayacm": {
+    "id": 86094,
+    "name": "interplayacm",
+    "long_name": "Interplay ACM",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 34,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "type": "audio",
+    "family": "interplayacm"
+  },
+  "interplayvideo": {
+    "id": 39,
+    "name": "interplayvideo",
+    "long_name": "Interplay MVE video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 16386,
+    "cap_flags": [
+      "dr1",
+      "lossless"
+    ],
+    "type": "video",
+    "family": "interplayvideo"
+  },
+  "ipu": {
+    "id": 251,
+    "name": "ipu",
+    "long_name": "IPU Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "ipu"
+  },
+  "jacosub": {
+    "id": 94219,
+    "name": "jacosub",
+    "long_name": "JACOsub subtitle",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "jacosub"
+  },
+  "jpeg2000": {
+    "id": 88,
+    "name": "jpeg2000",
+    "long_name": "JPEG 2000",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "rgb24",
+      "rgb48le",
+      "gbrp",
+      "gbrp9le",
+      "gbrp10le",
+      "gbrp12le",
+      "gbrp14le",
+      "gbrp16le",
+      "gray",
+      "gray9le",
+      "gray10le",
+      "gray12le",
+      "gray14le",
+      "gray16le",
+      "yuv420p",
+      "yuv420p9le",
+      "yuv420p10le",
+      "yuv420p12le",
+      "yuv420p14le",
+      "yuv420p16le",
+      "yuv422p",
+      "yuv422p9le",
+      "yuv422p10le",
+      "yuv422p12le",
+      "yuv422p14le",
+      "yuv422p16le",
+      "yuv444p",
+      "yuv444p9le",
+      "yuv444p10le",
+      "yuv444p12le",
+      "yuv444p14le",
+      "yuv444p16le",
+      "yuv440p",
+      "yuv440p10le",
+      "yuv440p12le",
+      "yuv411p",
+      "yuv410p",
+      "ya8",
+      "ya16le",
+      "rgba",
+      "rgba64le",
+      "gbrap",
+      "gbrap10le",
+      "gbrap12le",
+      "gbrap16le",
+      "yuva420p",
+      "yuva420p9le",
+      "yuva420p10le",
+      "yuva420p16le",
+      "yuva422p",
+      "yuva422p9le",
+      "yuva422p10le",
+      "yuva422p16le",
+      "yuva444p",
+      "yuva444p9le",
+      "yuva444p10le",
+      "yuva444p16le",
+      "pal8"
+    ],
+    "type": "video",
+    "family": "jpeg2000"
+  },
+  "jpegls": {
+    "id": 11,
+    "name": "jpegls",
+    "long_name": "JPEG-LS",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "bgr24",
+      "rgb24",
+      "gray",
+      "gray16le"
+    ],
+    "type": "video",
+    "family": "jpegls"
+  },
+  "jv": {
+    "id": 148,
+    "name": "jv",
+    "long_name": "Bitmap Brothers JV video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "jv"
+  },
+  "kgv1": {
+    "id": 137,
+    "name": "kgv1",
+    "long_name": "Kega Game Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "kgv1"
+  },
+  "kmvc": {
+    "id": 85,
+    "name": "kmvc",
+    "long_name": "Karl Morton's video codec",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "kmvc"
+  },
+  "lagarith": {
+    "id": 146,
+    "name": "lagarith",
+    "long_name": "Lagarith lossless",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "lagarith"
+  },
+  "lead": {
+    "id": 269,
+    "name": "lead",
+    "long_name": "LEAD MCMP",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "lead"
+  },
+  "libaom-av1": {
+    "id": 225,
+    "name": "libaom-av1",
+    "long_name": "libaom AV1",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4227106,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuv422p",
+      "yuv444p",
+      "gbrp",
+      "yuv420p10le",
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuv420p12le",
+      "yuv422p12le",
+      "yuv444p12le",
+      "gbrp10le",
+      "gbrp12le",
+      "gray",
+      "gray10le",
+      "gray12le"
+    ],
+    "type": "video",
+    "family": "aom-av1"
+  },
+  "libdav1d": {
+    "id": 225,
+    "name": "libdav1d",
+    "long_name": "dav1d AV1 decoder by VideoLAN",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 32800,
+    "cap_flags": [
+      "subframes"
+    ],
+    "type": "video",
+    "family": "dav1d"
+  },
+  "libmp3lame": {
+    "id": 86017,
+    "name": "libmp3lame",
+    "long_name": "libmp3lame MP3 (MPEG audio layer 3)",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 98,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s32p",
+      "fltp",
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "mp3"
+  },
+  "libopencore_amrnb": {
+    "id": 73728,
+    "name": "libopencore_amrnb",
+    "long_name": "OpenCORE AMR-NB (Adaptive Multi-Rate Narrow-Band)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 98,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "amr"
+  },
+  "libopencore_amrwb": {
+    "id": 73729,
+    "name": "libopencore_amrwb",
+    "long_name": "OpenCORE AMR-WB (Adaptive Multi-Rate Wide-Band)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "amr"
+  },
+  "libopus": {
+    "id": 86076,
+    "name": "libopus",
+    "long_name": "libopus Opus",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 98,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s16",
+      "flt"
+    ],
+    "type": "audio",
+    "family": "opus"
+  },
+  "libspeex": {
+    "id": 86051,
+    "name": "libspeex",
+    "long_name": "libspeex Speex",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 34,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "speex"
+  },
+  "libsvtav1": {
+    "id": 225,
+    "name": "libsvtav1",
+    "long_name": "SVT-AV1(Scalable Video Technology for AV1) encoder",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 32800,
+    "cap_flags": [
+      "subframes"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuv420p10le"
+    ],
+    "type": "video",
+    "family": "svtav1"
+  },
+  "libtwolame": {
+    "id": 86016,
+    "name": "libtwolame",
+    "long_name": "libtwolame MP2 (MPEG audio layer 2)",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 34,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "sample_fmt": [
+      "flt",
+      "fltp",
+      "s16",
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "two"
+  },
+  "libvorbis": {
+    "id": 86021,
+    "name": "libvorbis",
+    "long_name": "libvorbis",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 98,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "vorbis"
+  },
+  "libvpx": {
+    "id": 139,
+    "name": "libvpx",
+    "long_name": "libvpx VP8",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1081378,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuva420p"
+    ],
+    "type": "video",
+    "family": "vpx"
+  },
+  "libvpx-vp9": {
+    "id": 167,
+    "name": "libvpx-vp9",
+    "long_name": "libvpx VP9",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1081378,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuva420p",
+      "yuv422p",
+      "yuv440p",
+      "yuv444p",
+      "gbrp"
+    ],
+    "type": "video",
+    "family": "vp9"
+  },
+  "libwebp": {
+    "id": 171,
+    "name": "libwebp",
+    "long_name": "libwebp WebP image",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "bgra",
+      "yuv420p",
+      "yuva420p"
+    ],
+    "type": "video",
+    "family": "webp"
+  },
+  "libwebp_anim": {
+    "id": 171,
+    "name": "libwebp_anim",
+    "long_name": "libwebp WebP image",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048610,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "bgra",
+      "yuv420p",
+      "yuva420p"
+    ],
+    "type": "video",
+    "family": "webp_anim"
+  },
+  "libx264": {
+    "id": 27,
+    "name": "libx264",
+    "long_name": "libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 7372834,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuvj420p",
+      "yuv422p",
+      "yuvj422p",
+      "yuv444p",
+      "yuvj444p",
+      "nv12",
+      "nv16",
+      "nv21",
+      "yuv420p10le",
+      "yuv422p10le",
+      "yuv444p10le",
+      "nv20le",
+      "gray",
+      "gray10le"
+    ],
+    "type": "video",
+    "family": "h264"
+  },
+  "libx264rgb": {
+    "id": 27,
+    "name": "libx264rgb",
+    "long_name": "libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1081378,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "bgr0",
+      "bgr24",
+      "rgb24"
+    ],
+    "type": "video",
+    "family": "h264"
+  },
+  "ljpeg": {
+    "id": 9,
+    "name": "ljpeg",
+    "long_name": "Lossless JPEG",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "bgr24",
+      "bgra",
+      "bgr0",
+      "yuvj420p",
+      "yuvj444p",
+      "yuvj422p",
+      "yuv420p",
+      "yuv444p",
+      "yuv422p"
+    ],
+    "type": "video",
+    "family": "ljpeg"
+  },
+  "loco": {
+    "id": 72,
+    "name": "loco",
+    "long_name": "LOCO",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "loco"
+  },
+  "lscr": {
+    "id": 240,
+    "name": "lscr",
+    "long_name": "LEAD Screen Capture",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "lscr"
+  },
+  "m101": {
+    "id": 214,
+    "name": "m101",
+    "long_name": "Matrox Uncompressed SD",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "m101"
+  },
+  "mace3": {
+    "id": 86025,
+    "name": "mace3",
+    "long_name": "MACE (Macintosh Audio Compression/Expansion) 3:1",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "mace3"
+  },
+  "mace6": {
+    "id": 86026,
+    "name": "mace6",
+    "long_name": "MACE (Macintosh Audio Compression/Expansion) 6:1",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "mace6"
+  },
+  "magicyuv": {
+    "id": 215,
+    "name": "magicyuv",
+    "long_name": "MagicYUV video",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1060866,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size",
+      "intra_only"
+    ],
+    "pix_fmt": [
+      "gbrp",
+      "gbrap",
+      "yuv422p",
+      "yuv420p",
+      "yuv444p",
+      "yuva444p",
+      "gray"
+    ],
+    "type": "video",
+    "family": "magicyuv"
+  },
+  "mdec": {
+    "id": 37,
+    "name": "mdec",
+    "long_name": "Sony PlayStation MDEC (Motion DECoder)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "mdec"
+  },
+  "media100": {
+    "id": 263,
+    "name": "media100",
+    "long_name": "Media 100",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "media100"
+  },
+  "metasound": {
+    "id": 86079,
+    "name": "metasound",
+    "long_name": "Voxware MetaSound",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "metasound"
+  },
+  "microdvd": {
+    "id": 94217,
+    "name": "microdvd",
+    "long_name": "MicroDVD subtitle",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "microdvd"
+  },
+  "mimic": {
+    "id": 113,
+    "name": "mimic",
+    "long_name": "Mimic",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "mimic"
+  },
+  "misc4": {
+    "id": 86114,
+    "name": "misc4",
+    "long_name": "Micronas SC-4 Audio",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1282,
+    "cap_flags": [
+      "dr1",
+      "frame_threads",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "misc4"
+  },
+  "mjpeg": {
+    "id": 7,
+    "name": "mjpeg",
+    "long_name": "MJPEG (Motion JPEG)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1060864,
+    "cap_flags": [
+      "variable_frame_size",
+      "intra_only"
+    ],
+    "pix_fmt": [
+      "yuvj420p",
+      "yuvj422p",
+      "yuvj444p",
+      "yuv420p",
+      "yuv422p",
+      "yuv444p"
+    ],
+    "type": "video",
+    "family": "mjpeg"
+  },
+  "mjpeg_cuvid": {
+    "id": 7,
+    "name": "mjpeg_cuvid",
+    "long_name": "Nvidia CUVID MJPEG decoder",
+    "is_decoder": true,
+    "is_hw_accelerated": true,
+    "capabilities": 393248,
+    "cap_flags": [
+      "subframes"
+    ],
+    "hardware_acceleration": {
+      "vendor": "NVIDIA",
+      "tech": "CUVID",
+      "enabled": true
+    },
+    "type": "video",
+    "family": "mjpeg"
+  },
+  "mjpegb": {
+    "id": 8,
+    "name": "mjpegb",
+    "long_name": "Apple MJPEG-B",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "mjpegb"
+  },
+  "mlp": {
+    "id": 86045,
+    "name": "mlp",
+    "long_name": "MLP (Meridian Lossless Packing)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "mlp"
+  },
+  "mmvideo": {
+    "id": 80,
+    "name": "mmvideo",
+    "long_name": "American Laser Games MM Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "mmvideo"
+  },
+  "mobiclip": {
+    "id": 249,
+    "name": "mobiclip",
+    "long_name": "MobiClip Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "mobiclip"
+  },
+  "motionpixels": {
+    "id": 119,
+    "name": "motionpixels",
+    "long_name": "Motion Pixels video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "motionpixels"
+  },
+  "mov_text": {
+    "id": 94213,
+    "name": "mov_text",
+    "long_name": "3GPP Timed Text subtitle",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "mov_text"
+  },
+  "mp1": {
+    "id": 86058,
+    "name": "mp1",
+    "long_name": "MP1 (MPEG audio layer 1)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "s16p",
+      "s16"
+    ],
+    "type": "audio",
+    "family": "mp1"
+  },
+  "mp1float": {
+    "id": 86058,
+    "name": "mp1float",
+    "long_name": "MP1 (MPEG audio layer 1)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "fltp",
+      "flt"
+    ],
+    "type": "audio",
+    "family": "mp1float"
+  },
+  "mp2": {
+    "id": 86016,
+    "name": "mp2",
+    "long_name": "MP2 (MPEG audio layer 2)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "mp2"
+  },
+  "mp2fixed": {
+    "id": 86016,
+    "name": "mp2fixed",
+    "long_name": "MP2 fixed point (MPEG audio layer 2)",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "mp2fixed"
+  },
+  "mp2float": {
+    "id": 86016,
+    "name": "mp2float",
+    "long_name": "MP2 (MPEG audio layer 2)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "fltp",
+      "flt"
+    ],
+    "type": "audio",
+    "family": "mp2float"
+  },
+  "mp3": {
+    "id": 86017,
+    "name": "mp3",
+    "long_name": "libmp3lame MP3 (MPEG audio layer 3)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 98,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s32p",
+      "fltp",
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "mp3"
+  },
+  "mp3_mf": {
+    "id": 86017,
+    "name": "mp3_mf",
+    "long_name": "MP3 via MediaFoundation",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 589858,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "mp3"
+  },
+  "mp3adu": {
+    "id": 86029,
+    "name": "mp3adu",
+    "long_name": "ADU (Application Data Unit) MP3 (MPEG audio layer 3)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "s16p",
+      "s16"
+    ],
+    "type": "audio",
+    "family": "mp3"
+  },
+  "mp3adufloat": {
+    "id": 86029,
+    "name": "mp3adufloat",
+    "long_name": "ADU (Application Data Unit) MP3 (MPEG audio layer 3)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "fltp",
+      "flt"
+    ],
+    "type": "audio",
+    "family": "mp3"
+  },
+  "mp3float": {
+    "id": 86017,
+    "name": "mp3float",
+    "long_name": "MP3 (MPEG audio layer 3)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "fltp",
+      "flt"
+    ],
+    "type": "audio",
+    "family": "mp3"
+  },
+  "mp3on4": {
+    "id": 86030,
+    "name": "mp3on4",
+    "long_name": "MP3onMP4",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "mp3"
+  },
+  "mp3on4float": {
+    "id": 86030,
+    "name": "mp3on4float",
+    "long_name": "MP3onMP4",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "mp3"
+  },
+  "mpc7": {
+    "id": 86044,
+    "name": "mpc7",
+    "long_name": "Musepack SV7",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "mpc7"
+  },
+  "mpc8": {
+    "id": 86050,
+    "name": "mpc8",
+    "long_name": "Musepack SV8",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "mpc8"
+  },
+  "mpeg1_cuvid": {
+    "id": 1,
+    "name": "mpeg1_cuvid",
+    "long_name": "Nvidia CUVID MPEG1VIDEO decoder",
+    "is_decoder": true,
+    "is_hw_accelerated": true,
+    "capabilities": 393248,
+    "cap_flags": [
+      "subframes"
+    ],
+    "hardware_acceleration": {
+      "vendor": "NVIDIA",
+      "tech": "CUVID",
+      "enabled": true
+    },
+    "type": "video",
+    "family": "mpeg1"
+  },
+  "mpeg1video": {
+    "id": 1,
+    "name": "mpeg1video",
+    "long_name": "MPEG-1 video",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1056800,
+    "cap_flags": [
+      "subframes",
+      "intra_only"
+    ],
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "mpeg1video"
+  },
+  "mpeg2_cuvid": {
+    "id": 2,
+    "name": "mpeg2_cuvid",
+    "long_name": "Nvidia CUVID MPEG2VIDEO decoder",
+    "is_decoder": true,
+    "is_hw_accelerated": true,
+    "capabilities": 393248,
+    "cap_flags": [
+      "subframes"
+    ],
+    "hardware_acceleration": {
+      "vendor": "NVIDIA",
+      "tech": "CUVID",
+      "enabled": true
+    },
+    "type": "video",
+    "family": "mpeg2"
+  },
+  "mpeg2video": {
+    "id": 2,
+    "name": "mpeg2video",
+    "long_name": "MPEG-2 video",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1056800,
+    "cap_flags": [
+      "subframes",
+      "intra_only"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuv422p"
+    ],
+    "type": "video",
+    "family": "mpeg2video"
+  },
+  "mpeg4": {
+    "id": 12,
+    "name": "mpeg4",
+    "long_name": "MPEG-4 part 2",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1056800,
+    "cap_flags": [
+      "subframes",
+      "intra_only"
+    ],
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "mpeg4"
+  },
+  "mpeg4_cuvid": {
+    "id": 12,
+    "name": "mpeg4_cuvid",
+    "long_name": "Nvidia CUVID MPEG4 decoder",
+    "is_decoder": true,
+    "is_hw_accelerated": true,
+    "capabilities": 393248,
+    "cap_flags": [
+      "subframes"
+    ],
+    "hardware_acceleration": {
+      "vendor": "NVIDIA",
+      "tech": "CUVID",
+      "enabled": true
+    },
+    "type": "video",
+    "family": "mpeg4"
+  },
+  "mpegvideo": {
+    "id": 2,
+    "name": "mpegvideo",
+    "long_name": "MPEG-1 video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 8227,
+    "cap_flags": [
+      "draw_horiz_band",
+      "dr1",
+      "subframes",
+      "intra_only"
+    ],
+    "type": "video",
+    "family": "mpegvideo"
+  },
+  "mpl2": {
+    "id": 94227,
+    "name": "mpl2",
+    "long_name": "MPL2 subtitle",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "mpl2"
+  },
+  "msa1": {
+    "id": 162,
+    "name": "msa1",
+    "long_name": "MS ATC Screen",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "msa1"
+  },
+  "mscc": {
+    "id": 227,
+    "name": "mscc",
+    "long_name": "Mandsoft Screen Capture Codec",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "mscc"
+  },
+  "msmpeg4": {
+    "id": 16,
+    "name": "msmpeg4",
+    "long_name": "MPEG-4 part 2 Microsoft variant version 3",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048576,
+    "cap_flags": [
+      "raw_mask_1048576"
+    ],
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "msmpeg4"
+  },
+  "msmpeg4v1": {
+    "id": 14,
+    "name": "msmpeg4v1",
+    "long_name": "MPEG-4 part 2 Microsoft variant version 1",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 3,
+    "cap_flags": [
+      "draw_horiz_band",
+      "dr1"
+    ],
+    "type": "video",
+    "family": "msmpeg4v1"
+  },
+  "msmpeg4v2": {
+    "id": 15,
+    "name": "msmpeg4v2",
+    "long_name": "MPEG-4 part 2 Microsoft variant version 2",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048576,
+    "cap_flags": [
+      "raw_mask_1048576"
+    ],
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "msmpeg4v2"
+  },
+  "msnsiren": {
+    "id": 86111,
+    "name": "msnsiren",
+    "long_name": "MSN Siren",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "msnsiren"
+  },
+  "msp2": {
+    "id": 195,
+    "name": "msp2",
+    "long_name": "Microsoft Paint (MSP) version 2",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "msp2"
+  },
+  "msrle": {
+    "id": 45,
+    "name": "msrle",
+    "long_name": "Microsoft RLE",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "pal8"
+    ],
+    "type": "video",
+    "family": "msrle"
+  },
+  "mss1": {
+    "id": 161,
+    "name": "mss1",
+    "long_name": "MS Screen 1",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "mss1"
+  },
+  "mss2": {
+    "id": 166,
+    "name": "mss2",
+    "long_name": "MS Windows Media Video V9 Screen",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "mss2"
+  },
+  "msvideo1": {
+    "id": 46,
+    "name": "msvideo1",
+    "long_name": "Microsoft Video-1",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048576,
+    "cap_flags": [
+      "raw_mask_1048576"
+    ],
+    "pix_fmt": [
+      "rgb555le"
+    ],
+    "type": "video",
+    "family": "msvideo1"
+  },
+  "mszh": {
+    "id": 53,
+    "name": "mszh",
+    "long_name": "LCL (LossLess Codec Library) MSZH",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "mszh"
+  },
+  "mts2": {
+    "id": 164,
+    "name": "mts2",
+    "long_name": "MS Expression Encoder Screen",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "mts2"
+  },
+  "mv30": {
+    "id": 246,
+    "name": "mv30",
+    "long_name": "MidiVid 3.0",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "mv30"
+  },
+  "mvc1": {
+    "id": 182,
+    "name": "mvc1",
+    "long_name": "Silicon Graphics Motion Video Compressor 1",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "mvc1"
+  },
+  "mvc2": {
+    "id": 183,
+    "name": "mvc2",
+    "long_name": "Silicon Graphics Motion Video Compressor 2",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "mvc2"
+  },
+  "mvdv": {
+    "id": 243,
+    "name": "mvdv",
+    "long_name": "MidiVid VQ",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "mvdv"
+  },
+  "mvha": {
+    "id": 244,
+    "name": "mvha",
+    "long_name": "MidiVid Archive Codec",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "mvha"
+  },
+  "mwsc": {
+    "id": 234,
+    "name": "mwsc",
+    "long_name": "MatchWare Screen Capture Codec",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "mwsc"
+  },
+  "mxpeg": {
+    "id": 145,
+    "name": "mxpeg",
+    "long_name": "Mobotix MxPEG video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "mxpeg"
+  },
+  "nellymoser": {
+    "id": 86049,
+    "name": "nellymoser",
+    "long_name": "Nellymoser Asao",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 98,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "flt"
+    ],
+    "type": "audio",
+    "family": "nellymoser"
+  },
+  "notchlc": {
+    "id": 247,
+    "name": "notchlc",
+    "long_name": "NotchLC",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "notchlc"
+  },
+  "nuv": {
+    "id": 84,
+    "name": "nuv",
+    "long_name": "NuppelVideo/RTJPEG",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "nuv"
+  },
+  "on2avc": {
+    "id": 86081,
+    "name": "on2avc",
+    "long_name": "On2 Audio for Video Codec",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "on2avc"
+  },
+  "opus": {
+    "id": 86076,
+    "name": "opus",
+    "long_name": "libopus Opus",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 98,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s16",
+      "flt"
+    ],
+    "type": "audio",
+    "family": "opus"
+  },
+  "osq": {
+    "id": 86120,
+    "name": "osq",
+    "long_name": "OSQ (Original Sound Quality)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "u8p",
+      "s16p",
+      "s32p"
+    ],
+    "type": "audio",
+    "family": "osq"
+  },
+  "paf_audio": {
+    "id": 86080,
+    "name": "paf_audio",
+    "long_name": "Amazing Studio Packed Animation File Audio",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "paf_audio"
+  },
+  "paf_video": {
+    "id": 177,
+    "name": "paf_video",
+    "long_name": "Amazing Studio Packed Animation File Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "paf_video"
+  },
+  "pam": {
+    "id": 66,
+    "name": "pam",
+    "long_name": "PAM (Portable AnyMap) image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "rgb24",
+      "rgba",
+      "rgb48be",
+      "rgba64be",
+      "gray",
+      "ya8",
+      "gray16be",
+      "ya16be",
+      "monob"
+    ],
+    "type": "video",
+    "family": "pam"
+  },
+  "pbm": {
+    "id": 63,
+    "name": "pbm",
+    "long_name": "PBM (Portable BitMap) image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "monow"
+    ],
+    "type": "video",
+    "family": "pbm"
+  },
+  "pcm_alaw": {
+    "id": 65543,
+    "name": "pcm_alaw",
+    "long_name": "PCM A-law / G.711 A-law",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "pcm_x"
+  },
+  "pcm_bluray": {
+    "id": 65560,
+    "name": "pcm_bluray",
+    "long_name": "PCM signed 16|20|24-bit big-endian for Blu-ray media",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16",
+      "s32"
+    ],
+    "type": "audio",
+    "family": "pcm_x"
+  },
+  "pcm_dvd": {
+    "id": 65555,
+    "name": "pcm_dvd",
+    "long_name": "PCM signed 16|20|24-bit big-endian for DVD media",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048642,
+    "cap_flags": [
+      "dr1",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s16",
+      "s32"
+    ],
+    "type": "audio",
+    "family": "pcm_x"
+  },
+  "pcm_f16le": {
+    "id": 65569,
+    "name": "pcm_f16le",
+    "long_name": "PCM 16.8 floating point little-endian",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 16386,
+    "cap_flags": [
+      "dr1",
+      "lossless"
+    ],
+    "sample_fmt": [
+      "flt"
+    ],
+    "type": "audio",
+    "family": "pcm_f"
+  },
+  "pcm_f24le": {
+    "id": 65570,
+    "name": "pcm_f24le",
+    "long_name": "PCM 24.0 floating point little-endian",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 16386,
+    "cap_flags": [
+      "dr1",
+      "lossless"
+    ],
+    "sample_fmt": [
+      "flt"
+    ],
+    "type": "audio",
+    "family": "pcm_f"
+  },
+  "pcm_f32be": {
+    "id": 65556,
+    "name": "pcm_f32be",
+    "long_name": "PCM 32-bit floating point big-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "flt"
+    ],
+    "type": "audio",
+    "family": "pcm_f"
+  },
+  "pcm_f32le": {
+    "id": 65557,
+    "name": "pcm_f32le",
+    "long_name": "PCM 32-bit floating point little-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "flt"
+    ],
+    "type": "audio",
+    "family": "pcm_f"
+  },
+  "pcm_f64be": {
+    "id": 65558,
+    "name": "pcm_f64be",
+    "long_name": "PCM 64-bit floating point big-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "dbl"
+    ],
+    "type": "audio",
+    "family": "pcm_f"
+  },
+  "pcm_f64le": {
+    "id": 65559,
+    "name": "pcm_f64le",
+    "long_name": "PCM 64-bit floating point little-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "dbl"
+    ],
+    "type": "audio",
+    "family": "pcm_f"
+  },
+  "pcm_lxf": {
+    "id": 65561,
+    "name": "pcm_lxf",
+    "long_name": "PCM signed 20-bit little-endian planar",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 16386,
+    "cap_flags": [
+      "dr1",
+      "lossless"
+    ],
+    "sample_fmt": [
+      "s32p"
+    ],
+    "type": "audio",
+    "family": "pcm_x"
+  },
+  "pcm_mulaw": {
+    "id": 65542,
+    "name": "pcm_mulaw",
+    "long_name": "PCM mu-law / G.711 mu-law",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "pcm_x"
+  },
+  "pcm_s16be": {
+    "id": 65537,
+    "name": "pcm_s16be",
+    "long_name": "PCM signed 16-bit big-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_s16be_planar": {
+    "id": 65566,
+    "name": "pcm_s16be_planar",
+    "long_name": "PCM signed 16-bit big-endian planar",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_s16le": {
+    "id": 65536,
+    "name": "pcm_s16le",
+    "long_name": "PCM signed 16-bit little-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_s16le_planar": {
+    "id": 65554,
+    "name": "pcm_s16le_planar",
+    "long_name": "PCM signed 16-bit little-endian planar",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_s24be": {
+    "id": 65549,
+    "name": "pcm_s24be",
+    "long_name": "PCM signed 24-bit big-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s32"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_s24daud": {
+    "id": 65552,
+    "name": "pcm_s24daud",
+    "long_name": "PCM D-Cinema audio signed 24-bit",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_s24le": {
+    "id": 65548,
+    "name": "pcm_s24le",
+    "long_name": "PCM signed 24-bit little-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s32"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_s24le_planar": {
+    "id": 65564,
+    "name": "pcm_s24le_planar",
+    "long_name": "PCM signed 24-bit little-endian planar",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s32p"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_s32be": {
+    "id": 65545,
+    "name": "pcm_s32be",
+    "long_name": "PCM signed 32-bit big-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s32"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_s32le": {
+    "id": 65544,
+    "name": "pcm_s32le",
+    "long_name": "PCM signed 32-bit little-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s32"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_s32le_planar": {
+    "id": 65565,
+    "name": "pcm_s32le_planar",
+    "long_name": "PCM signed 32-bit little-endian planar",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s32p"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_s64be": {
+    "id": 65568,
+    "name": "pcm_s64be",
+    "long_name": "PCM signed 64-bit big-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s64"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_s64le": {
+    "id": 65567,
+    "name": "pcm_s64le",
+    "long_name": "PCM signed 64-bit little-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s64"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_s8": {
+    "id": 65540,
+    "name": "pcm_s8",
+    "long_name": "PCM signed 8-bit",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "u8"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_s8_planar": {
+    "id": 65563,
+    "name": "pcm_s8_planar",
+    "long_name": "PCM signed 8-bit planar",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "u8p"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_sga": {
+    "id": 65572,
+    "name": "pcm_sga",
+    "long_name": "PCM SGA",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 16386,
+    "cap_flags": [
+      "dr1",
+      "lossless"
+    ],
+    "sample_fmt": [
+      "u8"
+    ],
+    "type": "audio",
+    "family": "pcm_s"
+  },
+  "pcm_u16be": {
+    "id": 65539,
+    "name": "pcm_u16be",
+    "long_name": "PCM unsigned 16-bit big-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "pcm_u"
+  },
+  "pcm_u16le": {
+    "id": 65538,
+    "name": "pcm_u16le",
+    "long_name": "PCM unsigned 16-bit little-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "pcm_u"
+  },
+  "pcm_u24be": {
+    "id": 65551,
+    "name": "pcm_u24be",
+    "long_name": "PCM unsigned 24-bit big-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s32"
+    ],
+    "type": "audio",
+    "family": "pcm_u"
+  },
+  "pcm_u24le": {
+    "id": 65550,
+    "name": "pcm_u24le",
+    "long_name": "PCM unsigned 24-bit little-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s32"
+    ],
+    "type": "audio",
+    "family": "pcm_u"
+  },
+  "pcm_u32be": {
+    "id": 65547,
+    "name": "pcm_u32be",
+    "long_name": "PCM unsigned 32-bit big-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s32"
+    ],
+    "type": "audio",
+    "family": "pcm_u"
+  },
+  "pcm_u32le": {
+    "id": 65546,
+    "name": "pcm_u32le",
+    "long_name": "PCM unsigned 32-bit little-endian",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s32"
+    ],
+    "type": "audio",
+    "family": "pcm_u"
+  },
+  "pcm_u8": {
+    "id": 65541,
+    "name": "pcm_u8",
+    "long_name": "PCM unsigned 8-bit",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "u8"
+    ],
+    "type": "audio",
+    "family": "pcm_u"
+  },
+  "pcm_vidc": {
+    "id": 65571,
+    "name": "pcm_vidc",
+    "long_name": "PCM Archimedes VIDC",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1114114,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "pcm_x"
+  },
+  "pcx": {
+    "id": 109,
+    "name": "pcx",
+    "long_name": "PC Paintbrush PCX image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "rgb24",
+      "rgb8",
+      "bgr8",
+      "rgb4_byte",
+      "bgr4_byte",
+      "gray",
+      "pal8",
+      "monob"
+    ],
+    "type": "video",
+    "family": "pcx"
+  },
+  "pdv": {
+    "id": 265,
+    "name": "pdv",
+    "long_name": "PDV (PlayDate Video)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "pdv"
+  },
+  "pfm": {
+    "id": 248,
+    "name": "pfm",
+    "long_name": "PFM (Portable FloatMap) image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "gbrpf32le",
+      "grayf32le",
+      "gbrpf32be",
+      "grayf32be"
+    ],
+    "type": "video",
+    "family": "pfm"
+  },
+  "pgm": {
+    "id": 64,
+    "name": "pgm",
+    "long_name": "PGM (Portable GrayMap) image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "gray",
+      "gray16be"
+    ],
+    "type": "video",
+    "family": "pgm"
+  },
+  "pgmyuv": {
+    "id": 65,
+    "name": "pgmyuv",
+    "long_name": "PGMYUV (Portable GrayMap YUV) image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuv420p16be"
+    ],
+    "type": "video",
+    "family": "pgmyuv"
+  },
+  "pgssub": {
+    "id": 94214,
+    "name": "pgssub",
+    "long_name": "HDMV Presentation Graphic Stream subtitles",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "pgssub"
+  },
+  "pgx": {
+    "id": 193,
+    "name": "pgx",
+    "long_name": "PGX (JPEG2000 Test Format)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "pgx"
+  },
+  "phm": {
+    "id": 260,
+    "name": "phm",
+    "long_name": "PHM (Portable HalfFloatMap) image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "gbrpf32le",
+      "grayf32le"
+    ],
+    "type": "video",
+    "family": "phm"
+  },
+  "photocd": {
+    "id": 250,
+    "name": "photocd",
+    "long_name": "Kodak Photo CD",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "photocd"
+  },
+  "pictor": {
+    "id": 140,
+    "name": "pictor",
+    "long_name": "Pictor/PC Paint",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "pictor"
+  },
+  "pixlet": {
+    "id": 219,
+    "name": "pixlet",
+    "long_name": "Apple Pixlet",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "pixlet"
+  },
+  "pjs": {
+    "id": 94229,
+    "name": "pjs",
+    "long_name": "PJS subtitle",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "pjs"
+  },
+  "png": {
+    "id": 61,
+    "name": "png",
+    "long_name": "PNG (Portable Network Graphics) image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "rgb24",
+      "rgba",
+      "rgb48be",
+      "rgba64be",
+      "pal8",
+      "gray",
+      "ya8",
+      "gray16be",
+      "ya16be",
+      "monob"
+    ],
+    "type": "video",
+    "family": "png"
+  },
+  "ppm": {
+    "id": 62,
+    "name": "ppm",
+    "long_name": "PPM (Portable PixelMap) image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "rgb24",
+      "rgb48be"
+    ],
+    "type": "video",
+    "family": "ppm"
+  },
+  "prores": {
+    "id": 147,
+    "name": "prores",
+    "long_name": "Apple ProRes",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuva444p10le"
+    ],
+    "type": "video",
+    "family": "prores"
+  },
+  "prores_aw": {
+    "id": 147,
+    "name": "prores_aw",
+    "long_name": "Apple ProRes",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuva444p10le"
+    ],
+    "type": "video",
+    "family": "prores_aw"
+  },
+  "prores_ks": {
+    "id": 147,
+    "name": "prores_ks",
+    "long_name": "Apple ProRes (iCodec Pro)",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1060864,
+    "cap_flags": [
+      "variable_frame_size",
+      "intra_only"
+    ],
+    "pix_fmt": [
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuva444p10le"
+    ],
+    "type": "video",
+    "family": "prores_ks"
+  },
+  "prosumer": {
+    "id": 233,
+    "name": "prosumer",
+    "long_name": "Brooktree ProSumer Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "prosumer"
+  },
+  "psd": {
+    "id": 218,
+    "name": "psd",
+    "long_name": "Photoshop PSD file",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "psd"
+  },
+  "ptx": {
+    "id": 104,
+    "name": "ptx",
+    "long_name": "V.Flash PTX image",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "ptx"
+  },
+  "qcelp": {
+    "id": 86040,
+    "name": "qcelp",
+    "long_name": "QCELP / PureVoice",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "qcelp"
+  },
+  "qdm2": {
+    "id": 86035,
+    "name": "qdm2",
+    "long_name": "QDesign Music Codec 2",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "qdm2"
+  },
+  "qdmc": {
+    "id": 86066,
+    "name": "qdmc",
+    "long_name": "QDesign Music Codec 1",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "qdmc"
+  },
+  "qdraw": {
+    "id": 58,
+    "name": "qdraw",
+    "long_name": "Apple QuickDraw",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "qdraw"
+  },
+  "qoa": {
+    "id": 86121,
+    "name": "qoa",
+    "long_name": "QOA (Quite OK Audio)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "qoa"
+  },
+  "qoi": {
+    "id": 259,
+    "name": "qoi",
+    "long_name": "QOI (Quite OK Image format) image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "rgba",
+      "rgb24"
+    ],
+    "type": "video",
+    "family": "qoi"
+  },
+  "qpeg": {
+    "id": 60,
+    "name": "qpeg",
+    "long_name": "Q-team QPEG",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "qpeg"
+  },
+  "qtrle": {
+    "id": 55,
+    "name": "qtrle",
+    "long_name": "QuickTime Animation (RLE) video",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "rgb24",
+      "rgb555be",
+      "argb",
+      "gray"
+    ],
+    "type": "video",
+    "family": "qtrle"
+  },
+  "r10k": {
+    "id": 144,
+    "name": "r10k",
+    "long_name": "AJA Kona 10-bit RGB Codec",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "gbrp10le"
+    ],
+    "type": "video",
+    "family": "r10k"
+  },
+  "r210": {
+    "id": 133,
+    "name": "r210",
+    "long_name": "Uncompressed RGB 10-bit",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "gbrp10le"
+    ],
+    "type": "video",
+    "family": "r210"
+  },
+  "ralf": {
+    "id": 86073,
+    "name": "ralf",
+    "long_name": "RealAudio Lossless",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "ralf"
+  },
+  "rasc": {
+    "id": 236,
+    "name": "rasc",
+    "long_name": "RemotelyAnywhere Screen Capture",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "rasc"
+  },
+  "rawvideo": {
+    "id": 13,
+    "name": "rawvideo",
+    "long_name": "raw video",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "rawvideo",
+    "description": "Raw uncompressed video. Supports all pixel formats"
+  },
+  "real_144": {
+    "id": 77824,
+    "name": "real_144",
+    "long_name": "RealAudio 1.0 (14.4K)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 98,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "real_144"
+  },
+  "real_288": {
+    "id": 77825,
+    "name": "real_288",
+    "long_name": "RealAudio 2.0 (28.8K)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "real_288"
+  },
+  "realtext": {
+    "id": 94221,
+    "name": "realtext",
+    "long_name": "RealText subtitle",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "realtext"
+  },
+  "rka": {
+    "id": 86118,
+    "name": "rka",
+    "long_name": "RKA (RK Audio)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "rka"
+  },
+  "rl2": {
+    "id": 114,
+    "name": "rl2",
+    "long_name": "RL2 video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "rl2"
+  },
+  "roq_dpcm": {
+    "id": 81920,
+    "name": "roq_dpcm",
+    "long_name": "id RoQ DPCM",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 34,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "roq_dpcm"
+  },
+  "roqvideo": {
+    "id": 38,
+    "name": "roqvideo",
+    "long_name": "id RoQ video",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "yuvj444p"
+    ],
+    "type": "video",
+    "family": "roqvideo"
+  },
+  "rpza": {
+    "id": 42,
+    "name": "rpza",
+    "long_name": "QuickTime video (RPZA)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "rgb555le"
+    ],
+    "type": "video",
+    "family": "rpza"
+  },
+  "rscc": {
+    "id": 191,
+    "name": "rscc",
+    "long_name": "innoHeim/Rsupport Screen Capture Codec",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "rscc"
+  },
+  "rtv1": {
+    "id": 267,
+    "name": "rtv1",
+    "long_name": "RTV1 (RivaTuner Video)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "rtv1"
+  },
+  "rv10": {
+    "id": 5,
+    "name": "rv10",
+    "long_name": "RealVideo 1.0",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048576,
+    "cap_flags": [
+      "raw_mask_1048576"
+    ],
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "rv10"
+  },
+  "rv20": {
+    "id": 6,
+    "name": "rv20",
+    "long_name": "RealVideo 2.0",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048576,
+    "cap_flags": [
+      "raw_mask_1048576"
+    ],
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "rv20"
+  },
+  "rv30": {
+    "id": 68,
+    "name": "rv30",
+    "long_name": "RealVideo 3.0",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4130,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "rv30"
+  },
+  "rv40": {
+    "id": 69,
+    "name": "rv40",
+    "long_name": "RealVideo 4.0",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4130,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "rv40"
+  },
+  "s302m": {
+    "id": 65562,
+    "name": "s302m",
+    "long_name": "SMPTE 302M",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "s302m"
+  },
+  "sami": {
+    "id": 94220,
+    "name": "sami",
+    "long_name": "SAMI subtitle",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "sami"
+  },
+  "sanm": {
+    "id": 180,
+    "name": "sanm",
+    "long_name": "LucasArts SANM/Smush video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "sanm"
+  },
+  "sbc": {
+    "id": 86103,
+    "name": "sbc",
+    "long_name": "SBC (low-complexity subband codec)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048642,
+    "cap_flags": [
+      "dr1",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "sbc"
+  },
+  "scpr": {
+    "id": 222,
+    "name": "scpr",
+    "long_name": "ScreenPressor",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "scpr"
+  },
+  "screenpresso": {
+    "id": 190,
+    "name": "screenpresso",
+    "long_name": "Screenpresso",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "screenpresso"
+  },
+  "sdx2_dpcm": {
+    "id": 81924,
+    "name": "sdx2_dpcm",
+    "long_name": "DPCM Squareroot-Delta-Exact",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "sdx2_dpcm"
+  },
+  "sga": {
+    "id": 255,
+    "name": "sga",
+    "long_name": "Digital Pictures SGA Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "sga"
+  },
+  "sgi": {
+    "id": 101,
+    "name": "sgi",
+    "long_name": "SGI image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "rgb24",
+      "rgba",
+      "rgb48le",
+      "rgb48be",
+      "rgba64le",
+      "rgba64be",
+      "gray16le",
+      "gray16be",
+      "gray"
+    ],
+    "type": "video",
+    "family": "sgi"
+  },
+  "sgirle": {
+    "id": 181,
+    "name": "sgirle",
+    "long_name": "Silicon Graphics RLE 8-bit video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "sgirle"
+  },
+  "sheervideo": {
+    "id": 216,
+    "name": "sheervideo",
+    "long_name": "BitJazz SheerVideo",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "sheervideo"
+  },
+  "shorten": {
+    "id": 86031,
+    "name": "shorten",
+    "long_name": "Shorten",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1314,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "frame_threads",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "s16p",
+      "u8p"
+    ],
+    "type": "audio",
+    "family": "shorten"
+  },
+  "simbiosis_imx": {
+    "id": 254,
+    "name": "simbiosis_imx",
+    "long_name": "Simbiosis Interactive IMX Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "simbiosis_imx"
+  },
+  "sipr": {
+    "id": 86057,
+    "name": "sipr",
+    "long_name": "RealAudio SIPR / ACELP.NET",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "sipr"
+  },
+  "siren": {
+    "id": 86108,
+    "name": "siren",
+    "long_name": "Siren",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "siren"
+  },
+  "smackaud": {
+    "id": 86039,
+    "name": "smackaud",
+    "long_name": "Smacker audio",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "smackaud"
+  },
+  "smackvid": {
+    "id": 83,
+    "name": "smackvid",
+    "long_name": "Smacker video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "smackvid"
+  },
+  "smc": {
+    "id": 49,
+    "name": "smc",
+    "long_name": "QuickTime Graphics (SMC)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "pal8"
+    ],
+    "type": "video",
+    "family": "smc"
+  },
+  "smvjpeg": {
+    "id": 209,
+    "name": "smvjpeg",
+    "long_name": "SMV JPEG",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "smvjpeg"
+  },
+  "snow": {
+    "id": 208,
+    "name": "snow",
+    "long_name": "Snow",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 5242882,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuv410p",
+      "yuv444p",
+      "gray"
+    ],
+    "type": "video",
+    "family": "snow"
+  },
+  "sol_dpcm": {
+    "id": 81923,
+    "name": "sol_dpcm",
+    "long_name": "DPCM Sol",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "sol_dpcm"
+  },
+  "sp5x": {
+    "id": 10,
+    "name": "sp5x",
+    "long_name": "Sunplus JPEG (SP5X)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "sp5x"
+  },
+  "speedhq": {
+    "id": 220,
+    "name": "speedhq",
+    "long_name": "NewTek SpeedHQ",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048576,
+    "cap_flags": [
+      "raw_mask_1048576"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuv422p",
+      "yuv444p"
+    ],
+    "type": "video",
+    "family": "speedhq"
+  },
+  "speex": {
+    "id": 86051,
+    "name": "speex",
+    "long_name": "libspeex Speex",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 34,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "sample_fmt": [
+      "s16"
+    ],
+    "type": "audio",
+    "family": "speex"
+  },
+  "srgc": {
+    "id": 228,
+    "name": "srgc",
+    "long_name": "Screen Recorder Gold Codec",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "srgc"
+  },
+  "srt": {
+    "id": 94225,
+    "name": "srt",
+    "long_name": "SubRip subtitle",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "srt"
+  },
+  "ssa": {
+    "id": 94230,
+    "name": "ssa",
+    "long_name": "ASS (Advanced SubStation Alpha) subtitle",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "ssa"
+  },
+  "stl": {
+    "id": 94222,
+    "name": "stl",
+    "long_name": "Spruce subtitle format",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "stl"
+  },
+  "subrip": {
+    "id": 94225,
+    "name": "subrip",
+    "long_name": "SubRip subtitle",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "subrip"
+  },
+  "subviewer": {
+    "id": 94224,
+    "name": "subviewer",
+    "long_name": "SubViewer subtitle",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "subviewer"
+  },
+  "subviewer1": {
+    "id": 94223,
+    "name": "subviewer1",
+    "long_name": "SubViewer1 subtitle",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "subviewer1"
+  },
+  "sunrast": {
+    "id": 110,
+    "name": "sunrast",
+    "long_name": "Sun Rasterfile image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "bgr24",
+      "pal8",
+      "gray",
+      "monow"
+    ],
+    "type": "video",
+    "family": "sunrast"
+  },
+  "svq1": {
+    "id": 22,
+    "name": "svq1",
+    "long_name": "Sorenson Vector Quantizer 1 / Sorenson Video 1 / SVQ1",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "yuv410p"
+    ],
+    "type": "video",
+    "family": "svq1"
+  },
+  "svq3": {
+    "id": 23,
+    "name": "svq3",
+    "long_name": "Sorenson Vector Quantizer 3 / Sorenson Video 3 / SVQ3",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 35,
+    "cap_flags": [
+      "draw_horiz_band",
+      "dr1",
+      "subframes"
+    ],
+    "type": "video",
+    "family": "svq3"
+  },
+  "tak": {
+    "id": 86078,
+    "name": "tak",
+    "long_name": "TAK (Tom's lossless Audio Kompressor)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 5122,
+    "cap_flags": [
+      "dr1",
+      "param_change",
+      "variable_frame_size"
+    ],
+    "sample_fmt": [
+      "u8p",
+      "s16p",
+      "s32p"
+    ],
+    "type": "audio",
+    "family": "tak"
+  },
+  "targa": {
+    "id": 93,
+    "name": "targa",
+    "long_name": "Truevision Targa image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "bgr24",
+      "bgra",
+      "rgb555le",
+      "gray",
+      "pal8"
+    ],
+    "type": "video",
+    "family": "targa"
+  },
+  "targa_y216": {
+    "id": 201,
+    "name": "targa_y216",
+    "long_name": "Pinnacle TARGA CineWave YUV16",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "targa_y216"
+  },
+  "tdsc": {
+    "id": 185,
+    "name": "tdsc",
+    "long_name": "TDSC",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "tdsc"
+  },
+  "text": {
+    "id": 94210,
+    "name": "text",
+    "long_name": "Raw text subtitle",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "text"
+  },
+  "theora": {
+    "id": 30,
+    "name": "theora",
+    "long_name": "Theora",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4099,
+    "cap_flags": [
+      "draw_horiz_band",
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "theora"
+  },
+  "thp": {
+    "id": 100,
+    "name": "thp",
+    "long_name": "Nintendo Gamecube THP video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "thp"
+  },
+  "tiertexseqvideo": {
+    "id": 95,
+    "name": "tiertexseqvideo",
+    "long_name": "Tiertex Limited SEQ video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "tiertexseqvideo"
+  },
+  "tiff": {
+    "id": 96,
+    "name": "tiff",
+    "long_name": "TIFF image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "rgb24",
+      "rgb48le",
+      "pal8",
+      "rgba",
+      "rgba64le",
+      "gray",
+      "ya8",
+      "gray16le",
+      "ya16le",
+      "monob",
+      "monow",
+      "yuv420p",
+      "yuv422p",
+      "yuv440p",
+      "yuv444p",
+      "yuv410p",
+      "yuv411p"
+    ],
+    "type": "video",
+    "family": "tiff"
+  },
+  "tmv": {
+    "id": 126,
+    "name": "tmv",
+    "long_name": "8088flex TMV",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "tmv"
+  },
+  "truehd": {
+    "id": 86060,
+    "name": "truehd",
+    "long_name": "TrueHD",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "truehd"
+  },
+  "truemotion1": {
+    "id": 51,
+    "name": "truemotion1",
+    "long_name": "Duck TrueMotion 1.0",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "truemotion1"
+  },
+  "truemotion2": {
+    "id": 77,
+    "name": "truemotion2",
+    "long_name": "Duck TrueMotion 2.0",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "truemotion2"
+  },
+  "truemotion2rt": {
+    "id": 213,
+    "name": "truemotion2rt",
+    "long_name": "Duck TrueMotion 2.0 Real Time",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "truemotion2rt"
+  },
+  "truespeech": {
+    "id": 86037,
+    "name": "truespeech",
+    "long_name": "DSP Group TrueSpeech",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "truespeech"
+  },
+  "tscc2": {
+    "id": 163,
+    "name": "tscc2",
+    "long_name": "TechSmith Screen Codec 2",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "tscc2"
+  },
+  "tta": {
+    "id": 86038,
+    "name": "tta",
+    "long_name": "TTA (True Audio)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048642,
+    "cap_flags": [
+      "dr1",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "u8",
+      "s16",
+      "s32"
+    ],
+    "type": "audio",
+    "family": "tta"
+  },
+  "ttml": {
+    "id": 94232,
+    "name": "ttml",
+    "long_name": "TTML subtitle",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "ttml"
+  },
+  "twinvq": {
+    "id": 86059,
+    "name": "twinvq",
+    "long_name": "VQF TwinVQ",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "twinvq"
+  },
+  "txd": {
+    "id": 105,
+    "name": "txd",
+    "long_name": "Renderware TXD (TeXture Dictionary) image",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "txd"
+  },
+  "ultimotion": {
+    "id": 57,
+    "name": "ultimotion",
+    "long_name": "IBM UltiMotion",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "ultimotion"
+  },
+  "utvideo": {
+    "id": 152,
+    "name": "utvideo",
+    "long_name": "Ut Video",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "gbrp",
+      "gbrap",
+      "yuv422p",
+      "yuv420p",
+      "yuv444p"
+    ],
+    "type": "video",
+    "family": "utvideo"
+  },
+  "v210": {
+    "id": 127,
+    "name": "v210",
+    "long_name": "Uncompressed 4:2:2 10-bit",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "yuv422p10le",
+      "yuv422p"
+    ],
+    "type": "video",
+    "family": "v210"
+  },
+  "v210x": {
+    "id": 125,
+    "name": "v210x",
+    "long_name": "Uncompressed 4:2:2 10-bit",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "v210x"
+  },
+  "v308": {
+    "id": 202,
+    "name": "v308",
+    "long_name": "Uncompressed packed 4:4:4",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "yuv444p"
+    ],
+    "type": "video",
+    "family": "v308"
+  },
+  "v408": {
+    "id": 203,
+    "name": "v408",
+    "long_name": "Uncompressed packed QT 4:4:4:4",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "yuva444p"
+    ],
+    "type": "video",
+    "family": "v408"
+  },
+  "v410": {
+    "id": 156,
+    "name": "v410",
+    "long_name": "Uncompressed 4:4:4 10-bit",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "yuv444p10le"
+    ],
+    "type": "video",
+    "family": "v410"
+  },
+  "vb": {
+    "id": 108,
+    "name": "vb",
+    "long_name": "Beam Software VB",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "vb"
+  },
+  "vble": {
+    "id": 154,
+    "name": "vble",
+    "long_name": "VBLE Lossless Codec",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "vble"
+  },
+  "vbn": {
+    "id": 257,
+    "name": "vbn",
+    "long_name": "Vizrt Binary Image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1056770,
+    "cap_flags": [
+      "dr1",
+      "intra_only"
+    ],
+    "pix_fmt": [
+      "rgba",
+      "rgb24"
+    ],
+    "type": "video",
+    "family": "vbn"
+  },
+  "vc1": {
+    "id": 70,
+    "name": "vc1",
+    "long_name": "SMPTE VC-1",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 34,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "type": "video",
+    "family": "vc1"
+  },
+  "vc1_cuvid": {
+    "id": 70,
+    "name": "vc1_cuvid",
+    "long_name": "Nvidia CUVID VC1 decoder",
+    "is_decoder": true,
+    "is_hw_accelerated": true,
+    "capabilities": 393248,
+    "cap_flags": [
+      "subframes"
+    ],
+    "hardware_acceleration": {
+      "vendor": "NVIDIA",
+      "tech": "CUVID",
+      "enabled": true
+    },
+    "type": "video",
+    "family": "vc1"
+  },
+  "vc1image": {
+    "id": 151,
+    "name": "vc1image",
+    "long_name": "Windows Media Video 9 Image v2",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "vc1image"
+  },
+  "vc2": {
+    "id": 116,
+    "name": "vc2",
+    "long_name": "SMPTE VC-2",
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1056770,
+    "cap_flags": [
+      "dr1",
+      "intra_only"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuv422p",
+      "yuv444p",
+      "yuv420p10le",
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuv420p12le",
+      "yuv422p12le",
+      "yuv444p12le"
+    ],
+    "type": "video",
+    "family": "vc2"
+  },
+  "vcr1": {
+    "id": 35,
+    "name": "vcr1",
+    "long_name": "ATI VCR1",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "vcr1"
+  },
+  "vmdaudio": {
+    "id": 86027,
+    "name": "vmdaudio",
+    "long_name": "Sierra VMD audio",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "vmdaudio"
+  },
+  "vmdvideo": {
+    "id": 52,
+    "name": "vmdvideo",
+    "long_name": "Sierra VMD video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "vmdvideo"
+  },
+  "vmix": {
+    "id": 268,
+    "name": "vmix",
+    "long_name": "vMix Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 12290,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size",
+      "intra_only"
+    ],
+    "type": "video",
+    "family": "vmix"
+  },
+  "vmnc": {
+    "id": 89,
+    "name": "vmnc",
+    "long_name": "VMware Screen Codec / VMware Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "vmnc"
+  },
+  "vnull": {
+    "id": 135170,
+    "name": "vnull",
+    "long_name": "null video",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "video",
+    "family": "internal",
+    "description": "Internal empty video codec"
+  },
+  "vorbis": {
+    "id": 86021,
+    "name": "vorbis",
+    "long_name": "libvorbis",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 98,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "vorbis"
+  },
+  "vp3": {
+    "id": 29,
+    "name": "vp3",
+    "long_name": "On2 VP3",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4099,
+    "cap_flags": [
+      "draw_horiz_band",
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "vp3"
+  },
+  "vp4": {
+    "id": 241,
+    "name": "vp4",
+    "long_name": "On2 VP4",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4099,
+    "cap_flags": [
+      "draw_horiz_band",
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "vp4"
+  },
+  "vp5": {
+    "id": 90,
+    "name": "vp5",
+    "long_name": "On2 VP5",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "vp5"
+  },
+  "vp6": {
+    "id": 91,
+    "name": "vp6",
+    "long_name": "On2 VP6",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "vp6"
+  },
+  "vp6a": {
+    "id": 106,
+    "name": "vp6a",
+    "long_name": "On2 VP6 (Flash version, with alpha channel)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 8194,
+    "cap_flags": [
+      "dr1",
+      "intra_only"
+    ],
+    "type": "video",
+    "family": "vp6a"
+  },
+  "vp6f": {
+    "id": 92,
+    "name": "vp6f",
+    "long_name": "On2 VP6 (Flash version)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "vp6f"
+  },
+  "vp7": {
+    "id": 179,
+    "name": "vp7",
+    "long_name": "On2 VP7",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "vp7"
+  },
+  "vp8": {
+    "id": 139,
+    "name": "vp8",
+    "long_name": "libvpx VP8",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1081378,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuva420p"
+    ],
+    "type": "video",
+    "family": "vp8"
+  },
+  "vp8_cuvid": {
+    "id": 139,
+    "name": "vp8_cuvid",
+    "long_name": "Nvidia CUVID VP8 decoder",
+    "is_decoder": true,
+    "is_hw_accelerated": true,
+    "capabilities": 393248,
+    "cap_flags": [
+      "subframes"
+    ],
+    "hardware_acceleration": {
+      "vendor": "NVIDIA",
+      "tech": "CUVID",
+      "enabled": true
+    },
+    "type": "video",
+    "family": "vp8"
+  },
+  "vp9": {
+    "id": 167,
+    "name": "vp9",
+    "long_name": "libvpx VP9",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1081378,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "yuv420p",
+      "yuva420p",
+      "yuv422p",
+      "yuv440p",
+      "yuv444p",
+      "gbrp"
+    ],
+    "type": "video",
+    "family": "vp9"
+  },
+  "vp9_cuvid": {
+    "id": 167,
+    "name": "vp9_cuvid",
+    "long_name": "Nvidia CUVID VP9 decoder",
+    "is_decoder": true,
+    "is_hw_accelerated": true,
+    "capabilities": 393248,
+    "cap_flags": [
+      "subframes"
+    ],
+    "hardware_acceleration": {
+      "vendor": "NVIDIA",
+      "tech": "CUVID",
+      "enabled": true
+    },
+    "type": "video",
+    "family": "vp9"
+  },
+  "vplayer": {
+    "id": 94228,
+    "name": "vplayer",
+    "long_name": "VPlayer subtitle",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "vplayer"
+  },
+  "vqavideo": {
+    "id": 44,
+    "name": "vqavideo",
+    "long_name": "Westwood Studios VQA (Vector Quantized Animation) video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "vqavideo"
+  },
+  "vqc": {
+    "id": 264,
+    "name": "vqc",
+    "long_name": "ViewQuest VQC",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "vqc"
+  },
+  "vvc": {
+    "id": 196,
+    "name": "vvc",
+    "long_name": "VVC (Versatile Video Coding)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 32802,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "type": "video",
+    "family": "vvc"
+  },
+  "wady_dpcm": {
+    "id": 81927,
+    "name": "wady_dpcm",
+    "long_name": "DPCM Marble WADY",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "wady_dpcm"
+  },
+  "wavarc": {
+    "id": 86117,
+    "name": "wavarc",
+    "long_name": "Waveform Archiver",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 290,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "frame_threads"
+    ],
+    "sample_fmt": [
+      "u8p",
+      "s16p"
+    ],
+    "type": "audio",
+    "family": "wavarc"
+  },
+  "wavesynth": {
+    "id": 86084,
+    "name": "wavesynth",
+    "long_name": "Wave synthesis pseudo-codec",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "wavesynth"
+  },
+  "wavpack": {
+    "id": 86041,
+    "name": "wavpack",
+    "long_name": "WavPack",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048642,
+    "cap_flags": [
+      "dr1",
+      "experimental"
+    ],
+    "sample_fmt": [
+      "u8p",
+      "s16p",
+      "s32p",
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "wavpack"
+  },
+  "wbmp": {
+    "id": 262,
+    "name": "wbmp",
+    "long_name": "WBMP (Wireless Application Protocol Bitmap) image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "monob"
+    ],
+    "type": "video",
+    "family": "wbmp"
+  },
+  "wcmv": {
+    "id": 235,
+    "name": "wcmv",
+    "long_name": "WinCAM Motion Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "wcmv"
+  },
+  "webp": {
+    "id": 171,
+    "name": "webp",
+    "long_name": "libwebp WebP image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048610,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "pix_fmt": [
+      "bgra",
+      "yuv420p",
+      "yuva420p"
+    ],
+    "type": "video",
+    "family": "webp"
+  },
+  "webvtt": {
+    "id": 94226,
+    "name": "webvtt",
+    "long_name": "WebVTT subtitle",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "webvtt"
+  },
+  "wmalossless": {
+    "id": 86054,
+    "name": "wmalossless",
+    "long_name": "Windows Media Audio Lossless",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 290,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "frame_threads"
+    ],
+    "sample_fmt": [
+      "s16p",
+      "s32p"
+    ],
+    "type": "audio",
+    "family": "wmalossless"
+  },
+  "wmapro": {
+    "id": 86053,
+    "name": "wmapro",
+    "long_name": "Windows Media Audio 9 Professional",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 258,
+    "cap_flags": [
+      "dr1",
+      "frame_threads"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "wmapro"
+  },
+  "wmav1": {
+    "id": 86023,
+    "name": "wmav1",
+    "long_name": "Windows Media Audio 1",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "wmav1"
+  },
+  "wmav2": {
+    "id": 86024,
+    "name": "wmav2",
+    "long_name": "Windows Media Audio 2",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "wmav2"
+  },
+  "wmavoice": {
+    "id": 86052,
+    "name": "wmavoice",
+    "long_name": "Windows Media Audio Voice",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 290,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "frame_threads"
+    ],
+    "type": "audio",
+    "family": "wmavoice"
+  },
+  "wmv1": {
+    "id": 17,
+    "name": "wmv1",
+    "long_name": "Windows Media Video 7",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048576,
+    "cap_flags": [
+      "raw_mask_1048576"
+    ],
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "wmv1"
+  },
+  "wmv2": {
+    "id": 18,
+    "name": "wmv2",
+    "long_name": "Windows Media Video 8",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048576,
+    "cap_flags": [
+      "raw_mask_1048576"
+    ],
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "wmv2"
+  },
+  "wmv3": {
+    "id": 71,
+    "name": "wmv3",
+    "long_name": "Windows Media Video 9",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 34,
+    "cap_flags": [
+      "dr1",
+      "subframes"
+    ],
+    "type": "video",
+    "family": "wmv3"
+  },
+  "wmv3image": {
+    "id": 150,
+    "name": "wmv3image",
+    "long_name": "Windows Media Video 9 Image",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "wmv3image"
+  },
+  "wnv1": {
+    "id": 73,
+    "name": "wnv1",
+    "long_name": "Winnov WNV1",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "wnv1"
+  },
+  "wrapped_avframe": {
+    "id": 135169,
+    "name": "wrapped_avframe",
+    "long_name": "AVFrame to AVPacket passthrough",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048576,
+    "cap_flags": [
+      "raw_mask_1048576"
+    ],
+    "type": "video",
+    "family": "internal",
+    "description": "Internal video encoding pipeline"
+  },
+  "ws_snd1": {
+    "id": 86033,
+    "name": "ws_snd1",
+    "long_name": "Westwood Audio (SND1)",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1026,
+    "cap_flags": [
+      "dr1",
+      "param_change"
+    ],
+    "type": "audio",
+    "family": "ws_snd1"
+  },
+  "xan_dpcm": {
+    "id": 81922,
+    "name": "xan_dpcm",
+    "long_name": "DPCM Xan",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "audio",
+    "family": "xan_dpcm"
+  },
+  "xan_wc3": {
+    "id": 40,
+    "name": "xan_wc3",
+    "long_name": "Wing Commander III / Xan",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "xan_wc3"
+  },
+  "xan_wc4": {
+    "id": 41,
+    "name": "xan_wc4",
+    "long_name": "Wing Commander IV / Xxan",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "xan_wc4"
+  },
+  "xbin": {
+    "id": 98308,
+    "name": "xbin",
+    "long_name": "eXtended BINary text",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "xbin"
+  },
+  "xbm": {
+    "id": 159,
+    "name": "xbm",
+    "long_name": "XBM (X BitMap) image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "monow"
+    ],
+    "type": "video",
+    "family": "xbm"
+  },
+  "xface": {
+    "id": 207,
+    "name": "xface",
+    "long_name": "X-face image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "monow"
+    ],
+    "type": "video",
+    "family": "xface"
+  },
+  "xl": {
+    "id": 59,
+    "name": "xl",
+    "long_name": "Miro VideoXL",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "xl"
+  },
+  "xma1": {
+    "id": 86095,
+    "name": "xma1",
+    "long_name": "Xbox Media Audio 1",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 290,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "frame_threads"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "xma1"
+  },
+  "xma2": {
+    "id": 86096,
+    "name": "xma2",
+    "long_name": "Xbox Media Audio 2",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 290,
+    "cap_flags": [
+      "dr1",
+      "subframes",
+      "frame_threads"
+    ],
+    "sample_fmt": [
+      "fltp"
+    ],
+    "type": "audio",
+    "family": "xma2"
+  },
+  "xpm": {
+    "id": 224,
+    "name": "xpm",
+    "long_name": "XPM (X PixMap) image",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "xpm"
+  },
+  "xsub": {
+    "id": 94211,
+    "name": "xsub",
+    "long_name": "DivX subtitles (XSUB)",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 0,
+    "cap_flags": [
+      "raw_mask_0"
+    ],
+    "type": "subtitle",
+    "family": "xsub"
+  },
+  "xwd": {
+    "id": 157,
+    "name": "xwd",
+    "long_name": "XWD (X Window Dump) image",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "bgra",
+      "rgba",
+      "argb",
+      "abgr",
+      "rgb24",
+      "bgr24",
+      "rgb565be",
+      "rgb565le",
+      "bgr565be",
+      "bgr565le",
+      "rgb555be",
+      "rgb555le",
+      "bgr555be",
+      "bgr555le",
+      "rgb8",
+      "bgr8",
+      "rgb4_byte",
+      "bgr4_byte",
+      "pal8",
+      "gray",
+      "monow"
+    ],
+    "type": "video",
+    "family": "xwd"
+  },
+  "y41p": {
+    "id": 197,
+    "name": "y41p",
+    "long_name": "Uncompressed YUV 4:1:1 12-bit",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "yuv411p"
+    ],
+    "type": "video",
+    "family": "y41p"
+  },
+  "ylc": {
+    "id": 217,
+    "name": "ylc",
+    "long_name": "YUY2 Lossless Codec",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 4098,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "type": "video",
+    "family": "ylc"
+  },
+  "yop": {
+    "id": 138,
+    "name": "yop",
+    "long_name": "Psygnosis YOP Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "yop"
+  },
+  "yuv4": {
+    "id": 204,
+    "name": "yuv4",
+    "long_name": "Uncompressed packed 4:2:0",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "type": "video",
+    "family": "yuv4"
+  },
+  "zerocodec": {
+    "id": 160,
+    "name": "zerocodec",
+    "long_name": "ZeroCodec Lossless Video",
+    "is_decoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 2,
+    "cap_flags": [
+      "dr1"
+    ],
+    "type": "video",
+    "family": "zerocodec"
+  },
+  "zlib": {
+    "id": 54,
+    "name": "zlib",
+    "long_name": "LCL (LossLess Codec Library) ZLIB",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1052674,
+    "cap_flags": [
+      "dr1",
+      "variable_frame_size"
+    ],
+    "pix_fmt": [
+      "bgr24"
+    ],
+    "type": "video",
+    "family": "zlib"
+  },
+  "zmbv": {
+    "id": 81,
+    "name": "zmbv",
+    "long_name": "Zip Motion Blocks Video",
+    "is_decoder": true,
+    "is_encoder": true,
+    "is_hw_accelerated": false,
+    "capabilities": 1048578,
+    "cap_flags": [
+      "dr1"
+    ],
+    "pix_fmt": [
+      "pal8",
+      "rgb555le",
+      "rgb565le",
+      "bgr0"
+    ],
+    "type": "video",
+    "family": "zmbv"
+  }
+}

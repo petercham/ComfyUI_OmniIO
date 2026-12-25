@@ -1,0 +1,377 @@
+{
+  "aac": {
+    "is_family": true,
+    "type": "audio",
+    "encoder": [
+      "aac",
+      "aac_mf"
+    ],
+    "decoder": [
+      "aac",
+      "aac_fixed"
+    ]
+  },
+  "ac3": {
+    "is_family": true,
+    "type": "audio",
+    "encoder": [
+      "ac3",
+      "ac3_fixed",
+      "ac3_mf"
+    ],
+    "decoder": [
+      "ac3",
+      "ac3_fixed"
+    ]
+  },
+  "adpcm": {
+    "is_family": true,
+    "type": "audio",
+    "encoder": [
+      "adpcm_adx",
+      "adpcm_argo",
+      "adpcm_ima_alp",
+      "adpcm_ima_amv",
+      "adpcm_ima_apm",
+      "adpcm_ima_qt",
+      "adpcm_ima_ssi",
+      "adpcm_ima_wav",
+      "adpcm_ima_ws",
+      "adpcm_ms",
+      "adpcm_swf",
+      "adpcm_yamaha"
+    ],
+    "decoder": [
+      "adpcm_4xm",
+      "adpcm_adx",
+      "adpcm_afc",
+      "adpcm_agm",
+      "adpcm_aica",
+      "adpcm_argo",
+      "adpcm_ct",
+      "adpcm_dtk",
+      "adpcm_ea",
+      "adpcm_ea_maxis_xa",
+      "adpcm_ea_r1",
+      "adpcm_ea_r2",
+      "adpcm_ea_r3",
+      "adpcm_ea_xas",
+      "adpcm_ima_acorn",
+      "adpcm_ima_alp",
+      "adpcm_ima_amv",
+      "adpcm_ima_apc",
+      "adpcm_ima_apm",
+      "adpcm_ima_cunning",
+      "adpcm_ima_dat4",
+      "adpcm_ima_dk3",
+      "adpcm_ima_dk4",
+      "adpcm_ima_ea_eacs",
+      "adpcm_ima_ea_sead",
+      "adpcm_ima_iss",
+      "adpcm_ima_moflex",
+      "adpcm_ima_mtf",
+      "adpcm_ima_oki",
+      "adpcm_ima_qt",
+      "adpcm_ima_rad",
+      "adpcm_ima_smjpeg",
+      "adpcm_ima_ssi",
+      "adpcm_ima_wav",
+      "adpcm_ima_ws",
+      "adpcm_ms",
+      "adpcm_mtaf",
+      "adpcm_psx",
+      "adpcm_sbpro_2",
+      "adpcm_sbpro_3",
+      "adpcm_sbpro_4",
+      "adpcm_swf",
+      "adpcm_thp",
+      "adpcm_thp_le",
+      "adpcm_vima",
+      "adpcm_xa",
+      "adpcm_xmd",
+      "adpcm_yamaha",
+      "adpcm_zork"
+    ]
+  },
+  "amr": {
+    "is_family": true,
+    "type": "audio",
+    "encoder": [
+      "libopencore_amrnb"
+    ],
+    "decoder": [
+      "amrnb",
+      "amrwb",
+      "libopencore_amrnb",
+      "libopencore_amrwb"
+    ]
+  },
+  "av1": {
+    "is_family": true,
+    "type": "video",
+    "encoder": [
+      "av1",
+      "av1_nvenc"
+    ],
+    "decoder": [
+      "av1",
+      "av1_cuvid"
+    ]
+  },
+  "dsd": {
+    "is_family": true,
+    "type": "audio",
+    "encoder": [],
+    "decoder": [
+      "dsd_lsbf",
+      "dsd_lsbf_planar",
+      "dsd_msbf",
+      "dsd_msbf_planar"
+    ]
+  },
+  "h264": {
+    "is_family": true,
+    "type": "video",
+    "encoder": [
+      "h264",
+      "h264_mf",
+      "h264_nvenc",
+      "libx264",
+      "libx264rgb"
+    ],
+    "decoder": [
+      "h264",
+      "h264_cuvid"
+    ]
+  },
+  "hevc": {
+    "is_family": true,
+    "type": "video",
+    "encoder": [
+      "hevc",
+      "hevc_mf",
+      "hevc_nvenc"
+    ],
+    "decoder": [
+      "hevc",
+      "hevc_cuvid"
+    ]
+  },
+  "mp3": {
+    "is_family": true,
+    "type": "audio",
+    "encoder": [
+      "libmp3lame",
+      "mp3",
+      "mp3_mf"
+    ],
+    "decoder": [
+      "mp3",
+      "mp3adu",
+      "mp3adufloat",
+      "mp3float",
+      "mp3on4",
+      "mp3on4float"
+    ]
+  },
+  "opus": {
+    "is_family": true,
+    "type": "audio",
+    "encoder": [
+      "libopus",
+      "opus"
+    ],
+    "decoder": [
+      "libopus",
+      "opus"
+    ]
+  },
+  "speex": {
+    "is_family": true,
+    "type": "audio",
+    "encoder": [
+      "libspeex",
+      "speex"
+    ],
+    "decoder": [
+      "libspeex",
+      "speex"
+    ]
+  },
+  "vorbis": {
+    "is_family": true,
+    "type": "audio",
+    "encoder": [
+      "libvorbis",
+      "vorbis"
+    ],
+    "decoder": [
+      "libvorbis",
+      "vorbis"
+    ]
+  },
+  "vp9": {
+    "is_family": true,
+    "type": "video",
+    "encoder": [
+      "libvpx-vp9",
+      "vp9"
+    ],
+    "decoder": [
+      "libvpx-vp9",
+      "vp9",
+      "vp9_cuvid"
+    ]
+  },
+  "webp": {
+    "is_family": true,
+    "type": "video",
+    "encoder": [
+      "libwebp",
+      "webp"
+    ],
+    "decoder": [
+      "webp"
+    ]
+  },
+  "mjpeg": {
+    "is_family": true,
+    "type": "video",
+    "encoder": [
+      "mjpeg"
+    ],
+    "decoder": [
+      "mjpeg",
+      "mjpeg_cuvid"
+    ]
+  },
+  "mpeg4": {
+    "is_family": true,
+    "type": "video",
+    "encoder": [
+      "mpeg4"
+    ],
+    "decoder": [
+      "mpeg4",
+      "mpeg4_cuvid"
+    ]
+  },
+  "pcm_x": {
+    "is_family": true,
+    "type": "audio",
+    "encoder": [
+      "pcm_alaw",
+      "pcm_bluray",
+      "pcm_dvd",
+      "pcm_mulaw",
+      "pcm_vidc"
+    ],
+    "decoder": [
+      "pcm_alaw",
+      "pcm_bluray",
+      "pcm_dvd",
+      "pcm_lxf",
+      "pcm_mulaw",
+      "pcm_vidc"
+    ]
+  },
+  "pcm_f": {
+    "is_family": true,
+    "type": "audio",
+    "encoder": [
+      "pcm_f32be",
+      "pcm_f32le",
+      "pcm_f64be",
+      "pcm_f64le"
+    ],
+    "decoder": [
+      "pcm_f16le",
+      "pcm_f24le",
+      "pcm_f32be",
+      "pcm_f32le",
+      "pcm_f64be",
+      "pcm_f64le"
+    ]
+  },
+  "pcm_s": {
+    "is_family": true,
+    "type": "audio",
+    "encoder": [
+      "pcm_s16be",
+      "pcm_s16be_planar",
+      "pcm_s16le",
+      "pcm_s16le_planar",
+      "pcm_s24be",
+      "pcm_s24daud",
+      "pcm_s24le",
+      "pcm_s24le_planar",
+      "pcm_s32be",
+      "pcm_s32le",
+      "pcm_s32le_planar",
+      "pcm_s64be",
+      "pcm_s64le",
+      "pcm_s8",
+      "pcm_s8_planar"
+    ],
+    "decoder": [
+      "pcm_s16be",
+      "pcm_s16be_planar",
+      "pcm_s16le",
+      "pcm_s16le_planar",
+      "pcm_s24be",
+      "pcm_s24daud",
+      "pcm_s24le",
+      "pcm_s24le_planar",
+      "pcm_s32be",
+      "pcm_s32le",
+      "pcm_s32le_planar",
+      "pcm_s64be",
+      "pcm_s64le",
+      "pcm_s8",
+      "pcm_s8_planar",
+      "pcm_sga"
+    ]
+  },
+  "pcm_u": {
+    "is_family": true,
+    "type": "audio",
+    "encoder": [
+      "pcm_u16be",
+      "pcm_u16le",
+      "pcm_u24be",
+      "pcm_u24le",
+      "pcm_u32be",
+      "pcm_u32le",
+      "pcm_u8"
+    ],
+    "decoder": [
+      "pcm_u16be",
+      "pcm_u16le",
+      "pcm_u24be",
+      "pcm_u24le",
+      "pcm_u32be",
+      "pcm_u32le",
+      "pcm_u8"
+    ]
+  },
+  "vc1": {
+    "is_family": true,
+    "type": "video",
+    "encoder": [],
+    "decoder": [
+      "vc1",
+      "vc1_cuvid"
+    ]
+  },
+  "vp8": {
+    "is_family": true,
+    "type": "video",
+    "encoder": [
+      "vp8"
+    ],
+    "decoder": [
+      "vp8",
+      "vp8_cuvid"
+    ]
+  }
+}

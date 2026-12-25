@@ -1,0 +1,8 @@
+av==15.0.0
+imageio==2.37.2
+jsonschema==4.26.0
+numpy==2.4.3
+pillow==12.1.1
+psutil==7.0.0
+transforms==0.2.1
+xxhash==3.6.0

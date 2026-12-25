@@ -1,0 +1,5501 @@
+{
+  "_metadata": {
+    "schema_version": "1.3",
+    "generator": {
+      "name": "编解码器能力字典生成器",
+      "version": "v3.6.2",
+      "source_hash": "d649fe97e62abb9c"
+    },
+    "environment_hash": "23490772e2e55e50",
+    "environment": {
+      "system": {
+        "name": "Windows",
+        "release": "11",
+        "machine": "AMD64"
+      },
+      "hardware": {
+        "cpu_arch": "amd64",
+        "gpu_backends": [
+          "aac_mf",
+          "ac3_mf",
+          "av1_cuvid",
+          "av1_nvenc",
+          "h264_cuvid",
+          "h264_mf",
+          "h264_nvenc",
+          "hevc_cuvid",
+          "hevc_mf",
+          "hevc_nvenc",
+          "mjpeg_cuvid",
+          "mp3_mf",
+          "mpeg1_cuvid",
+          "mpeg2_cuvid",
+          "mpeg4_cuvid",
+          "vc1_cuvid",
+          "vp8_cuvid",
+          "vp9_cuvid"
+        ]
+      },
+      "dependencies": {
+        "python": "3.12.10 (MSC v.1943 64 bit (AMD64))",
+        "ffmpeg": "7.0-full_build-www.gyan.dev",
+        "pyav": "14.4.0"
+      }
+    },
+    "generated_at": "2026-01-01T21:16:14.368030",
+    "data_hash": "ce50520b6d15f3e4",
+    "counter": {
+      "total_encoders": 203,
+      "video": 111,
+      "audio": 81,
+      "subtitle": 11
+    }
+  },
+  "a64multi": {
+    "id": 142,
+    "name": "a64multi",
+    "canonical_name": "a64_multi",
+    "long_name": "Multicolor charset for Commodore 64",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 34,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "gray"
+    ]
+  },
+  "a64multi5": {
+    "id": 143,
+    "name": "a64multi5",
+    "canonical_name": "a64_multi5",
+    "long_name": "Multicolor charset for Commodore 64, extended with 5th color (colram)",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 34,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "gray"
+    ]
+  },
+  "aac": {
+    "id": 86018,
+    "name": "aac",
+    "long_name": "AAC (Advanced Audio Coding)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "fltp"
+    ],
+    "sample_rates": [
+      7350,
+      8000,
+      11025,
+      12000,
+      16000,
+      22050,
+      24000,
+      32000,
+      44100,
+      48000,
+      64000,
+      88200,
+      96000
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "aac_mf": {
+    "id": 86018,
+    "name": "aac_mf",
+    "canonical_name": "aac",
+    "long_name": "AAC via MediaFoundation",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 589858,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ]
+  },
+  "ac3": {
+    "id": 86019,
+    "name": "ac3",
+    "long_name": "ATSC A/52A (AC-3)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "fltp"
+    ],
+    "sample_rates": [
+      32000,
+      44100,
+      48000
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "ac3_fixed": {
+    "id": 86019,
+    "name": "ac3_fixed",
+    "canonical_name": "ac3",
+    "long_name": "ATSC A/52A (AC-3)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16p"
+    ],
+    "sample_rates": [
+      32000,
+      44100,
+      48000
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "ac3_mf": {
+    "id": 86019,
+    "name": "ac3_mf",
+    "canonical_name": "ac3",
+    "long_name": "AC3 via MediaFoundation",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 589858,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ]
+  },
+  "adpcm_adx": {
+    "id": 69641,
+    "name": "adpcm_adx",
+    "long_name": "SEGA CRI ADX ADPCM",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "adpcm_argo": {
+    "id": 69674,
+    "name": "adpcm_argo",
+    "long_name": "ADPCM Argonaut Games",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "adpcm_ima_alp": {
+    "id": 69678,
+    "name": "adpcm_ima_alp",
+    "long_name": "ADPCM IMA High Voltage Software ALP",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "adpcm_ima_amv": {
+    "id": 69651,
+    "name": "adpcm_ima_amv",
+    "long_name": "ADPCM IMA AMV",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "adpcm_ima_apm": {
+    "id": 69677,
+    "name": "adpcm_ima_apm",
+    "long_name": "ADPCM IMA Ubisoft APM",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "adpcm_ima_qt": {
+    "id": 69632,
+    "name": "adpcm_ima_qt",
+    "long_name": "ADPCM IMA QuickTime",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "adpcm_ima_ssi": {
+    "id": 69675,
+    "name": "adpcm_ima_ssi",
+    "long_name": "ADPCM IMA Simon & Schuster Interactive",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "adpcm_ima_wav": {
+    "id": 69633,
+    "name": "adpcm_ima_wav",
+    "long_name": "ADPCM IMA WAV",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "adpcm_ima_ws": {
+    "id": 69636,
+    "name": "adpcm_ima_ws",
+    "long_name": "ADPCM IMA Westwood",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16",
+      "s16p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "adpcm_ms": {
+    "id": 69638,
+    "name": "adpcm_ms",
+    "long_name": "ADPCM Microsoft",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16",
+      "s16p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "adpcm_swf": {
+    "id": 69645,
+    "name": "adpcm_swf",
+    "long_name": "ADPCM Shockwave Flash",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "adpcm_yamaha": {
+    "id": 69646,
+    "name": "adpcm_yamaha",
+    "long_name": "ADPCM Yamaha",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "alac": {
+    "id": 86032,
+    "name": "alac",
+    "long_name": "ALAC (Apple Lossless Audio Codec)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 5122,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s32p",
+      "s16p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "alias_pix": {
+    "id": 175,
+    "name": "alias_pix",
+    "long_name": "Alias/Wavefront PIX image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "bgr24",
+      "gray"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "amv": {
+    "id": 107,
+    "name": "amv",
+    "long_name": "AMV Video",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuvj420p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "anull": {
+    "id": 135171,
+    "name": "anull",
+    "long_name": "null audio",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "description": "Internal empty audio codec",
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": false,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "u8",
+      "u8p",
+      "s16",
+      "s16p",
+      "s32",
+      "s32p",
+      "s64",
+      "s64p",
+      "flt",
+      "fltp",
+      "dbl",
+      "dblp"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "apng": {
+    "id": 210,
+    "name": "apng",
+    "long_name": "APNG (Animated Portable Network Graphics) image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 4098,
+    "intra_only": false,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "rgb24",
+      "rgba",
+      "rgb48be",
+      "rgba64be",
+      "pal8",
+      "gray",
+      "ya8",
+      "gray16be",
+      "ya16be"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "aptx": {
+    "id": 86101,
+    "name": "aptx",
+    "long_name": "aptX (Audio Processing Technology for Bluetooth)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s32p"
+    ],
+    "sample_rates": [
+      8000,
+      16000,
+      24000,
+      32000,
+      44100,
+      48000
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "aptx_hd": {
+    "id": 86102,
+    "name": "aptx_hd",
+    "long_name": "aptX HD (Audio Processing Technology for Bluetooth)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s32p"
+    ],
+    "sample_rates": [
+      8000,
+      16000,
+      24000,
+      32000,
+      44100,
+      48000
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "ass": {
+    "id": 94230,
+    "name": "ass",
+    "long_name": "ASS (Advanced SubStation Alpha) subtitle",
+    "type": "subtitle",
+    "is_encoder": true,
+    "is_decoder": true,
+    "bitmap_sub": false,
+    "text_sub": true
+  },
+  "asv1": {
+    "id": 31,
+    "name": "asv1",
+    "long_name": "ASUS V1",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "asv2": {
+    "id": 32,
+    "name": "asv2",
+    "long_name": "ASUS V2",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "av1": {
+    "id": 225,
+    "name": "av1",
+    "canonical_name": "av1",
+    "long_name": "Alliance for Open Media AV1",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuv422p",
+      "yuv444p",
+      "gbrp",
+      "yuv420p10le",
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuv420p12le",
+      "yuv422p12le",
+      "yuv444p12le",
+      "gbrp10le",
+      "gbrp12le",
+      "gray",
+      "gray10le",
+      "gray12le"
+    ],
+    "options": {
+      "cpu-used": {
+        "type": "INT",
+        "help": "Quality/Speed ratio modifier",
+        "default": 1,
+        "min": 0.0,
+        "max": 8.0
+      },
+      "crf": {
+        "type": "INT",
+        "help": "Select the quality for constant quality mode",
+        "default": -1,
+        "min": -1.0,
+        "max": 63.0
+      },
+      "tune": {
+        "type": "INT",
+        "help": "The metric that the encoder tunes for. Automatically chosen by the encoder by default",
+        "default": -1,
+        "min": -1.0,
+        "max": 1.0,
+        "choice": {
+          "auto": -1,
+          "psnr": 0,
+          "ssim": 1
+        }
+      }
+    },
+    "hardware_configs": [
+      {
+        "device_type": "dxva2",
+        "format": "dxva2_vld",
+        "is_supported": true
+      },
+      {
+        "device_type": "none",
+        "format": "d3d11va_vld",
+        "is_supported": false
+      },
+      {
+        "device_type": "d3d11va",
+        "format": "d3d11",
+        "is_supported": true
+      },
+      {
+        "device_type": "d3d12va",
+        "format": "d3d12",
+        "is_supported": true
+      },
+      {
+        "device_type": "cuda",
+        "format": "cuda",
+        "is_supported": true
+      }
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "av1_nvenc": {
+    "id": 225,
+    "name": "av1_nvenc",
+    "canonical_name": "av1",
+    "long_name": "NVIDIA NVENC av1 encoder",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 3407906,
+    "is_hwaccel": true,
+    "hardware_configs": [
+      {
+        "device_type": "cuda",
+        "format": "cuda",
+        "is_supported": false
+      },
+      {
+        "device_type": "cuda",
+        "format": null,
+        "is_supported": true
+      },
+      {
+        "device_type": "d3d11va",
+        "format": "d3d11",
+        "is_supported": false
+      },
+      {
+        "device_type": "d3d11va",
+        "format": null,
+        "is_supported": true
+      }
+    ],
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "nv12",
+      "p010le",
+      "yuv444p",
+      "p016le",
+      "yuv444p16le",
+      "bgr0",
+      "bgra",
+      "rgb0",
+      "rgba",
+      "x2rgb10le",
+      "x2bgr10le",
+      "gbrp",
+      "gbrp16le",
+      "cuda",
+      "d3d11"
+    ],
+    "options": {
+      "preset": {
+        "type": "INT",
+        "help": "Set the encoding preset",
+        "default": 15,
+        "min": 0.0,
+        "max": 18.0,
+        "choice": {
+          "default": 0,
+          "slow": 1,
+          "medium": 2,
+          "fast": 3,
+          "hp": 4,
+          "hq": 5,
+          "bd": 6,
+          "ll": 7,
+          "llhq": 8,
+          "llhp": 9,
+          "lossless": 10,
+          "losslesshp": 11,
+          "p1": 12,
+          "p2": 13,
+          "p3": 14,
+          "p4": 15,
+          "p5": 16,
+          "p6": 17,
+          "p7": 18
+        }
+      },
+      "tune": {
+        "type": "INT",
+        "help": "Set the encoding tuning info",
+        "default": 1,
+        "min": 1.0,
+        "max": 4.0,
+        "choice": {
+          "hq": 1,
+          "ll": 2,
+          "ull": 3,
+          "lossless": 4
+        }
+      },
+      "level": {
+        "type": "INT",
+        "help": "Set the encoding level restriction",
+        "default": 24,
+        "min": 0.0,
+        "max": 24.0
+      },
+      "qp": {
+        "type": "INT",
+        "help": "Constant quantization parameter rate control method",
+        "default": -1,
+        "min": -1.0,
+        "max": 255.0
+      }
+    }
+  },
+  "avrp": {
+    "id": 198,
+    "name": "avrp",
+    "long_name": "Avid 1:1 10-bit RGB Packer",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "gbrp10le"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "bitpacked": {
+    "id": 226,
+    "name": "bitpacked",
+    "long_name": "Bitpacked",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 4096,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv422p10le"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "bmp": {
+    "id": 78,
+    "name": "bmp",
+    "long_name": "BMP (Windows and OS/2 bitmap)",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "bgra",
+      "bgr24",
+      "rgb565le",
+      "rgb555le",
+      "rgb444le",
+      "rgb8",
+      "bgr8",
+      "rgb4_byte",
+      "bgr4_byte",
+      "gray",
+      "pal8",
+      "monob"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "cfhd": {
+    "id": 212,
+    "name": "cfhd",
+    "long_name": "GoPro CineForm HD",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 4098,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv422p10le",
+      "gbrp12le",
+      "gbrap12le"
+    ],
+    "options": {
+      "quality": {
+        "type": "INT",
+        "help": "set quality",
+        "default": 0,
+        "min": 0.0,
+        "max": 12.0
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "cinepak": {
+    "id": 43,
+    "name": "cinepak",
+    "long_name": "Cinepak",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "rgb24",
+      "gray"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "cljr": {
+    "id": 36,
+    "name": "cljr",
+    "long_name": "Cirrus Logic AccuPak",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv411p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "comfortnoise": {
+    "id": 86077,
+    "name": "comfortnoise",
+    "long_name": "RFC 3389 comfort noise generator",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "dfpwm": {
+    "id": 86112,
+    "name": "dfpwm",
+    "long_name": "DFPWM1a audio",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "u8"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "dirac": {
+    "id": 116,
+    "name": "dirac",
+    "canonical_name": "dirac",
+    "long_name": "BBC Dirac VC-2",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 8226,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuv422p",
+      "yuv444p",
+      "yuv420p10le",
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuv420p12le",
+      "yuv422p12le",
+      "yuv444p12le"
+    ],
+    "options": {
+      "wavelet_depth": {
+        "type": "INT",
+        "help": "Transform depth",
+        "default": 4,
+        "min": 1.0,
+        "max": 5.0
+      }
+    },
+    "delay": true,
+    "reorder": true
+  },
+  "dnxhd": {
+    "id": 99,
+    "name": "dnxhd",
+    "long_name": "VC3/DNxHD",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 12290,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv422p",
+      "yuv422p10le",
+      "yuv444p10le",
+      "gbrp10le"
+    ],
+    "options": {
+      "profile": {
+        "type": "INT",
+        "help": "",
+        "default": 0,
+        "min": 0.0,
+        "max": 5.0
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "dpx": {
+    "id": 128,
+    "name": "dpx",
+    "long_name": "DPX (Digital Picture Exchange) image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "gray",
+      "rgb24",
+      "rgba",
+      "abgr",
+      "gray16le",
+      "gray16be",
+      "rgb48le",
+      "rgb48be",
+      "rgba64le",
+      "rgba64be",
+      "gbrp10le",
+      "gbrp10be",
+      "gbrp12le",
+      "gbrp12be"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "dvbsub": {
+    "id": 94209,
+    "name": "dvbsub",
+    "canonical_name": "dvb_subtitle",
+    "long_name": "DVB subtitles",
+    "type": "subtitle",
+    "is_encoder": true,
+    "is_decoder": true,
+    "bitmap_sub": true,
+    "text_sub": false
+  },
+  "dvdsub": {
+    "id": 94208,
+    "name": "dvdsub",
+    "canonical_name": "dvd_subtitle",
+    "long_name": "DVD subtitles",
+    "type": "subtitle",
+    "is_encoder": true,
+    "is_decoder": true,
+    "bitmap_sub": true,
+    "text_sub": false
+  },
+  "dvvideo": {
+    "id": 24,
+    "name": "dvvideo",
+    "long_name": "DV (Digital Video)",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 12290,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv411p",
+      "yuv422p",
+      "yuv420p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "dxv": {
+    "id": 189,
+    "name": "dxv",
+    "long_name": "Resolume DXV",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 12290,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "rgba"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "eac3": {
+    "id": 86056,
+    "name": "eac3",
+    "long_name": "ATSC A/52B (AC-3, E-AC-3)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "fltp"
+    ],
+    "sample_rates": [
+      32000,
+      44100,
+      48000
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "exr": {
+    "id": 178,
+    "name": "exr",
+    "long_name": "OpenEXR image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 12290,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "grayf32le",
+      "gbrpf32le",
+      "gbrapf32le"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "ffv1": {
+    "id": 33,
+    "name": "ffv1",
+    "long_name": "FFmpeg video codec #1",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 12290,
+    "intra_only": false,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuva420p",
+      "yuva422p",
+      "yuv444p",
+      "yuva444p",
+      "yuv440p",
+      "yuv422p",
+      "yuv411p",
+      "yuv410p",
+      "bgr0",
+      "bgra",
+      "yuv420p16le",
+      "yuv422p16le",
+      "yuv444p16le",
+      "yuv444p9le",
+      "yuv422p9le",
+      "yuv420p9le",
+      "yuv420p10le",
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuv420p12le",
+      "yuv422p12le",
+      "yuv444p12le",
+      "yuva444p16le",
+      "yuva422p16le",
+      "yuva420p16le",
+      "yuva444p12le",
+      "yuva422p12le",
+      "yuva444p10le",
+      "yuva422p10le",
+      "yuva420p10le",
+      "yuva444p9le",
+      "yuva422p9le",
+      "yuva420p9le",
+      "gray16le",
+      "gray",
+      "gbrp9le",
+      "gbrp10le",
+      "gbrp12le",
+      "gbrp14le",
+      "gbrap14le",
+      "gbrap10le",
+      "gbrap12le",
+      "ya8",
+      "gray10le",
+      "gray12le",
+      "gray14le",
+      "gbrp16le",
+      "rgb48le",
+      "gbrap16le",
+      "rgba64le",
+      "gray9le",
+      "yuv420p14le",
+      "yuv422p14le",
+      "yuv444p14le",
+      "yuv440p10le",
+      "yuv440p12le"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "ffvhuff": {
+    "id": 67,
+    "name": "ffvhuff",
+    "long_name": "Huffyuv FFmpeg variant",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 4099,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuv422p",
+      "yuv444p",
+      "yuv411p",
+      "yuv410p",
+      "yuv440p",
+      "gbrp",
+      "gbrp9le",
+      "gbrp10le",
+      "gbrp12le",
+      "gbrp14le",
+      "gbrp16le",
+      "gray",
+      "gray16le",
+      "yuva420p",
+      "yuva422p",
+      "yuva444p",
+      "gbrap",
+      "yuv420p9le",
+      "yuv420p10le",
+      "yuv420p12le",
+      "yuv420p14le",
+      "yuv420p16le",
+      "yuv422p9le",
+      "yuv422p10le",
+      "yuv422p12le",
+      "yuv422p14le",
+      "yuv422p16le",
+      "yuv444p9le",
+      "yuv444p10le",
+      "yuv444p12le",
+      "yuv444p14le",
+      "yuv444p16le",
+      "yuva420p9le",
+      "yuva420p10le",
+      "yuva420p16le",
+      "yuva422p9le",
+      "yuva422p10le",
+      "yuva422p16le",
+      "yuva444p9le",
+      "yuva444p10le",
+      "yuva444p16le",
+      "rgb24",
+      "bgra"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "fits": {
+    "id": 231,
+    "name": "fits",
+    "long_name": "Flexible Image Transport System",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "gbrap16be",
+      "gbrp16be",
+      "gbrp",
+      "gbrap",
+      "gray16be",
+      "gray"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "flac": {
+    "id": 86028,
+    "name": "flac",
+    "long_name": "FLAC (Free Lossless Audio Codec)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 5122,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s16",
+      "s16p",
+      "s32",
+      "s32p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "flashsv": {
+    "id": 86,
+    "name": "flashsv",
+    "long_name": "Flash Screen Video v1",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "bgr24"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "flashsv2": {
+    "id": 131,
+    "name": "flashsv2",
+    "long_name": "Flash Screen Video v2",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "bgr24"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "flv": {
+    "id": 21,
+    "name": "flv",
+    "canonical_name": "flv1",
+    "long_name": "FLV / Sorenson Spark / Sorenson H.263 (Flash Video)",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 3,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "g722": {
+    "id": 69660,
+    "name": "g722",
+    "canonical_name": "adpcm_g722",
+    "long_name": "G.722 ADPCM",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "g723_1": {
+    "id": 86068,
+    "name": "g723_1",
+    "long_name": "G.723.1",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 258,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "g726": {
+    "id": 69643,
+    "name": "g726",
+    "canonical_name": "adpcm_g726",
+    "long_name": "G.726 ADPCM",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "g726le": {
+    "id": 69667,
+    "name": "g726le",
+    "canonical_name": "adpcm_g726le",
+    "long_name": "G.726 ADPCM little-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "gif": {
+    "id": 97,
+    "name": "gif",
+    "long_name": "GIF (Graphics Interchange Format)",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "rgb8",
+      "bgr8",
+      "rgb4_byte",
+      "bgr4_byte",
+      "gray",
+      "pal8"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "h261": {
+    "id": 3,
+    "name": "h261",
+    "long_name": "H.261",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "h263": {
+    "id": 4,
+    "name": "h263",
+    "long_name": "H.263 / H.263-1996, H.263+ / H.263-1998 / H.263 version 2",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 35,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "hardware_configs": [
+      {
+        "device_type": "cuda",
+        "format": "cuda",
+        "is_supported": true
+      }
+    ],
+    "delay": true,
+    "reorder": true
+  },
+  "h263p": {
+    "id": 19,
+    "name": "h263p",
+    "long_name": "H.263 / H.263-1996, H.263+ / H.263-1998 / H.263 version 2",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 35,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "hardware_configs": [
+      {
+        "device_type": "cuda",
+        "format": "cuda",
+        "is_supported": true
+      }
+    ],
+    "delay": true,
+    "reorder": true
+  },
+  "h264": {
+    "id": 27,
+    "name": "h264",
+    "canonical_name": "h264",
+    "long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 12322,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuvj420p",
+      "yuv422p",
+      "yuvj422p",
+      "yuv444p",
+      "yuvj444p",
+      "nv12",
+      "nv16",
+      "nv21",
+      "yuv420p10le",
+      "yuv422p10le",
+      "yuv444p10le",
+      "nv20le",
+      "gray",
+      "gray10le"
+    ],
+    "options": {
+      "preset": {
+        "type": "STRING",
+        "help": "Set the encoding preset (cf. x264 --fullhelp)",
+        "default": "medium",
+        "choice": {
+          "ultrafast": 0,
+          "superfast": 1,
+          "veryfast": 2,
+          "faster": 3,
+          "fast": 4,
+          "medium": 5,
+          "slow": 6,
+          "slower": 7,
+          "veryslow": 8,
+          "placebo": 9
+        }
+      },
+      "tune": {
+        "type": "STRING",
+        "help": "Tune the encoding params (cf. x264 --fullhelp)",
+        "default": "",
+        "choice": {
+          "film": 0,
+          "animation": 1,
+          "grain": 2,
+          "stillimage": 3,
+          "psnr": 4,
+          "ssim": 5,
+          "fastdecode": 6,
+          "zerolatency": 7
+        }
+      },
+      "profile": {
+        "type": "STRING",
+        "help": "Set profile restrictions (cf. x264 --fullhelp)",
+        "default": "",
+        "choice": {
+          "baseline": 0,
+          "main": 1,
+          "high": 2,
+          "high10": 3,
+          "high422": 4,
+          "high444": 5
+        }
+      },
+      "level": {
+        "type": "STRING",
+        "help": "Specify level (as defined by Annex A)",
+        "default": ""
+      },
+      "crf": {
+        "type": "FLOAT",
+        "help": "Select the quality for constant quality mode",
+        "default": -1.0,
+        "min": -1.0,
+        "max": 3.4028234663852886e+38
+      },
+      "qp": {
+        "type": "INT",
+        "help": "Constant quantization parameter rate control method",
+        "default": -1,
+        "min": -1.0
+      },
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": -1
+      }
+    },
+    "hardware_configs": [
+      {
+        "device_type": "dxva2",
+        "format": "dxva2_vld",
+        "is_supported": true
+      },
+      {
+        "device_type": "none",
+        "format": "d3d11va_vld",
+        "is_supported": false
+      },
+      {
+        "device_type": "d3d11va",
+        "format": "d3d11",
+        "is_supported": true
+      },
+      {
+        "device_type": "d3d12va",
+        "format": "d3d12",
+        "is_supported": true
+      },
+      {
+        "device_type": "cuda",
+        "format": "cuda",
+        "is_supported": true
+      }
+    ],
+    "delay": true,
+    "reorder": true
+  },
+  "h264_mf": {
+    "id": 27,
+    "name": "h264_mf",
+    "canonical_name": "h264",
+    "long_name": "H264 via MediaFoundation",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 524322,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "nv12",
+      "yuv420p"
+    ],
+    "options": {
+      "quality": {
+        "type": "INT",
+        "help": "Quality",
+        "default": -1,
+        "min": -1.0,
+        "max": 100.0
+      }
+    }
+  },
+  "h264_nvenc": {
+    "id": 27,
+    "name": "h264_nvenc",
+    "canonical_name": "h264",
+    "long_name": "NVIDIA NVENC H.264 encoder",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 3407906,
+    "is_hwaccel": true,
+    "hardware_configs": [
+      {
+        "device_type": "cuda",
+        "format": "cuda",
+        "is_supported": false
+      },
+      {
+        "device_type": "cuda",
+        "format": null,
+        "is_supported": true
+      },
+      {
+        "device_type": "d3d11va",
+        "format": "d3d11",
+        "is_supported": false
+      },
+      {
+        "device_type": "d3d11va",
+        "format": null,
+        "is_supported": true
+      }
+    ],
+    "intra_only": false,
+    "lossy": true,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "nv12",
+      "p010le",
+      "yuv444p",
+      "p016le",
+      "yuv444p16le",
+      "bgr0",
+      "bgra",
+      "rgb0",
+      "rgba",
+      "x2rgb10le",
+      "x2bgr10le",
+      "gbrp",
+      "gbrp16le",
+      "cuda",
+      "d3d11"
+    ],
+    "options": {
+      "preset": {
+        "type": "INT",
+        "help": "Set the encoding preset",
+        "default": 15,
+        "min": 0.0,
+        "max": 18.0,
+        "choice": {
+          "default": 0,
+          "slow": 1,
+          "medium": 2,
+          "fast": 3,
+          "hp": 4,
+          "hq": 5,
+          "bd": 6,
+          "ll": 7,
+          "llhq": 8,
+          "llhp": 9,
+          "lossless": 10,
+          "losslesshp": 11,
+          "p1": 12,
+          "p2": 13,
+          "p3": 14,
+          "p4": 15,
+          "p5": 16,
+          "p6": 17,
+          "p7": 18
+        }
+      },
+      "tune": {
+        "type": "INT",
+        "help": "Set the encoding tuning info",
+        "default": 1,
+        "min": 1.0,
+        "max": 4.0,
+        "choice": {
+          "hq": 1,
+          "ll": 2,
+          "ull": 3,
+          "lossless": 4
+        }
+      },
+      "profile": {
+        "type": "INT",
+        "help": "Set the encoding profile",
+        "default": 1,
+        "min": 0.0,
+        "max": 3.0,
+        "choice": {
+          "baseline": 0,
+          "main": 1,
+          "high": 2,
+          "high10": 3,
+          "high422": 4,
+          "high444": 5
+        }
+      },
+      "level": {
+        "type": "INT",
+        "help": "Set the encoding level restriction",
+        "default": 0,
+        "min": 0.0,
+        "max": 62.0
+      },
+      "qp": {
+        "type": "INT",
+        "help": "Constant quantization parameter rate control method",
+        "default": -1,
+        "min": -1.0,
+        "max": 51.0
+      }
+    }
+  },
+  "hdr": {
+    "id": 261,
+    "name": "hdr",
+    "long_name": "HDR (Radiance RGBE format) image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 4098,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "gbrpf32le"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "hevc": {
+    "id": 173,
+    "name": "hevc",
+    "canonical_name": "hevc",
+    "long_name": "HEVC (High Efficiency Video Coding)",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 12322,
+    "hardware_configs": [
+      {
+        "device_type": "d3d12va",
+        "format": "d3d12",
+        "is_supported": false
+      }
+    ],
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "d3d12"
+    ],
+    "options": {
+      "qp": {
+        "type": "INT",
+        "help": "Constant QP (for P-frames; scaled by qfactor/qoffset for I/B)",
+        "default": 0,
+        "min": 0.0,
+        "max": 52.0
+      },
+      "profile": {
+        "type": "INT",
+        "help": "Set profile (general_profile_idc)",
+        "default": -99,
+        "min": -99.0,
+        "max": 255.0,
+        "choice": {
+          "baseline": 0,
+          "main": 1,
+          "high": 2,
+          "high10": 3,
+          "high422": 4,
+          "high444": 5
+        }
+      },
+      "level": {
+        "type": "INT",
+        "help": "Set level (general_level_idc)",
+        "default": -99,
+        "min": -99.0,
+        "max": 255.0
+      }
+    },
+    "delay": true,
+    "reorder": true
+  },
+  "hevc_d3d12va": {
+    "id": 173,
+    "name": "hevc_d3d12va",
+    "canonical_name": "hevc",
+    "long_name": "D3D12VA hevc encoder",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 1310754,
+    "hardware_configs": [
+      {
+        "device_type": "d3d12va",
+        "format": "d3d12",
+        "is_supported": false
+      }
+    ],
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "d3d12"
+    ],
+    "options": {
+      "qp": {
+        "type": "INT",
+        "help": "Constant QP (for P-frames; scaled by qfactor/qoffset for I/B)",
+        "default": 0,
+        "min": 0.0,
+        "max": 52.0
+      },
+      "profile": {
+        "type": "INT",
+        "help": "Set profile (general_profile_idc)",
+        "default": -99,
+        "min": -99.0,
+        "max": 255.0,
+        "choice": {
+          "baseline": 0,
+          "main": 1,
+          "high": 2,
+          "high10": 3,
+          "high422": 4,
+          "high444": 5
+        }
+      },
+      "level": {
+        "type": "INT",
+        "help": "Set level (general_level_idc)",
+        "default": -99,
+        "min": -99.0,
+        "max": 255.0
+      }
+    }
+  },
+  "hevc_mf": {
+    "id": 173,
+    "name": "hevc_mf",
+    "canonical_name": "hevc",
+    "long_name": "HEVC via MediaFoundation",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 524322,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "nv12",
+      "yuv420p"
+    ],
+    "options": {
+      "quality": {
+        "type": "INT",
+        "help": "Quality",
+        "default": -1,
+        "min": -1.0,
+        "max": 100.0
+      }
+    }
+  },
+  "hevc_nvenc": {
+    "id": 173,
+    "name": "hevc_nvenc",
+    "canonical_name": "hevc",
+    "long_name": "NVIDIA NVENC hevc encoder",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 3407906,
+    "is_hwaccel": true,
+    "hardware_configs": [
+      {
+        "device_type": "cuda",
+        "format": "cuda",
+        "is_supported": false
+      },
+      {
+        "device_type": "cuda",
+        "format": null,
+        "is_supported": true
+      },
+      {
+        "device_type": "d3d11va",
+        "format": "d3d11",
+        "is_supported": false
+      },
+      {
+        "device_type": "d3d11va",
+        "format": null,
+        "is_supported": true
+      }
+    ],
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "nv12",
+      "p010le",
+      "yuv444p",
+      "p016le",
+      "yuv444p16le",
+      "bgr0",
+      "bgra",
+      "rgb0",
+      "rgba",
+      "x2rgb10le",
+      "x2bgr10le",
+      "gbrp",
+      "gbrp16le",
+      "cuda",
+      "d3d11"
+    ],
+    "options": {
+      "preset": {
+        "type": "INT",
+        "help": "Set the encoding preset",
+        "default": 15,
+        "min": 0.0,
+        "max": 18.0,
+        "choice": {
+          "default": 0,
+          "slow": 1,
+          "medium": 2,
+          "fast": 3,
+          "hp": 4,
+          "hq": 5,
+          "bd": 6,
+          "ll": 7,
+          "llhq": 8,
+          "llhp": 9,
+          "lossless": 10,
+          "losslesshp": 11,
+          "p1": 12,
+          "p2": 13,
+          "p3": 14,
+          "p4": 15,
+          "p5": 16,
+          "p6": 17,
+          "p7": 18
+        }
+      },
+      "tune": {
+        "type": "INT",
+        "help": "Set the encoding tuning info",
+        "default": 1,
+        "min": 1.0,
+        "max": 5.0,
+        "choice": {
+          "hq": 1,
+          "ll": 2,
+          "ull": 3,
+          "lossless": 4
+        }
+      },
+      "profile": {
+        "type": "INT",
+        "help": "Set the encoding profile",
+        "default": 0,
+        "min": 0.0,
+        "max": 4.0,
+        "choice": {
+          "baseline": 0,
+          "main": 1,
+          "high": 2,
+          "high10": 3,
+          "high422": 4,
+          "high444": 5
+        }
+      },
+      "level": {
+        "type": "INT",
+        "help": "Set the encoding level restriction",
+        "default": 0,
+        "min": 0.0,
+        "max": 186.0
+      },
+      "qp": {
+        "type": "INT",
+        "help": "Constant quantization parameter rate control method",
+        "default": -1,
+        "min": -1.0,
+        "max": 51.0
+      }
+    }
+  },
+  "huffyuv": {
+    "id": 25,
+    "name": "huffyuv",
+    "long_name": "Huffyuv / HuffYUV",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 4099,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv422p",
+      "rgb24",
+      "bgra"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "jpeg2000": {
+    "id": 88,
+    "name": "jpeg2000",
+    "long_name": "JPEG 2000",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 12290,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "rgb24",
+      "rgb48le",
+      "gbrp",
+      "gbrp9le",
+      "gbrp10le",
+      "gbrp12le",
+      "gbrp14le",
+      "gbrp16le",
+      "gray",
+      "gray9le",
+      "gray10le",
+      "gray12le",
+      "gray14le",
+      "gray16le",
+      "yuv420p",
+      "yuv420p9le",
+      "yuv420p10le",
+      "yuv420p12le",
+      "yuv420p14le",
+      "yuv420p16le",
+      "yuv422p",
+      "yuv422p9le",
+      "yuv422p10le",
+      "yuv422p12le",
+      "yuv422p14le",
+      "yuv422p16le",
+      "yuv444p",
+      "yuv444p9le",
+      "yuv444p10le",
+      "yuv444p12le",
+      "yuv444p14le",
+      "yuv444p16le",
+      "yuv440p",
+      "yuv440p10le",
+      "yuv440p12le",
+      "yuv411p",
+      "yuv410p",
+      "ya8",
+      "ya16le",
+      "rgba",
+      "rgba64le",
+      "gbrap",
+      "gbrap10le",
+      "gbrap12le",
+      "gbrap16le",
+      "yuva420p",
+      "yuva420p9le",
+      "yuva420p10le",
+      "yuva420p16le",
+      "yuva422p",
+      "yuva422p9le",
+      "yuva422p10le",
+      "yuva422p16le",
+      "yuva444p",
+      "yuva444p9le",
+      "yuva444p10le",
+      "yuva444p16le",
+      "pal8"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "jpegls": {
+    "id": 11,
+    "name": "jpegls",
+    "long_name": "JPEG-LS",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "bgr24",
+      "rgb24",
+      "gray",
+      "gray16le"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "libaom-av1": {
+    "id": 225,
+    "name": "libaom-av1",
+    "canonical_name": "av1",
+    "long_name": "libaom AV1",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 32770,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuv422p",
+      "yuv444p",
+      "gbrp",
+      "yuv420p10le",
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuv420p12le",
+      "yuv422p12le",
+      "yuv444p12le",
+      "gbrp10le",
+      "gbrp12le",
+      "gray",
+      "gray10le",
+      "gray12le"
+    ],
+    "options": {
+      "cpu-used": {
+        "type": "INT",
+        "help": "Quality/Speed ratio modifier",
+        "default": 1,
+        "min": 0.0,
+        "max": 8.0
+      },
+      "crf": {
+        "type": "INT",
+        "help": "Select the quality for constant quality mode",
+        "default": -1,
+        "min": -1.0,
+        "max": 63.0
+      },
+      "tune": {
+        "type": "INT",
+        "help": "The metric that the encoder tunes for. Automatically chosen by the encoder by default",
+        "default": -1,
+        "min": -1.0,
+        "max": 1.0,
+        "choice": {
+          "auto": -1,
+          "psnr": 0,
+          "ssim": 1
+        }
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "libmp3lame": {
+    "id": 86017,
+    "name": "libmp3lame",
+    "canonical_name": "mp3",
+    "long_name": "libmp3lame MP3 (MPEG audio layer 3)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 98,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s32p",
+      "fltp",
+      "s16p"
+    ],
+    "sample_rates": [
+      8000,
+      11025,
+      12000,
+      16000,
+      22050,
+      24000,
+      32000,
+      44100,
+      48000
+    ]
+  },
+  "libopencore_amrnb": {
+    "id": 73728,
+    "name": "libopencore_amrnb",
+    "canonical_name": "amr_nb",
+    "long_name": "OpenCORE AMR-NB (Adaptive Multi-Rate Narrow-Band)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "libopus": {
+    "id": 86076,
+    "name": "libopus",
+    "canonical_name": "opus",
+    "long_name": "libopus Opus",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "flt",
+      "s16"
+    ],
+    "sample_rates": [
+      8000,
+      12000,
+      16000,
+      24000,
+      48000
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "libspeex": {
+    "id": 86051,
+    "name": "libspeex",
+    "canonical_name": "speex",
+    "long_name": "libspeex Speex",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1314,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "sample_rates": [
+      8000,
+      16000,
+      32000
+    ],
+    "delay": true,
+    "reorder": false
+  },
+  "libsvtav1": {
+    "id": 225,
+    "name": "libsvtav1",
+    "canonical_name": "av1",
+    "long_name": "SVT-AV1(Scalable Video Technology for AV1) encoder",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 32800,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuv420p10le"
+    ],
+    "options": {
+      "preset": {
+        "type": "INT",
+        "help": "Encoding preset",
+        "default": -2,
+        "min": -2.0,
+        "max": 13.0
+      },
+      "crf": {
+        "type": "INT",
+        "help": "Constant Rate Factor value",
+        "default": 0,
+        "min": 0.0,
+        "max": 63.0
+      },
+      "qp": {
+        "type": "INT",
+        "help": "Initial Quantizer level value",
+        "default": 0,
+        "min": 0.0,
+        "max": 63.0
+      }
+    }
+  },
+  "libtwolame": {
+    "id": 86016,
+    "name": "libtwolame",
+    "canonical_name": "mp2",
+    "long_name": "libtwolame MP2 (MPEG audio layer 2)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 34,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "flt",
+      "fltp",
+      "s16",
+      "s16p"
+    ],
+    "sample_rates": [
+      16000,
+      22050,
+      24000,
+      32000,
+      44100,
+      48000
+    ]
+  },
+  "libvorbis": {
+    "id": 86021,
+    "name": "libvorbis",
+    "canonical_name": "vorbis",
+    "long_name": "libvorbis",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1056,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "fltp"
+    ],
+    "delay": true,
+    "reorder": false
+  },
+  "libvpx": {
+    "id": 139,
+    "name": "libvpx",
+    "canonical_name": "vp8",
+    "long_name": "libvpx VP8",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 32770,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuva420p"
+    ],
+    "options": {
+      "tune": {
+        "type": "INT",
+        "help": "Tune the encoding to a specific scenario",
+        "default": -1,
+        "min": -1.0
+      },
+      "crf": {
+        "type": "INT",
+        "help": "Select the quality for constant quality mode",
+        "default": -1,
+        "min": -1.0,
+        "max": 63.0
+      },
+      "cpu-used": {
+        "type": "INT",
+        "help": "Quality/Speed ratio modifier",
+        "default": 1,
+        "min": -16.0,
+        "max": 16.0
+      },
+      "speed": {
+        "type": "INT",
+        "help": "",
+        "default": 1,
+        "min": -16.0,
+        "max": 16.0
+      },
+      "quality": {
+        "type": "INT",
+        "help": "",
+        "default": 1000000,
+        "choice": {
+          "best": 0,
+          "good": 1000000,
+          "realtime": 1
+        }
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "libvpx-vp9": {
+    "id": 167,
+    "name": "libvpx-vp9",
+    "canonical_name": "vp9",
+    "long_name": "libvpx VP9",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 32768,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuva420p",
+      "yuv422p",
+      "yuv440p",
+      "yuv444p",
+      "gbrp"
+    ],
+    "options": {
+      "tune": {
+        "type": "INT",
+        "help": "Tune the encoding to a specific scenario",
+        "default": -1,
+        "min": -1.0
+      },
+      "crf": {
+        "type": "INT",
+        "help": "Select the quality for constant quality mode",
+        "default": -1,
+        "min": -1.0,
+        "max": 63.0
+      },
+      "cpu-used": {
+        "type": "INT",
+        "help": "Quality/Speed ratio modifier",
+        "default": 1,
+        "min": -8.0,
+        "max": 8.0
+      },
+      "lossless": {
+        "type": "INT",
+        "help": "Lossless mode",
+        "default": -1,
+        "min": -1.0,
+        "max": 1.0
+      },
+      "level": {
+        "type": "FLOAT",
+        "help": "Specify level",
+        "default": -1.0,
+        "min": -1.0,
+        "max": 6.2
+      },
+      "speed": {
+        "type": "INT",
+        "help": "",
+        "default": 1,
+        "min": -16.0,
+        "max": 16.0
+      },
+      "quality": {
+        "type": "INT",
+        "help": "",
+        "default": 1000000,
+        "choice": {
+          "best": 0,
+          "good": 1000000,
+          "realtime": 1
+        }
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "libwebp": {
+    "id": 171,
+    "name": "libwebp",
+    "canonical_name": "webp",
+    "long_name": "libwebp WebP image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 1048578,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "bgra",
+      "yuv420p",
+      "yuva420p"
+    ],
+    "options": {
+      "lossless": {
+        "type": "INT",
+        "help": "Use lossless mode",
+        "default": 0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "preset": {
+        "type": "INT",
+        "help": "Configuration preset",
+        "default": -1,
+        "min": -1.0,
+        "max": 5.0,
+        "choice": {
+          "none": -1,
+          "default": 0,
+          "picture": 1,
+          "photo": 2,
+          "drawing": 3,
+          "icon": 4,
+          "text": 5
+        }
+      },
+      "quality": {
+        "type": "FLOAT",
+        "help": "Quality",
+        "default": 75.0,
+        "min": 0.0,
+        "max": 100.0
+      }
+    }
+  },
+  "libwebp_anim": {
+    "id": 171,
+    "name": "libwebp_anim",
+    "canonical_name": "webp",
+    "long_name": "libwebp WebP image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 1048610,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "bgra",
+      "yuv420p",
+      "yuva420p"
+    ],
+    "options": {
+      "lossless": {
+        "type": "INT",
+        "help": "Use lossless mode",
+        "default": 0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "preset": {
+        "type": "INT",
+        "help": "Configuration preset",
+        "default": -1,
+        "min": -1.0,
+        "max": 5.0,
+        "choice": {
+          "none": -1,
+          "default": 0,
+          "picture": 1,
+          "photo": 2,
+          "drawing": 3,
+          "icon": 4,
+          "text": 5
+        }
+      },
+      "quality": {
+        "type": "FLOAT",
+        "help": "Quality",
+        "default": 75.0,
+        "min": 0.0,
+        "max": 100.0
+      }
+    }
+  },
+  "libx264": {
+    "id": 27,
+    "name": "libx264",
+    "canonical_name": "h264",
+    "long_name": "libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 7372834,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuvj420p",
+      "yuv422p",
+      "yuvj422p",
+      "yuv444p",
+      "yuvj444p",
+      "nv12",
+      "nv16",
+      "nv21",
+      "yuv420p10le",
+      "yuv422p10le",
+      "yuv444p10le",
+      "nv20le",
+      "gray",
+      "gray10le"
+    ],
+    "options": {
+      "preset": {
+        "type": "STRING",
+        "help": "Set the encoding preset (cf. x264 --fullhelp)",
+        "default": "medium",
+        "choice": {
+          "ultrafast": 0,
+          "superfast": 1,
+          "veryfast": 2,
+          "faster": 3,
+          "fast": 4,
+          "medium": 5,
+          "slow": 6,
+          "slower": 7,
+          "veryslow": 8,
+          "placebo": 9
+        }
+      },
+      "tune": {
+        "type": "STRING",
+        "help": "Tune the encoding params (cf. x264 --fullhelp)",
+        "default": "",
+        "choice": {
+          "film": 0,
+          "animation": 1,
+          "grain": 2,
+          "stillimage": 3,
+          "psnr": 4,
+          "ssim": 5,
+          "fastdecode": 6,
+          "zerolatency": 7
+        }
+      },
+      "profile": {
+        "type": "STRING",
+        "help": "Set profile restrictions (cf. x264 --fullhelp)",
+        "default": ""
+      },
+      "level": {
+        "type": "STRING",
+        "help": "Specify level (as defined by Annex A)",
+        "default": ""
+      },
+      "crf": {
+        "type": "FLOAT",
+        "help": "Select the quality for constant quality mode",
+        "default": -1.0,
+        "min": -1.0,
+        "max": 3.4028234663852886e+38
+      },
+      "qp": {
+        "type": "INT",
+        "help": "Constant quantization parameter rate control method",
+        "default": -1,
+        "min": -1.0
+      },
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": -1
+      }
+    }
+  },
+  "libx264rgb": {
+    "id": 27,
+    "name": "libx264rgb",
+    "canonical_name": "h264",
+    "long_name": "libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 1081378,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "bgr0",
+      "bgr24",
+      "rgb24"
+    ],
+    "options": {
+      "preset": {
+        "type": "STRING",
+        "help": "Set the encoding preset (cf. x264 --fullhelp)",
+        "default": "medium",
+        "choice": {
+          "ultrafast": 0,
+          "superfast": 1,
+          "veryfast": 2,
+          "faster": 3,
+          "fast": 4,
+          "medium": 5,
+          "slow": 6,
+          "slower": 7,
+          "veryslow": 8,
+          "placebo": 9
+        }
+      },
+      "tune": {
+        "type": "STRING",
+        "help": "Tune the encoding params (cf. x264 --fullhelp)",
+        "default": "",
+        "choice": {
+          "film": 0,
+          "animation": 1,
+          "grain": 2,
+          "stillimage": 3,
+          "psnr": 4,
+          "ssim": 5,
+          "fastdecode": 6,
+          "zerolatency": 7
+        }
+      },
+      "profile": {
+        "type": "STRING",
+        "help": "Set profile restrictions (cf. x264 --fullhelp)",
+        "default": ""
+      },
+      "level": {
+        "type": "STRING",
+        "help": "Specify level (as defined by Annex A)",
+        "default": ""
+      },
+      "crf": {
+        "type": "FLOAT",
+        "help": "Select the quality for constant quality mode",
+        "default": -1.0,
+        "min": -1.0,
+        "max": 3.4028234663852886e+38
+      },
+      "qp": {
+        "type": "INT",
+        "help": "Constant quantization parameter rate control method",
+        "default": -1,
+        "min": -1.0
+      },
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": -1
+      }
+    }
+  },
+  "ljpeg": {
+    "id": 9,
+    "name": "ljpeg",
+    "long_name": "Lossless JPEG",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 1052674,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "bgr24",
+      "bgra",
+      "bgr0",
+      "yuvj420p",
+      "yuvj444p",
+      "yuvj422p",
+      "yuv420p",
+      "yuv444p",
+      "yuv422p"
+    ]
+  },
+  "magicyuv": {
+    "id": 215,
+    "name": "magicyuv",
+    "long_name": "MagicYUV video",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 12290,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "gbrp",
+      "gbrap",
+      "yuv422p",
+      "yuv420p",
+      "yuv444p",
+      "yuva444p",
+      "gray"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "mjpeg": {
+    "id": 7,
+    "name": "mjpeg",
+    "long_name": "MJPEG (Motion JPEG)",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuvj420p",
+      "yuvj422p",
+      "yuvj444p",
+      "yuv420p",
+      "yuv422p",
+      "yuv444p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "hardware_configs": [
+      {
+        "device_type": "cuda",
+        "format": "cuda",
+        "is_supported": true
+      }
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "mov_text": {
+    "id": 94213,
+    "name": "mov_text",
+    "long_name": "3GPP Timed Text subtitle",
+    "type": "subtitle",
+    "is_encoder": true,
+    "is_decoder": true,
+    "bitmap_sub": false,
+    "text_sub": true
+  },
+  "mp2": {
+    "id": 86016,
+    "name": "mp2",
+    "long_name": "MP2 (MPEG audio layer 2)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16p",
+      "s16"
+    ],
+    "sample_rates": [
+      16000,
+      22050,
+      24000,
+      32000,
+      44100,
+      48000
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "mp2fixed": {
+    "id": 86016,
+    "name": "mp2fixed",
+    "canonical_name": "mp2",
+    "long_name": "MP2 fixed point (MPEG audio layer 2)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 1048578,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "sample_rates": [
+      16000,
+      22050,
+      24000,
+      32000,
+      44100,
+      48000
+    ]
+  },
+  "mp3": {
+    "id": 86017,
+    "name": "mp3",
+    "canonical_name": "mp3",
+    "long_name": "MP3 (MPEG audio layer 3)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16p",
+      "s16"
+    ],
+    "sample_rates": [
+      8000,
+      11025,
+      12000,
+      16000,
+      22050,
+      24000,
+      32000,
+      44100,
+      48000
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "mp3_mf": {
+    "id": 86017,
+    "name": "mp3_mf",
+    "canonical_name": "mp3",
+    "long_name": "MP3 via MediaFoundation",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 589858,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ]
+  },
+  "mpeg1video": {
+    "id": 1,
+    "name": "mpeg1video",
+    "long_name": "MPEG-1 video",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 8227,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "hardware_configs": [
+      {
+        "device_type": "cuda",
+        "format": "cuda",
+        "is_supported": true
+      }
+    ],
+    "delay": true,
+    "reorder": true
+  },
+  "mpeg2video": {
+    "id": 2,
+    "name": "mpeg2video",
+    "long_name": "MPEG-2 video",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 8227,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuv422p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "hardware_configs": [
+      {
+        "device_type": "dxva2",
+        "format": "dxva2_vld",
+        "is_supported": true
+      },
+      {
+        "device_type": "none",
+        "format": "d3d11va_vld",
+        "is_supported": false
+      },
+      {
+        "device_type": "d3d11va",
+        "format": "d3d11",
+        "is_supported": true
+      },
+      {
+        "device_type": "d3d12va",
+        "format": "d3d12",
+        "is_supported": true
+      },
+      {
+        "device_type": "cuda",
+        "format": "cuda",
+        "is_supported": true
+      }
+    ],
+    "delay": true,
+    "reorder": true
+  },
+  "mpeg4": {
+    "id": 12,
+    "name": "mpeg4",
+    "long_name": "MPEG-4 part 2",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 4131,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "hardware_configs": [
+      {
+        "device_type": "cuda",
+        "format": "cuda",
+        "is_supported": true
+      }
+    ],
+    "delay": true,
+    "reorder": true
+  },
+  "msmpeg4": {
+    "id": 16,
+    "name": "msmpeg4",
+    "canonical_name": "msmpeg4v3",
+    "long_name": "MPEG-4 part 2 Microsoft variant version 3",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 3,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "msmpeg4v2": {
+    "id": 15,
+    "name": "msmpeg4v2",
+    "long_name": "MPEG-4 part 2 Microsoft variant version 2",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 3,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "msrle": {
+    "id": 45,
+    "name": "msrle",
+    "long_name": "Microsoft RLE",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "pal8"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "msvideo1": {
+    "id": 46,
+    "name": "msvideo1",
+    "long_name": "Microsoft Video 1",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "rgb555le"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "nellymoser": {
+    "id": 86049,
+    "name": "nellymoser",
+    "long_name": "Nellymoser Asao",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 17410,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "flt"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "opus": {
+    "id": 86076,
+    "name": "opus",
+    "canonical_name": "opus",
+    "long_name": "Opus",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1058,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16",
+      "flt"
+    ],
+    "sample_rates": [
+      8000,
+      12000,
+      16000,
+      24000,
+      48000
+    ],
+    "delay": true,
+    "reorder": false
+  },
+  "pam": {
+    "id": 66,
+    "name": "pam",
+    "long_name": "PAM (Portable AnyMap) image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "rgb24",
+      "rgba",
+      "rgb48be",
+      "rgba64be",
+      "gray",
+      "ya8",
+      "gray16be",
+      "ya16be",
+      "monob"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pbm": {
+    "id": 63,
+    "name": "pbm",
+    "long_name": "PBM (Portable BitMap) image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "monow"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_alaw": {
+    "id": 65543,
+    "name": "pcm_alaw",
+    "long_name": "PCM A-law / G.711 A-law",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_bluray": {
+    "id": 65560,
+    "name": "pcm_bluray",
+    "long_name": "PCM signed 16|20|24-bit big-endian for Blu-ray media",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s16",
+      "s32"
+    ],
+    "sample_rates": [
+      48000,
+      96000,
+      192000
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_dvd": {
+    "id": 65555,
+    "name": "pcm_dvd",
+    "long_name": "PCM signed 16|20|24-bit big-endian for DVD media",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s16",
+      "s32"
+    ],
+    "sample_rates": [
+      48000,
+      96000
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_f32be": {
+    "id": 65556,
+    "name": "pcm_f32be",
+    "long_name": "PCM 32-bit floating point big-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "flt"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_f32le": {
+    "id": 65557,
+    "name": "pcm_f32le",
+    "long_name": "PCM 32-bit floating point little-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "flt"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_f64be": {
+    "id": 65558,
+    "name": "pcm_f64be",
+    "long_name": "PCM 64-bit floating point big-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "dbl"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_f64le": {
+    "id": 65559,
+    "name": "pcm_f64le",
+    "long_name": "PCM 64-bit floating point little-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "dbl"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_mulaw": {
+    "id": 65542,
+    "name": "pcm_mulaw",
+    "long_name": "PCM mu-law / G.711 mu-law",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_s16be": {
+    "id": 65537,
+    "name": "pcm_s16be",
+    "long_name": "PCM signed 16-bit big-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_s16be_planar": {
+    "id": 65566,
+    "name": "pcm_s16be_planar",
+    "long_name": "PCM signed 16-bit big-endian planar",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s16p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_s16le": {
+    "id": 65536,
+    "name": "pcm_s16le",
+    "long_name": "PCM signed 16-bit little-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_s16le_planar": {
+    "id": 65554,
+    "name": "pcm_s16le_planar",
+    "long_name": "PCM signed 16-bit little-endian planar",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s16p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_s24be": {
+    "id": 65549,
+    "name": "pcm_s24be",
+    "long_name": "PCM signed 24-bit big-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s32"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_s24daud": {
+    "id": 65552,
+    "name": "pcm_s24daud",
+    "long_name": "PCM D-Cinema audio signed 24-bit",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_s24le": {
+    "id": 65548,
+    "name": "pcm_s24le",
+    "long_name": "PCM signed 24-bit little-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s32"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_s24le_planar": {
+    "id": 65564,
+    "name": "pcm_s24le_planar",
+    "long_name": "PCM signed 24-bit little-endian planar",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s32p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_s32be": {
+    "id": 65545,
+    "name": "pcm_s32be",
+    "long_name": "PCM signed 32-bit big-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s32"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_s32le": {
+    "id": 65544,
+    "name": "pcm_s32le",
+    "long_name": "PCM signed 32-bit little-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s32"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_s32le_planar": {
+    "id": 65565,
+    "name": "pcm_s32le_planar",
+    "long_name": "PCM signed 32-bit little-endian planar",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s32p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_s64be": {
+    "id": 65568,
+    "name": "pcm_s64be",
+    "long_name": "PCM signed 64-bit big-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s64"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_s64le": {
+    "id": 65567,
+    "name": "pcm_s64le",
+    "long_name": "PCM signed 64-bit little-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s64"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_s8": {
+    "id": 65540,
+    "name": "pcm_s8",
+    "long_name": "PCM signed 8-bit",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "u8"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_s8_planar": {
+    "id": 65563,
+    "name": "pcm_s8_planar",
+    "long_name": "PCM signed 8-bit planar",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "u8p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_u16be": {
+    "id": 65539,
+    "name": "pcm_u16be",
+    "long_name": "PCM unsigned 16-bit big-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_u16le": {
+    "id": 65538,
+    "name": "pcm_u16le",
+    "long_name": "PCM unsigned 16-bit little-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_u24be": {
+    "id": 65551,
+    "name": "pcm_u24be",
+    "long_name": "PCM unsigned 24-bit big-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s32"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_u24le": {
+    "id": 65550,
+    "name": "pcm_u24le",
+    "long_name": "PCM unsigned 24-bit little-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s32"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_u32be": {
+    "id": 65547,
+    "name": "pcm_u32be",
+    "long_name": "PCM unsigned 32-bit big-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s32"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_u32le": {
+    "id": 65546,
+    "name": "pcm_u32le",
+    "long_name": "PCM unsigned 32-bit little-endian",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "s32"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_u8": {
+    "id": 65541,
+    "name": "pcm_u8",
+    "long_name": "PCM unsigned 8-bit",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "u8"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcm_vidc": {
+    "id": 65571,
+    "name": "pcm_vidc",
+    "long_name": "PCM Archimedes VIDC",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 16386,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pcx": {
+    "id": 109,
+    "name": "pcx",
+    "long_name": "PC Paintbrush PCX image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "rgb24",
+      "rgb8",
+      "bgr8",
+      "rgb4_byte",
+      "bgr4_byte",
+      "gray",
+      "pal8",
+      "monob"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pfm": {
+    "id": 248,
+    "name": "pfm",
+    "long_name": "PFM (Portable FloatMap) image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "gbrpf32le",
+      "grayf32le",
+      "gbrpf32be",
+      "grayf32be"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pgm": {
+    "id": 64,
+    "name": "pgm",
+    "long_name": "PGM (Portable GrayMap) image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "gray",
+      "gray16be"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "pgmyuv": {
+    "id": 65,
+    "name": "pgmyuv",
+    "long_name": "PGMYUV (Portable GrayMap YUV) image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuv420p16be"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "phm": {
+    "id": 260,
+    "name": "phm",
+    "long_name": "PHM (Portable HalfFloatMap) image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "gbrpf32le",
+      "grayf32le"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "png": {
+    "id": 61,
+    "name": "png",
+    "long_name": "PNG (Portable Network Graphics) image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 4098,
+    "intra_only": false,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "rgb24",
+      "rgba",
+      "rgb48be",
+      "rgba64be",
+      "pal8",
+      "gray",
+      "ya8",
+      "gray16be",
+      "ya16be",
+      "monob"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "ppm": {
+    "id": 62,
+    "name": "ppm",
+    "long_name": "PPM (Portable PixelMap) image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "rgb24",
+      "rgb48be"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "prores": {
+    "id": 147,
+    "name": "prores",
+    "long_name": "Apple ProRes (iCodec Pro)",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 12290,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuva444p10le"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "prores_aw": {
+    "id": 147,
+    "name": "prores_aw",
+    "canonical_name": "prores",
+    "long_name": "Apple ProRes",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 1052674,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuva444p10le"
+    ]
+  },
+  "prores_ks": {
+    "id": 147,
+    "name": "prores_ks",
+    "canonical_name": "prores",
+    "long_name": "Apple ProRes (iCodec Pro)",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 1060864,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuva444p10le"
+    ],
+    "options": {
+      "profile": {
+        "type": "INT",
+        "help": "",
+        "default": -1,
+        "min": -1.0,
+        "max": 5.0
+      }
+    }
+  },
+  "qoi": {
+    "id": 259,
+    "name": "qoi",
+    "long_name": "QOI (Quite OK Image format) image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 4098,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "rgba",
+      "rgb24"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "qtrle": {
+    "id": 55,
+    "name": "qtrle",
+    "long_name": "QuickTime Animation (RLE) video",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "rgb24",
+      "rgb555be",
+      "argb",
+      "gray"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "r10k": {
+    "id": 144,
+    "name": "r10k",
+    "long_name": "AJA Kona 10-bit RGB Codec",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "gbrp10le"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "r210": {
+    "id": 133,
+    "name": "r210",
+    "long_name": "Uncompressed RGB 10-bit",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "gbrp10le"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "rawvideo": {
+    "id": 13,
+    "name": "rawvideo",
+    "long_name": "raw video",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "description": "Raw uncompressed video. Supports all pixel formats",
+    "capabilities": 16384,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "delay": false,
+    "reorder": false
+  },
+  "real_144": {
+    "id": 77824,
+    "name": "real_144",
+    "canonical_name": "ra_144",
+    "long_name": "RealAudio 1.0 (14.4K)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "sample_rates": [
+      8000
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "roq_dpcm": {
+    "id": 81920,
+    "name": "roq_dpcm",
+    "long_name": "DPCM id RoQ",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "roqvideo": {
+    "id": 38,
+    "name": "roqvideo",
+    "canonical_name": "roq",
+    "long_name": "id RoQ video",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuvj444p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "rpza": {
+    "id": 42,
+    "name": "rpza",
+    "long_name": "QuickTime video (RPZA)",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "rgb555le"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "rv10": {
+    "id": 5,
+    "name": "rv10",
+    "long_name": "RealVideo 1.0",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "rv20": {
+    "id": 6,
+    "name": "rv20",
+    "long_name": "RealVideo 2.0",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 34,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "delay": true,
+    "reorder": true
+  },
+  "sbc": {
+    "id": 86103,
+    "name": "sbc",
+    "long_name": "SBC (low-complexity subband codec)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16p"
+    ],
+    "sample_rates": [
+      16000,
+      32000,
+      44100,
+      48000
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "sgi": {
+    "id": 101,
+    "name": "sgi",
+    "long_name": "SGI image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "rgb24",
+      "rgba",
+      "rgb48le",
+      "rgb48be",
+      "rgba64le",
+      "rgba64be",
+      "gray16le",
+      "gray16be",
+      "gray"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "smc": {
+    "id": 49,
+    "name": "smc",
+    "long_name": "QuickTime Graphics (SMC)",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "pal8"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "snow": {
+    "id": 208,
+    "name": "snow",
+    "long_name": "Snow",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuv410p",
+      "yuv444p",
+      "gray"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "speedhq": {
+    "id": 220,
+    "name": "speedhq",
+    "long_name": "NewTek SpeedHQ",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 12290,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuv422p",
+      "yuv444p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "speex": {
+    "id": 86051,
+    "name": "speex",
+    "canonical_name": "speex",
+    "long_name": "Speex",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "s16"
+    ],
+    "sample_rates": [
+      8000,
+      16000,
+      32000
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "srt": {
+    "id": 94225,
+    "name": "srt",
+    "canonical_name": "subrip",
+    "long_name": "SubRip subtitle",
+    "type": "subtitle",
+    "is_encoder": true,
+    "is_decoder": true,
+    "bitmap_sub": false,
+    "text_sub": true
+  },
+  "ssa": {
+    "id": 94230,
+    "name": "ssa",
+    "canonical_name": "ass",
+    "long_name": "ASS (Advanced SubStation Alpha) subtitle",
+    "type": "subtitle",
+    "is_encoder": true,
+    "is_decoder": true,
+    "bitmap_sub": false,
+    "text_sub": true
+  },
+  "subrip": {
+    "id": 94225,
+    "name": "subrip",
+    "long_name": "SubRip subtitle",
+    "type": "subtitle",
+    "is_encoder": true,
+    "is_decoder": true,
+    "bitmap_sub": false,
+    "text_sub": true
+  },
+  "sunrast": {
+    "id": 110,
+    "name": "sunrast",
+    "long_name": "Sun Rasterfile image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "bgr24",
+      "pal8",
+      "gray",
+      "monow"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "svq1": {
+    "id": 22,
+    "name": "svq1",
+    "long_name": "Sorenson Vector Quantizer 1 / Sorenson Video 1 / SVQ1",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv410p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "targa": {
+    "id": 93,
+    "name": "targa",
+    "long_name": "Truevision Targa image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "bgr24",
+      "bgra",
+      "rgb555le",
+      "gray",
+      "pal8"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "text": {
+    "id": 94210,
+    "name": "text",
+    "long_name": "Raw text subtitle",
+    "type": "subtitle",
+    "is_encoder": true,
+    "is_decoder": true,
+    "bitmap_sub": false,
+    "text_sub": true
+  },
+  "tiff": {
+    "id": 96,
+    "name": "tiff",
+    "long_name": "TIFF image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 4098,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "rgb24",
+      "rgb48le",
+      "pal8",
+      "rgba",
+      "rgba64le",
+      "gray",
+      "ya8",
+      "gray16le",
+      "ya16le",
+      "monob",
+      "monow",
+      "yuv420p",
+      "yuv422p",
+      "yuv440p",
+      "yuv444p",
+      "yuv410p",
+      "yuv411p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "tta": {
+    "id": 86038,
+    "name": "tta",
+    "long_name": "TTA (True Audio)",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 5122,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "u8",
+      "s16",
+      "s32"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "ttml": {
+    "id": 94232,
+    "name": "ttml",
+    "long_name": "TTML subtitle",
+    "type": "subtitle",
+    "is_encoder": true,
+    "is_decoder": false,
+    "bitmap_sub": false,
+    "text_sub": true
+  },
+  "utvideo": {
+    "id": 152,
+    "name": "utvideo",
+    "long_name": "Ut Video",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 4098,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "gbrp",
+      "gbrap",
+      "yuv422p",
+      "yuv420p",
+      "yuv444p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "v210": {
+    "id": 127,
+    "name": "v210",
+    "long_name": "Uncompressed 4:2:2 10-bit",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 12290,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv422p10le",
+      "yuv422p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "v308": {
+    "id": 202,
+    "name": "v308",
+    "long_name": "Uncompressed packed 4:4:4",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv444p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "v408": {
+    "id": 203,
+    "name": "v408",
+    "long_name": "Uncompressed packed QT 4:4:4:4",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuva444p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "v410": {
+    "id": 156,
+    "name": "v410",
+    "long_name": "Uncompressed 4:4:4 10-bit",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 12290,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv444p10le"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "vbn": {
+    "id": 257,
+    "name": "vbn",
+    "long_name": "Vizrt Binary Image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 8194,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "rgba",
+      "rgb24"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "vc2": {
+    "id": 116,
+    "name": "vc2",
+    "canonical_name": "dirac",
+    "long_name": "SMPTE VC-2",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": false,
+    "capabilities": 1056770,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuv422p",
+      "yuv444p",
+      "yuv420p10le",
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuv420p12le",
+      "yuv422p12le",
+      "yuv444p12le"
+    ],
+    "options": {
+      "wavelet_depth": {
+        "type": "INT",
+        "help": "Transform depth",
+        "default": 4,
+        "min": 1.0,
+        "max": 5.0
+      }
+    }
+  },
+  "vnull": {
+    "id": 135170,
+    "name": "vnull",
+    "long_name": "null video",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "family": "internal",
+    "description": "Internal empty video codec",
+    "intra_only": false,
+    "lossy": false,
+    "lossless": false,
+    "experimental": false,
+    "capabilities": 2,
+    "delay": false,
+    "reorder": false
+  },
+  "vorbis": {
+    "id": 86021,
+    "name": "vorbis",
+    "canonical_name": "vorbis",
+    "long_name": "Vorbis",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 1026,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "fltp"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "vp8": {
+    "id": 139,
+    "name": "vp8",
+    "canonical_name": "vp8",
+    "long_name": "On2 VP8",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 12290,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuva420p"
+    ],
+    "options": {
+      "tune": {
+        "type": "INT",
+        "help": "Tune the encoding to a specific scenario",
+        "default": -1,
+        "min": -1.0
+      },
+      "crf": {
+        "type": "INT",
+        "help": "Select the quality for constant quality mode",
+        "default": -1,
+        "min": -1.0,
+        "max": 63.0
+      },
+      "cpu-used": {
+        "type": "INT",
+        "help": "Quality/Speed ratio modifier",
+        "default": 1,
+        "min": -16.0,
+        "max": 16.0
+      },
+      "speed": {
+        "type": "INT",
+        "help": "",
+        "default": 1,
+        "min": -16.0,
+        "max": 16.0
+      },
+      "quality": {
+        "type": "INT",
+        "help": "",
+        "default": 1000000,
+        "choice": {
+          "best": 0,
+          "good": 1000000,
+          "realtime": 1
+        }
+      }
+    },
+    "hardware_configs": [
+      {
+        "device_type": "cuda",
+        "format": "cuda",
+        "is_supported": true
+      }
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "vp9": {
+    "id": 167,
+    "name": "vp9",
+    "canonical_name": "vp9",
+    "long_name": "Google VP9",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 12290,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p",
+      "yuva420p",
+      "yuv422p",
+      "yuv440p",
+      "yuv444p",
+      "gbrp"
+    ],
+    "options": {
+      "tune": {
+        "type": "INT",
+        "help": "Tune the encoding to a specific scenario",
+        "default": -1,
+        "min": -1.0
+      },
+      "crf": {
+        "type": "INT",
+        "help": "Select the quality for constant quality mode",
+        "default": -1,
+        "min": -1.0,
+        "max": 63.0
+      },
+      "cpu-used": {
+        "type": "INT",
+        "help": "Quality/Speed ratio modifier",
+        "default": 1,
+        "min": -8.0,
+        "max": 8.0
+      },
+      "lossless": {
+        "type": "INT",
+        "help": "Lossless mode",
+        "default": -1,
+        "min": -1.0,
+        "max": 1.0
+      },
+      "level": {
+        "type": "FLOAT",
+        "help": "Specify level",
+        "default": -1.0,
+        "min": -1.0,
+        "max": 6.2
+      },
+      "speed": {
+        "type": "INT",
+        "help": "",
+        "default": 1,
+        "min": -16.0,
+        "max": 16.0
+      },
+      "quality": {
+        "type": "INT",
+        "help": "",
+        "default": 1000000,
+        "choice": {
+          "best": 0,
+          "good": 1000000,
+          "realtime": 1
+        }
+      }
+    },
+    "hardware_configs": [
+      {
+        "device_type": "dxva2",
+        "format": "dxva2_vld",
+        "is_supported": true
+      },
+      {
+        "device_type": "none",
+        "format": "d3d11va_vld",
+        "is_supported": false
+      },
+      {
+        "device_type": "d3d11va",
+        "format": "d3d11",
+        "is_supported": true
+      },
+      {
+        "device_type": "d3d12va",
+        "format": "d3d12",
+        "is_supported": true
+      },
+      {
+        "device_type": "cuda",
+        "format": "cuda",
+        "is_supported": true
+      }
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "wavpack": {
+    "id": 86041,
+    "name": "wavpack",
+    "long_name": "WavPack",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 13314,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": true,
+    "experimental": false,
+    "sample_fmt": [
+      "u8p",
+      "s16p",
+      "s32p",
+      "fltp"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "wbmp": {
+    "id": 262,
+    "name": "wbmp",
+    "long_name": "WBMP (Wireless Application Protocol Bitmap) image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 4098,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "monob"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "webp": {
+    "id": 171,
+    "name": "webp",
+    "canonical_name": "webp",
+    "long_name": "WebP image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 4098,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "bgra",
+      "yuv420p",
+      "yuva420p"
+    ],
+    "options": {
+      "lossless": {
+        "type": "INT",
+        "help": "Use lossless mode",
+        "default": 0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "preset": {
+        "type": "INT",
+        "help": "Configuration preset",
+        "default": -1,
+        "min": -1.0,
+        "max": 5.0,
+        "choice": {
+          "none": -1,
+          "default": 0,
+          "picture": 1,
+          "photo": 2,
+          "drawing": 3,
+          "icon": 4,
+          "text": 5
+        }
+      },
+      "quality": {
+        "type": "FLOAT",
+        "help": "Quality",
+        "default": 75.0,
+        "min": 0.0,
+        "max": 100.0
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "webvtt": {
+    "id": 94226,
+    "name": "webvtt",
+    "long_name": "WebVTT subtitle",
+    "type": "subtitle",
+    "is_encoder": true,
+    "is_decoder": true,
+    "bitmap_sub": false,
+    "text_sub": true
+  },
+  "wmav1": {
+    "id": 86023,
+    "name": "wmav1",
+    "long_name": "Windows Media Audio 1",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 34,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "fltp"
+    ],
+    "delay": true,
+    "reorder": false
+  },
+  "wmav2": {
+    "id": 86024,
+    "name": "wmav2",
+    "long_name": "Windows Media Audio 2",
+    "type": "audio",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 34,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "sample_fmt": [
+      "fltp"
+    ],
+    "delay": true,
+    "reorder": false
+  },
+  "wmv1": {
+    "id": 17,
+    "name": "wmv1",
+    "long_name": "Windows Media Video 7",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 3,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "wmv2": {
+    "id": 18,
+    "name": "wmv2",
+    "long_name": "Windows Media Video 8",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 3,
+    "intra_only": false,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "options": {
+      "sc_threshold": {
+        "type": "INT",
+        "help": "Scene change threshold",
+        "default": 0
+      }
+    },
+    "delay": false,
+    "reorder": false
+  },
+  "wrapped_avframe": {
+    "id": 135169,
+    "name": "wrapped_avframe",
+    "long_name": "AVPacket to AVFrame passthrough",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "family": "internal",
+    "description": "Internal video encoding pipeline",
+    "capabilities": 1048576,
+    "intra_only": false,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "delay": false,
+    "reorder": false
+  },
+  "xbm": {
+    "id": 159,
+    "name": "xbm",
+    "long_name": "XBM (X BitMap) image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "monow"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "xface": {
+    "id": 207,
+    "name": "xface",
+    "long_name": "X-face image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": true,
+    "lossless": false,
+    "experimental": false,
+    "pix_fmt": [
+      "monow"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "xsub": {
+    "id": 94211,
+    "name": "xsub",
+    "long_name": "XSUB",
+    "type": "subtitle",
+    "is_encoder": true,
+    "is_decoder": true,
+    "bitmap_sub": true,
+    "text_sub": false
+  },
+  "xwd": {
+    "id": 157,
+    "name": "xwd",
+    "long_name": "XWD (X Window Dump) image",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "bgra",
+      "rgba",
+      "argb",
+      "abgr",
+      "rgb24",
+      "bgr24",
+      "rgb565be",
+      "rgb565le",
+      "bgr565be",
+      "bgr565le",
+      "rgb555be",
+      "rgb555le",
+      "bgr555be",
+      "bgr555le",
+      "rgb8",
+      "bgr8",
+      "rgb4_byte",
+      "bgr4_byte",
+      "pal8",
+      "gray",
+      "monow"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "y41p": {
+    "id": 197,
+    "name": "y41p",
+    "long_name": "Uncompressed YUV 4:1:1 12-bit",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv411p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "yuv4": {
+    "id": 204,
+    "name": "yuv4",
+    "long_name": "Uncompressed packed 4:2:0",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "yuv420p"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "zlib": {
+    "id": 54,
+    "name": "zlib",
+    "long_name": "LCL (LossLess Codec Library) ZLIB",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 4098,
+    "intra_only": true,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "bgr24"
+    ],
+    "delay": false,
+    "reorder": false
+  },
+  "zmbv": {
+    "id": 81,
+    "name": "zmbv",
+    "long_name": "Zip Motion Blocks Video",
+    "type": "video",
+    "is_encoder": true,
+    "is_decoder": true,
+    "capabilities": 2,
+    "intra_only": false,
+    "lossy": false,
+    "lossless": true,
+    "experimental": false,
+    "pix_fmt": [
+      "pal8",
+      "rgb555le",
+      "rgb565le",
+      "bgr0"
+    ],
+    "delay": false,
+    "reorder": false
+  }
+}

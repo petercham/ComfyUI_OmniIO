@@ -1,0 +1,52 @@
+{
+  "crf": {
+    "libx264": {"min": 18, "max": 28, "default": 23, "step": 1},
+    "libx265": {"min": 20, "max": 30, "default": 25, "step": 1},
+    "libaom-av1": {"min": 25, "max": 45, "default": 32, "step": 1},
+    "libvpx-vp9": {"min": 28, "max": 50, "default": 35, "step": 1},
+    "h264_nvenc": {"min": 20, "max": 40, "default": 28, "step": 1},
+    "hevc_nvenc": {"min": 22, "max": 42, "default": 30, "step": 1},
+    "av1_nvenc": {"min": 25, "max": 45, "default": 32, "step": 1}
+  },
+  : {
+  },
+  {
+  },
+  "bitrate": {
+    "aac": {"min": 8000, "max": 576000, "default": 128000, "step": 1000},
+    "mp3": {"min": 8000, "max": 320000, "default": 192000, "step": 1000},
+    "flac": {"min": 0, "max": 5000000, "default": 0, "step": 1000},
+    "opus": {"min": 6000, "max": 510000, "default": 96000, "step": 1000}
+  }
+}
+{
+    "imageio":{
+        "jpeg": {
+            "pixel_format": ["rgb24"],
+            "quality": {"type": "INT", "min": 0, "max": 95, "default": 85, "step": 1},
+        },
+        "tiff": {
+            "pixel_format": ["rgb24", "rgba", "rgb48le", "gray", "gray16le"],
+            "quality": {"type": "INT", "min": 0, "max": 9, "default": 5, "step": 1},
+        },
+        "webp": {
+            "pixel_format": ["rgb24", "rgba", "rgb48le", "gray", "gray16le"],
+            "quality": {"type": "INT", "min": 0, "max": 100, "default": 85, "step": 1},
+        },
+        "png": {
+            "compress_level": {"type": "INT", "min": 0, "max": 9, "default": 6, "step": 1},
+        },
+        "jpeg2000": {
+            "quality_rates": {"type": "INT", "min": 0, "max": 100, "default": 80, "step": 1},
+        },
+        "gif": {
+            "colors": {"type": "INT", "min": 2, "max":256, "default": 256, "step": 1},
+        },
+    },
+    "pyav":{
+        "libx264":{
+            "crf": {"type": "INT", "min": -1, "max":  3.4028234663852886e+38, "default": -1, "step": 1},
+            "preset": {"type": "STRING", "choice": ["ultrafast", "superfast", "veryfast", "faster", "fast", "medium", "slow", "slower", "veryslow", "placebo"], "default": "medium"},
+            "tune": {"type": "STRING", "choice": ["film", "animation", "grain", "stillimage", "psnr", "ssim", "fastdecode", "zerolatency"], "default": ""},
+            },
+}

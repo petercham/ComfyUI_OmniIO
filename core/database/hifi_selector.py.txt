@@ -1,0 +1,1079 @@
+from enum import Enum
+from dataclasses import dataclass, field
+from typing import Dict, List, Set, Tuple, Optional, Any
+import json
+from pathlib import Path
+import numpy as np
+
+# 扩展的枚举定义
+class HifiLevel(Enum):
+    """高保真分级标准（6级）"""
+    LOW_QUALITY = 0     # 低质量：无法到达 CONSUMER 最低标准
+    CONSUMER = 1        # 消费级：mp3, jpg, h264(8bit)
+    PROFESSIONAL = 2    # 专业级：aac, png, hevc(10bit)
+    STUDIO = 3          # 工作室级：flac, tiff(16bit), ffv1(10bit)
+    ARCHIVAL = 4        # 存档级：wavpack, exr(32bit), dnxhr
+    MASTER = 5          # 母带级：pcm_s32le, rawvideo, prores4444
+
+class EncoderCategory(Enum):
+    """编码器技术分类"""
+    LOSSLESS = "lossless"              # 无损压缩（ffv1, utvideo, flac）
+    HIGH_FIDELITY = "high_fidelity"    # 高保真压缩（prores, dnxhd, opus）
+    STANDARD = "standard"              # 标准编码（h264, hevc, aac, vorbis）
+    LOW_QUALITY = "low_quality"        # 低质量/旧编码（mpeg1, h263, mp3）
+    RAW = "raw"                        # 原始数据（rawvideo, pcm）
+    HARDWARE = "hardware"              # 硬件加速（nvenc, qsv）
+
+@dataclass
+class VideoSpec:
+    """视频技术要求规范"""
+    min_bit_depth: int
+    min_bpp: float                    # 最小 BPP 要求
+    max_bpp: float                    # 最大 BPP 限制（防止过大）
+    allow_hardware_accel: bool
+    preferred_families: List[str] = None
+    intra_only_preferred: bool = False  # 是否偏好帧内编码（存档级常用）
+    min_quality_score: float = 0.0      # 最低品质分数
+
+@dataclass
+class AudioSpec:
+    """音频技术要求规范"""
+    min_bit_depth: int
+    min_sample_rate: int
+    min_bps: float                      # 每采样位数（Bytes per Sample）
+    allow_hardware_accel: bool
+    preferred_families: List[str] = None
+
+@dataclass
+class LevelConfig:
+    """分级配置"""
+    video: VideoSpec
+    audio: AudioSpec
+    score_weights: Dict[str, float] = None  # 品质评分权重
+
+# ==============================================================================
+# 核心能力分析器：基于 BPP 和位深进行分类
+# ==============================================================================
+
+class BPP_DrivenCodecAnalyzer:
+    """BPP驱动的编解码器分析器（不依赖LOSSLESS标志）"""
+    def __init__(self, codecs_path: Path, formats_path: Path):
+        # 明确指定UTF-8编码，避免Windows GBK编码问题
+        self.codecs_db = json.loads(codecs_path.read_text(encoding='utf-8'))
+        self.formats_db = json.loads(formats_path.read_text(encoding='utf-8'))
+        
+        self.analyzer = BPP_DrivenCodecAnalyzer(self.codecs_db, self.formats_db)
+        self.selector = HifiCodecSelector(self.analyzer)
+        self.quality_model = VideoQualityModel()
+        
+        # 加载用户自定义配置（可选）
+        self.custom_configs = {}
+    
+    def __init__(self, codecs_db: Dict, formats_db: Dict):
+        self.codecs = codecs_db
+        self.formats = formats_db
+        self.classifier = CodecCapabilitiesClassifier(codecs_db, formats_db)
+        
+        # BPP 分级阈值（基于典型应用场景）
+        self.BPP_THRESHOLDS = {
+            HifiLevel.LOW_QUALITY:  (0.0, 1.0),    # < 8-bit 4:2:0
+            HifiLevel.CONSUMER:     (1.0, 1.8),     # 8-bit 4:2:0 ~ 4:2:2
+            HifiLevel.PROFESSIONAL: (1.8, 3.0),     # 10-bit 4:2:2 ~ 4:4:4
+            HifiLevel.STUDIO:       (3.0, 6.0),     # 12-16bit planar
+            HifiLevel.ARCHIVAL:     (6.0, 12.0),    # 16bit+, 无损压缩
+            HifiLevel.MASTER:       (12.0, float('inf'))  # 32bit float, 原始数据
+        }
+        
+        # 已知编解码器家族特性（用于家族优先级排序）
+        self.FAMILY_CHARACTERISTICS = {
+            # 视频：无损家族
+            'ffv1':      {'category': 'lossless', 'efficiency': 2.5, 'bpp_range': (1.5, 6.0)},
+            'utvideo':   {'category': 'lossless', 'efficiency': 1.8, 'bpp_range': (3.0, 8.0)},
+            'magicyuv':  {'category': 'lossless', 'efficiency': 2.0, 'bpp_range': (3.0, 8.0)},
+            'huffyuv':   {'category': 'lossless', 'efficiency': 1.5, 'bpp_range': (3.0, 12.0)},
+            
+            # 视频：高保真家族
+            'prores':    {'category': 'high_fidelity', 'efficiency': 1.2, 'bpp_range': (3.0, 8.0)},
+            'dnxhd':     {'category': 'high_fidelity', 'efficiency': 1.15, 'bpp_range': (3.0, 8.0)},
+            'jpeg2000':  {'category': 'high_fidelity', 'efficiency': 1.5, 'bpp_range': (2.0, 8.0)},
+            'tiff':      {'category': 'high_fidelity', 'efficiency': 1.0, 'bpp_range': (1.0, 16.0)},
+            'dpx':       {'category': 'high_fidelity', 'efficiency': 1.0, 'bpp_range': (3.0, 12.0)},
+            
+            # 视频：标准现代编码
+            'av1':       {'category': 'standard', 'efficiency': 2.0, 'bpp_range': (0.8, 4.0)},
+            'hevc':      {'category': 'standard', 'efficiency': 1.5, 'bpp_range': (0.8, 4.0)},
+            'vp9':       {'category': 'standard', 'efficiency': 1.8, 'bpp_range': (0.8, 4.0)},
+            'h264':      {'category': 'standard', 'efficiency': 1.0, 'bpp_range': (0.8, 3.0)},
+            
+            # 视频：低码率/旧编码
+            'mpeg1video': {'category': 'low_quality', 'efficiency': 0.6, 'bpp_range': (0.5, 1.5)},
+            'mpeg2video': {'category': 'low_quality', 'efficiency': 0.7, 'bpp_range': (0.6, 2.0)},
+            'h263':       {'category': 'low_quality', 'efficiency': 0.6, 'bpp_range': (0.5, 1.5)},
+            'flv':        {'category': 'low_quality', 'efficiency': 0.6, 'bpp_range': (0.5, 1.5)},
+            
+            # 音频：无损
+            'flac':      {'category': 'lossless', 'efficiency': 2.0, 'bps_range': (2, 4)},
+            'alac':      {'category': 'lossless', 'efficiency': 2.0, 'bps_range': (2, 4)},
+            'ape':       {'category': 'lossless', 'efficiency': 2.2, 'bps_range': (2, 4)},
+            'wavpack':   {'category': 'lossless', 'efficiency': 2.0, 'bps_range': (2, 4)},
+            'tta':       {'category': 'lossless', 'efficiency': 1.8, 'bps_range': (2, 4)},
+            'pcm':       {'category': 'lossless', 'efficiency': 1.0, 'bps_range': (1, 8)},
+            
+            # 音频：高保真
+            'opus':      {'category': 'high_fidelity', 'efficiency': 1.5, 'bps_range': (0.5, 4.0)},
+            'aac':       {'category': 'high_fidelity', 'efficiency': 1.2, 'bps_range': (0.5, 2.0)},
+            'eac3':      {'category': 'high_fidelity', 'efficiency': 1.3, 'bps_range': (0.5, 2.0)},
+            'truehd':    {'category': 'high_fidelity', 'efficiency': 1.0, 'bps_range': (2, 8)},
+            
+            # 音频：标准
+            'mp3':       {'category': 'standard', 'efficiency': 1.0, 'bps_range': (0.25, 0.5)},
+            'vorbis':    {'category': 'standard', 'efficiency': 1.1, 'bps_range': (0.25, 0.5)},
+            'ac3':       {'category': 'standard', 'efficiency': 0.9, 'bps_range': (0.25, 0.5)},
+        }
+    
+    def get_encoder_real_category(self, codec_name: str) -> EncoderCategory:
+        """获取编码器的实际技术分类"""
+        codec = self.codecs.get(codec_name, {})
+        family = codec.get('family', codec_name.split('_')[0])
+        
+        char = self.FAMILY_CHARACTERISTICS.get(family, {})
+        category_str = char.get('category', 'standard')
+        
+        # 硬件编码器特殊处理
+        if codec.get('is_hw_accelerated'):
+            # 检查是否同时是无损或高保真
+            if category_str == 'lossless':
+                return EncoderCategory.LOSSLESS
+            elif category_str == 'high_fidelity':
+                return EncoderCategory.HIGH_FIDELITY
+            return EncoderCategory.HARDWARE
+        
+        # 原始数据格式
+        if 'rawvideo' in codec_name or 'pcm_' in codec_name:
+            return EncoderCategory.RAW
+        
+        return EncoderCategory(category_str)
+    
+    def extract_bpp_range(self, codec_name: str, codec_info: Dict) -> Tuple[float, float]:
+        """提取编码器支持的 BPP 范围（保持不变）"""
+        pix_fmts = codec_info.get('pix_fmt', [])
+        if not pix_fmts:
+            # 从家族特性获取默认值
+            family = codec_info.get('family', codec_name.split('_')[0])
+            char = self.FAMILY_CHARACTERISTICS.get(family, {})
+            return char.get('bpp_range', (0.0, 4.0))
+        
+        bpp_values = []
+        for fmt_name in pix_fmts:
+            fmt_info = self.formats.get(fmt_name, {})
+            bpp = fmt_info.get('bytes_per_pixel')
+            if bpp:
+                if fmt_info.get('layout') == 'planar':
+                    # Planar 格式 BPP 已正确计算
+                    bpp_values.append(bpp)
+                else:
+                    # Packed 格式直接使用
+                    bpp_values.append(bpp)
+        
+        if not bpp_values:
+            return (0.0, 4.0)  # 默认值
+        
+        return (min(bpp_values), max(bpp_values))
+    
+    def extract_bps_range(self, codec_name: str, codec_info: Dict) -> Tuple[float, float]:
+        """提取音频编码器支持的 BPS (Bytes per Sample) 范围（保持不变）"""
+        sample_fmts = codec_info.get('sample_fmt', [])
+        if not sample_fmts:
+            family = codec_info.get('family', codec_name.split('_')[0])
+            char = self.FAMILY_CHARACTERISTICS.get(family, {})
+            return char.get('bps_range', (0.25, 2.0))
+        
+        bps_values = []
+        for fmt_name in sample_fmts:
+            fmt_info = self.formats.get(fmt_name, {})
+            bit_depth = fmt_info.get('bit_depth', 16)
+            if bit_depth:
+                bps = bit_depth / 8.0
+                bps_values.append(bps)
+        
+        if not bps_values:
+            return (0.25, 2.0)
+        
+        return (min(bps_values), max(bps_values))
+    
+    def calculate_encoder_max_hifi_level(self, codec_name: str) -> HifiLevel:
+        """计算编码器支持的最大 HifiLevel（核心算法，保持不变）"""
+        codec = self.codecs.get(codec_name, {})
+        if not codec or not codec.get('is_encoder'):
+            return HifiLevel.LOW_QUALITY
+        
+        codec_type = codec.get('type')
+        
+        if codec_type == 'video':
+            bpp_min, bpp_max = self.extract_bpp_range(codec_name, codec)
+            max_bit_depth = self._get_max_bit_depth(codec, 'video')
+            
+            # 分级逻辑：基于BPP范围和位深
+            for level in [HifiLevel.MASTER, HifiLevel.ARCHIVAL, HifiLevel.STUDIO, 
+                         HifiLevel.PROFESSIONAL, HifiLevel.CONSUMER]:
+                min_bpp, max_bpp = self.BPP_THRESHOLDS[level]
+                min_bd = self._get_min_bit_depth_for_level(level)
+                
+                # 检查BPP和位深是否满足该级别最低要求
+                if bpp_max >= min_bpp and max_bit_depth >= min_bd:
+                    # 额外检查：MASTER级需要无损或高保真
+                    if level == HifiLevel.MASTER:
+                        family = codec.get('family', codec_name.split('_')[0])
+                        if family not in ['ffv1', 'rawvideo', 'prores', 'dnxhd', 'dpx', 'exr', 'tiff']:
+                            continue
+                    
+                    return level
+            
+            return HifiLevel.LOW_QUALITY
+        
+        elif codec_type == 'audio':
+            bps_min, bps_max = self.extract_bps_range(codec_name, codec)
+            max_bit_depth = self._get_max_bit_depth(codec, 'audio')
+            max_sample_rate = self._get_max_sample_rate(codec)
+            
+            # 音频分级逻辑
+            if max_bit_depth >= 24 and bps_max >= 3.0 and max_sample_rate >= 96000:
+                return HifiLevel.MASTER
+            elif max_bit_depth >= 24 and bps_max >= 3.0:
+                return HifiLevel.ARCHIVAL
+            elif max_bit_depth >= 16 and bps_max >= 2.0:
+                return HifiLevel.STUDIO
+            elif max_bit_depth >= 16 and bps_max >= 1.0:
+                return HifiLevel.PROFESSIONAL
+            elif max_bit_depth >= 8:
+                return HifiLevel.CONSUMER
+            else:
+                return HifiLevel.LOW_QUALITY
+        
+        return HifiLevel.LOW_QUALITY
+    
+    def _get_max_bit_depth(self, codec: Dict, media_type: str) -> int:
+        """获取编码器支持的最大位深（保持不变）"""
+        if media_type == 'video':
+            fmt_key = 'pix_fmt'
+            depth_key = 'bit_depth'
+        else:
+            fmt_key = 'sample_fmt'
+            depth_key = 'bit_depth'
+        
+        formats = codec.get(fmt_key, [])
+        max_depth = 8
+        
+        for fmt_name in formats:
+            fmt_info = self.formats.get(fmt_name, {})
+            depth = fmt_info.get(depth_key)
+            if depth:
+                max_depth = max(max_depth, depth)
+        
+        return max_depth
+    
+    def _get_max_sample_rate(self, codec: Dict) -> int:
+        """获取音频编码器支持的最大采样率（保持不变）"""
+        # 从格式定义中提取
+        sample_fmts = codec.get('sample_fmt', [])
+        max_sr = 48000
+        
+        for fmt_name in sample_fmts:
+            fmt_info = self.formats.get(fmt_name, {})
+            sr_range = fmt_info.get('sample_rate_range', [0, 192000])
+            if isinstance(sr_range, list) and len(sr_range) == 2:
+                max_sr = max(max_sr, sr_range[1])
+        
+        return max_sr
+    
+    def _get_min_bit_depth_for_level(self, level: HifiLevel) -> int:
+        """获取级别要求的最小位深（保持不变）"""
+        mapping = {
+            HifiLevel.LOW_QUALITY: 0,
+            HifiLevel.CONSUMER: 8,
+            HifiLevel.PROFESSIONAL: 8,
+            HifiLevel.STUDIO: 10,
+            HifiLevel.ARCHIVAL: 12,
+            HifiLevel.MASTER: 16
+        }
+        return mapping[level]
+
+# ==============================================================================
+# 编解码器能力分类器
+# ==============================================================================
+
+class CodecCapabilitiesClassifier:
+    """编解码器能力分类器"""
+    
+    def __init__(self, codecs_db: Dict, formats_db: Dict):
+        self.codecs = codecs_db
+        self.formats = formats_db
+    
+    def get_codec_capabilities(self, codec_name: str, codec_info: Dict) -> Dict[str, Any]:
+        """获取编解码器能力标志"""
+        caps = {
+            'intra_only': False,
+            'lossless': False,
+            'hardware_accel': False,
+            'complex_format_support': False,
+            'frame_threading': False
+        }
+        
+        # 从 capabilities 字段解析
+        capability_flags = codec_info.get('capabilities', 0)
+        
+        # 检查帧内编码
+        cap_flags = codec_info.get('cap_flags', [])
+        if 'intra_only' in cap_flags:
+            caps['intra_only'] = True
+        
+        # 检查无损（基于家族或名称）
+        family = codec_info.get('family', codec_name.split('_')[0])
+        lossless_families = ['ffv1', 'utvideo', 'magicyuv', 'huffyuv', 'png', 'tiff', 'dpx', 'exr']
+        if family in lossless_families:
+            caps['lossless'] = True
+        
+        # 检查硬件加速
+        if codec_info.get('is_hw_accelerated'):
+            caps['hardware_accel'] = True
+        
+        # 检查复杂格式支持（高位深、高BPP）
+        if codec_info.get('type') == 'video':
+            pix_fmts = codec_info.get('pix_fmt', [])
+            max_bpp = 0
+            max_bd = 0
+            for fmt in pix_fmts:
+                fmt_info = self.formats.get(fmt, {})
+                max_bpp = max(max_bpp, fmt_info.get('bytes_per_pixel', 0))
+                max_bd = max(max_bd, fmt_info.get('bit_depth', 0))
+            
+            if max_bpp > 4.0 or max_bd > 10:
+                caps['complex_format_support'] = True
+        
+        # 检查帧线程支持
+        if 'frame_threads' in cap_flags:
+            caps['frame_threading'] = True
+        
+        return caps
+
+# ==============================================================================
+# Hifi 分级编解码器选择器（BPP驱动）
+# ==============================================================================
+
+class HifiCodecSelector:
+    """基于BPP的Hifi编解码器选择器（保持不变）"""
+    
+    def __init__(self, analyzer: BPP_DrivenCodecAnalyzer):
+        self.analyzer = analyzer
+        self.level_configs = self._generate_default_configs()
+    
+    def _generate_default_configs(self) -> Dict[HifiLevel, LevelConfig]:
+        """根据标准生成各级别配置（保持不变）"""
+        configs = {}
+        
+        for level in HifiLevel:
+            if level == HifiLevel.LOW_QUALITY:
+                continue
+            
+            # 视频配置：BPP和位深要求
+            min_bpp, max_bpp = self.analyzer.BPP_THRESHOLDS[level]
+            min_bd = self.analyzer._get_min_bit_depth_for_level(level)
+            
+            # 音频配置
+            min_sr = self._get_min_sample_rate_for_level(level)
+            min_bps = min_bd / 8.0
+            
+            configs[level] = LevelConfig(
+                video=VideoSpec(
+                    min_bit_depth=min_bd,
+                    min_bpp=min_bpp,
+                    max_bpp=max_bpp,
+                    allow_hardware_accel=True,
+                    intra_only_preferred=(level in [HifiLevel.ARCHIVAL, HifiLevel.MASTER]),
+                    min_quality_score=self._get_min_quality_score(level)
+                ),
+                audio=AudioSpec(
+                    min_bit_depth=min_bd,
+                    min_sample_rate=min_sr,
+                    min_bps=min_bps,
+                    allow_hardware_accel=True
+                ),
+                score_weights=self._get_score_weights(level)
+            )
+        
+        return configs
+    
+    def _get_min_sample_rate_for_level(self, level: HifiLevel) -> int:
+        """获取级别要求的最小音频采样率（保持不变）"""
+        mapping = {
+            HifiLevel.LOW_QUALITY: 8000,
+            HifiLevel.CONSUMER: 44100,
+            HifiLevel.PROFESSIONAL: 48000,
+            HifiLevel.STUDIO: 48000,
+            HifiLevel.ARCHIVAL: 96000,
+            HifiLevel.MASTER: 192000
+        }
+        return mapping[level]
+    
+    def _get_min_quality_score(self, level: HifiLevel) -> float:
+        """获取级别要求的最低品质分数（保持不变）"""
+        mapping = {
+            HifiLevel.CONSUMER: 0.65,
+            HifiLevel.PROFESSIONAL: 0.75,
+            HifiLevel.STUDIO: 0.85,
+            HifiLevel.ARCHIVAL: 0.93,
+            HifiLevel.MASTER: 0.99
+        }
+        return mapping[level]
+    
+    def _get_score_weights(self, level: HifiLevel) -> Dict[str, float]:
+        """获取品质评分权重（根据级别调整，保持不变）"""
+        # 基础权重：空间、时间、压缩品质
+        base_weights = {'spatial': 0.4, 'temporal': 0.3, 'compression': 0.3}
+        
+        if level in [HifiLevel.ARCHIVAL, HifiLevel.MASTER]:
+            # 存档级更注重空间品质
+            return {'spatial': 0.6, 'temporal': 0.2, 'compression': 0.2}
+        elif level == HifiLevel.CONSUMER:
+            # 消费级更注重压缩效率
+            return {'spatial': 0.3, 'temporal': 0.3, 'compression': 0.4}
+        
+        return base_weights
+    
+    def get_encoders_by_level(self, level: HifiLevel, media_type: str = 'video') -> List[Dict]:
+        """获取指定级别所有可用编码器（核心功能，保持不变）"""
+        if level == HifiLevel.LOW_QUALITY:
+            return self._get_low_quality_encoders(media_type)
+        
+        config = self.level_configs[level]
+        compatible = []
+        
+        for codec_name, codec_info in self.analyzer.codecs.items():
+            if not codec_info.get('is_encoder') or codec_info.get('type') != media_type:
+                continue
+            
+            # 计算编码器最大支持级别
+            max_level = self.analyzer.calculate_encoder_max_hifi_level(codec_name)
+            
+            # 必须满足或超过目标级别
+            if max_level.value < level.value:
+                continue
+            
+            # 额外检查：帧内编码偏好
+            if media_type == 'video':
+                caps = self.analyzer.classifier.get_codec_capabilities(codec_name, codec_info)
+                if config.video.intra_only_preferred and not caps.get('intra_only', False):
+                    # 如果没有强制要求，仍然允许
+                    pass
+            
+            # 获取兼容格式
+            if media_type == 'video':
+                formats = self._get_compatible_pix_fmts(codec_name, config.video)
+            else:
+                formats = self._get_compatible_sample_fmts(codec_name, config.audio)
+            
+            if formats:
+                compatible.append({
+                    'codec_name': codec_name,
+                    'codec_info': codec_info,
+                    'max_supported_level': max_level,
+                    'compatible_formats': formats,
+                    'score': self._calculate_encoder_score(codec_name, level, config)
+                })
+        
+        # 按评分排序
+        compatible.sort(key=lambda x: x['score'], reverse=True)
+        return compatible
+    
+    def _get_low_quality_encoders(self, media_type: str) -> List[Dict]:
+        """获取低质量级别编码器（用于降级兼容，保持不变）"""
+        low_quality = []
+        
+        for codec_name, codec_info in self.analyzer.codecs.items():
+            if not codec_info.get('is_encoder') or codec_info.get('type') != media_type:
+                continue
+            
+            max_level = self.analyzer.calculate_encoder_max_hifi_level(codec_name)
+            
+            if max_level == HifiLevel.LOW_QUALITY:
+                if media_type == 'video':
+                    formats = codec_info.get('pix_fmt', [])
+                else:
+                    formats = codec_info.get('sample_fmt', [])
+                
+                low_quality.append({
+                    'codec_name': codec_name,
+                    'codec_info': codec_info,
+                    'max_supported_level': max_level,
+                    'compatible_formats': formats,
+                    'score': 0.5
+                })
+        
+        return low_quality
+    
+    def _get_compatible_pix_fmts(self, codec_name: str, video_spec: VideoSpec) -> List[Dict]:
+        """获取兼容的像素格式（基于BPP和位深，保持不变）"""
+        codec = self.analyzer.codecs.get(codec_name, {})
+        pix_fmts = codec.get('pix_fmt', [])
+        
+        compatible = []
+        for fmt_name in pix_fmts:
+            fmt_info = self.analyzer.formats.get(fmt_name, {})
+            bpp = fmt_info.get('bytes_per_pixel')
+            bit_depth = fmt_info.get('bit_depth')
+            
+            if not bpp or not bit_depth:
+                continue
+            
+            # 核心检查：BPP和位深
+            if (bpp >= video_spec.min_bpp and 
+                bpp <= video_spec.max_bpp and 
+                bit_depth >= video_spec.min_bit_depth):
+                compatible.append({
+                    'format': fmt_name,
+                    'bpp': bpp,
+                    'bit_depth': bit_depth,
+                    'layout': fmt_info.get('layout'),
+                    'description': fmt_info.get('description')
+                })
+        
+        return compatible
+    
+    def _get_compatible_sample_fmts(self, codec_name: str, audio_spec: AudioSpec) -> List[Dict]:
+        """获取兼容的采样格式（保持不变）"""
+        codec = self.analyzer.codecs.get(codec_name, {})
+        sample_fmts = codec.get('sample_fmt', [])
+        
+        compatible = []
+        for fmt_name in sample_fmts:
+            fmt_info = self.analyzer.formats.get(fmt_name, {})
+            bit_depth = fmt_info.get('bit_depth')
+            
+            if not bit_depth:
+                continue
+            
+            bps = bit_depth / 8.0
+            sample_rate = fmt_info.get('sample_rate_range', [0, 192000])[1]
+            
+            if (bps >= audio_spec.min_bps and 
+                bit_depth >= audio_spec.min_bit_depth and 
+                sample_rate >= audio_spec.min_sample_rate):
+                compatible.append({
+                    'format': fmt_name,
+                    'bit_depth': bit_depth,
+                    'bps': bps,
+                    'sample_rate_range': fmt_info.get('sample_rate_range')
+                })
+        
+        return compatible
+    
+    def _calculate_encoder_score(self, codec_name: str, target_level: HifiLevel, config: LevelConfig) -> float:
+        """计算编码器评分（用于排序，保持不变）"""
+        codec = self.analyzer.codecs.get(codec_name, {})
+        family = codec.get('family', codec_name.split('_')[0])
+        
+        # 基础分数：级别匹配度
+        max_level = self.analyzer.calculate_encoder_max_hifi_level(codec_name)
+        level_score = max_level.value - target_level.value + 1
+        
+        # 家族偏好加分
+        family_bonus = 0.0
+        if config.video.preferred_families and family in config.video.preferred_families:
+            family_bonus = 1.0
+        
+        # 硬件加速加分（可选）
+        hw_bonus = 0.2 if codec.get('is_hw_accelerated') else 0.0
+        
+        # 格式多样性加分
+        fmt_count = len(codec.get('pix_fmt', [])) if codec.get('type') == 'video' else len(codec.get('sample_fmt', []))
+        fmt_bonus = min(fmt_count * 0.1, 0.5)
+        
+        return level_score + family_bonus + hw_bonus + fmt_bonus
+
+# ==============================================================================
+# 品质数学模型整合（BPP驱动）
+# ==============================================================================
+
+class VideoQualityModel:
+    """BPP驱动的视频品质数学模型（保持不变）"""
+    
+    def __init__(self):
+        # 品质曲线参数（基于主观测试数据拟合）
+        self.spatial_curve = {
+            'coefficient': 0.85,  # BPP 转换系数
+            'saturation': 8.0,    # BPP 饱和点（超过此值边际效应递减）
+            'steepness': 2.5      # 曲线陡峭度
+        }
+        
+        self.temporal_curve = {
+            'base_fps': 24.0,
+            'critical_fps': 60.0,
+            'diminishing_return': 0.7
+        }
+    
+    def calculate_spatial_quality(self, bpp: float, bit_depth: int, content_complexity: float = 1.0) -> float:
+        """
+        计算空间品质分数 (0-1)
+        
+        公式：Q_spatial = (1 - exp(-bpp * steepness))^coefficient * (bit_depth / 8)^0.5
+        """
+        bpp_eff = min(bpp, self.spatial_curve['saturation'])
+        q_bpp = 1 - np.exp(-bpp_eff * self.spatial_curve['steepness'])
+        q_bpp = q_bpp ** self.spatial_curve['coefficient']
+        
+        # 位深加成
+        q_depth =        (bit_depth / 8.0) ** 0.5
+        
+        # 内容复杂度调整
+        q_complex = 1.0 / (1.0 + 0.2 * (content_complexity - 1.0))
+        
+        return min(1.0, q_bpp * q_depth * q_complex)
+    
+    def calculate_temporal_quality(self, fps: float, content_motion: float = 1.0) -> float:
+        """
+        计算时间品质分数 (0-1)
+        
+        公式：Q_temporal = 1 - exp(-(fps / base_fps)^diminishing_return)
+        """
+        if fps <= 0:
+            return 0
+        
+        ratio = fps / self.temporal_curve['base_fps']
+        q = 1 - np.exp(-(ratio ** self.temporal_curve['diminishing_return']))
+        
+        # 运动内容补偿
+        motion_factor = 1.0 + 0.3 * (content_motion - 1.0)
+        return min(1.0, q * motion_factor)
+    
+    def calculate_compression_quality(self, bitrate: float, resolution: Tuple[int, int], 
+                                     fps: float, bpp: float, encoder_efficiency: float = 1.0) -> float:
+        """
+        计算压缩品质分数 (0-1)
+        
+        公式：Q_compression = 1 - exp(-bitrate / (bpp * width * height * fps * efficiency))
+        """
+        width, height = resolution
+        if width == 0 or height == 0 or fps == 0:
+            return 0
+        
+        # 理论需求比特率
+        theoretical_rate = bpp * width * height * fps * encoder_efficiency
+        
+        if theoretical_rate <= 0:
+            return 0
+        
+        ratio = bitrate * 1_000_000 / theoretical_rate  # Mbps to bps
+        q = 1 - np.exp(-ratio * 0.8)  # 0.8 是经验系数
+        
+        return min(1.0, q)
+    
+    def calculate_overall_quality(self, bpp: float, bit_depth: int, fps: float,
+                                  resolution: Tuple[int, int], bitrate: float,
+                                  encoder_efficiency: float, content_complexity: float,
+                                  weights: Dict[str, float]) -> Dict[str, float]:
+        """
+        计算综合品质分数
+        
+        Returns:
+            {
+                'spatial': 空间品质,
+                'temporal': 时间品质,
+                'compression': 压缩品质,
+                'overall': 加权综合,
+                'bottleneck': 最低分项
+            }
+        """
+        q_spatial = self.calculate_spatial_quality(bpp, bit_depth, content_complexity)
+        q_temporal = self.calculate_temporal_quality(fps, content_complexity)
+        q_compression = self.calculate_compression_quality(bitrate, resolution, fps, bpp, encoder_efficiency)
+        
+        # 加权综合
+        overall = (weights['spatial'] * q_spatial +
+                  weights['temporal'] * q_temporal +
+                  weights['compression'] * q_compression)
+        
+        # 瓶颈分析
+        qualities = {'spatial': q_spatial, 'temporal': q_temporal, 'compression': q_compression}
+        bottleneck = min(qualities.items(), key=lambda x: x[1])
+        
+        return {
+            'spatial': q_spatial,
+            'temporal': q_temporal,
+            'compression': q_compression,
+            'overall': overall,
+            'bottleneck': bottleneck
+        }
+
+# ==============================================================================
+# 整合系统：BPP驱动的品质控制系统
+# ==============================================================================
+# ==============================================================================
+# 整合系统：BPP驱动的品质控制系统
+# ==============================================================================
+
+class BPP_DrivenQualityControl:
+    """BPP驱动的品质控制系统"""
+    
+    def __init__(self, codecs_path: Path, formats_path: Path):
+        # 明确指定UTF-8编码，避免Windows GBK编码问题
+        self.codecs_db = json.loads(codecs_path.read_text(encoding='utf-8'))
+        self.formats_db = json.loads(formats_path.read_text(encoding='utf-8'))
+        
+        self.analyzer = BPP_DrivenCodecAnalyzer(self.codecs_db, self.formats_db)
+        self.selector = HifiCodecSelector(self.analyzer)
+        self.quality_model = VideoQualityModel()
+        
+        # 加载用户自定义配置（可选）
+        self.custom_configs = {}
+    
+    def load_custom_level_config(self, config_path: Path):
+        """加载自定义分级配置"""
+        if not config_path.exists():
+            return
+        
+        # 同样指定UTF-8编码
+        config = json.loads(config_path.read_text(encoding='utf-8'))
+        for level_name, level_config in config.items():
+            level = HifiLevel[level_name.upper()]
+            # 更新配置
+            self.selector.level_configs[level] = LevelConfig(
+                video=VideoSpec(**level_config['video']),
+                audio=AudioSpec(**level_config['audio']),
+                score_weights=level_config.get('score_weights')
+            )
+            self.custom_configs[level] = level_config
+    
+    def query_optimal_encoder(self, level: HifiLevel, media_type: str = 'video',
+                             constraints: Dict[str, Any] = None) -> Dict[str, Any]:
+        """
+        查询最优编码器（主接口）
+        
+        Args:
+            level: 目标Hifi级别
+            media_type: 'video' 或 'audio'
+            constraints: 额外约束 {
+                'resolution': (w, h),
+                'fps': 30.0,
+                'bitrate_mbps': 50.0,
+                'content_complexity': 1.0
+            }
+        
+        Returns:
+            {
+                'codec_name': 推荐编码器,
+                'codec_info': 编码器信息,
+                'recommended_format': 推荐像素/采样格式,
+                'quality_prediction': 品质预测,
+                'alternative_encoders': 备选列表
+            }
+        """
+        # 1. 获取该级别所有可用编码器
+        candidates = self.selector.get_encoders_by_level(level, media_type)
+        
+        if not candidates:
+            return {'error': f'级别 {level} 下无可用的{media_type}编码器'}
+        
+        # 2. 如果有约束条件，计算品质预测
+        if constraints:
+            for candidate in candidates:
+                if media_type == 'video':
+                    self._evaluate_video_candidate(candidate, constraints)
+                else:
+                    self._evaluate_audio_candidate(candidate, constraints)
+        else:
+            # 没有约束条件时，为所有候选者提供默认品质预测
+            for candidate in candidates:
+                if 'quality_prediction' not in candidate:
+                    # 根据级别设置默认品质
+                    default_quality = min(0.95, 0.6 + level.value * 0.07)
+                    candidate['quality_prediction'] = {'overall': default_quality}
+        
+        # 3. 按品质预测排序
+        candidates.sort(key=lambda x: x.get('quality_prediction', {}).get('overall', 0), reverse=True)
+        
+        # 4. 选择最优和备选
+        best = candidates[0]
+        alternatives = candidates[1:4]  # 前3个备选
+        
+        return {
+            'target_level': level.name,
+            'codec_name': best['codec_name'],
+            'codec_info': best['codec_info'],
+            'recommended_format': self._select_best_format(best['compatible_formats'], level),
+            'quality_prediction': best.get('quality_prediction', {'overall': 0.8}),
+            'alternative_encoders': alternatives
+        }
+    
+    def _evaluate_video_candidate(self, candidate: Dict, constraints: Dict):
+        """评估视频编码器候选"""
+        codec_name = candidate['codec_name']
+        codec_info = candidate['codec_info']
+        
+        # 选择最佳格式（基于BPP和位深）
+        best_format = self._select_best_format(candidate['compatible_formats'], 
+                                              candidate['max_supported_level'])
+        
+        if not best_format:
+            candidate['quality_prediction'] = {'overall': 0}
+            return
+        
+        bpp = best_format['bpp']
+        bit_depth = best_format['bit_depth']
+        resolution = constraints.get('resolution', (1920, 1080))
+        fps = constraints.get('fps', 30.0)
+        bitrate = constraints.get('bitrate_mbps', 50.0)
+        content_complexity = constraints.get('content_complexity', 1.0)
+        
+        # 获取编码器效率
+        family = codec_info.get('family', codec_name.split('_')[0])
+        char = self.analyzer.FAMILY_CHARACTERISTICS.get(family, {})
+        encoder_efficiency = char.get('efficiency', 1.0)
+        
+        # 计算品质
+        level_config = self.selector.level_configs[candidate['max_supported_level']]
+        weights = level_config.score_weights
+        
+        quality = self.quality_model.calculate_overall_quality(
+            bpp=bpp,
+            bit_depth=bit_depth,
+            fps=fps,
+            resolution=resolution,
+            bitrate=bitrate,
+            encoder_efficiency=encoder_efficiency,
+            content_complexity=content_complexity,
+            weights=weights
+        )
+        
+        candidate['quality_prediction'] = quality
+        candidate['recommended_format'] = best_format
+    
+    def _evaluate_audio_candidate(self, candidate: Dict, constraints: Dict):
+        """评估音频编码器候选（简化版）"""
+        codec_name = candidate['codec_name']
+        family = candidate['codec_info'].get('family', codec_name.split('_')[0])
+        char = self.analyzer.FAMILY_CHARACTERISTICS.get(family, {})
+        
+        # 基础品质分数
+        base_quality = 0.7
+        if char.get('category') == 'lossless':
+            base_quality = 0.99
+        elif char.get('category') == 'high_fidelity':
+            base_quality = 0.85
+        
+        candidate['quality_prediction'] = {'overall': base_quality}
+    
+    def _select_best_format(self, formats: List[Dict], level: HifiLevel) -> Optional[Dict]:
+        """从兼容格式中选择最佳格式"""
+        if not formats:
+            return None
+        
+        config = self.selector.level_configs[level]
+        
+        # 选择最接近最小BPP要求的格式（平衡品质和效率）
+        target_bpp = config.video.min_bpp * 1.2  # 略高于最小要求
+        
+        def format_score(fmt):
+            bpp_score = 1.0 / (1.0 + abs(fmt['bpp'] - target_bpp))
+            bd_score = fmt['bit_depth'] / 16.0  # 位深越高越好
+            return bpp_score + bd_score
+        
+        return max(formats, key=format_score)
+    
+    def generate_encoding_pipeline(self, level: HifiLevel, 
+                                   media_type: str = 'video',
+                                   constraints: Dict[str, Any] = None) -> Dict[str, Any]:
+        """
+        生成完整的编码管道配置
+        
+        Args:
+            level: 目标Hifi级别
+            media_type: 'video' 或 'audio'
+            constraints: 约束条件（可选，用于品质预测）
+        
+        Returns:
+            {
+                'input_requirements': 输入要求,
+                'encoding_stage': 编码阶段配置,
+                'output_specifications': 输出规格,
+                'quality_assurance': 质量保障检查点
+            }
+        """
+        optimal = self.query_optimal_encoder(level, media_type, constraints)
+        
+        if 'error' in optimal:
+            return optimal
+        
+        if media_type == 'video':
+            return self._generate_video_pipeline(optimal)
+        else:
+            return self._generate_audio_pipeline(optimal)
+    
+    def _generate_video_pipeline(self, optimal: Dict) -> Dict:
+        """生成视频编码管道"""
+        codec_name = optimal['codec_name']
+        fmt = optimal['recommended_format']
+        level = HifiLevel[optimal['target_level']]
+        
+        # 根据级别和编码器类别生成参数
+        category = self.analyzer.get_encoder_real_category(codec_name)
+        
+        if category == EncoderCategory.LOSSLESS:
+            params = self._get_lossless_params(codec_name, level)
+        elif category == EncoderCategory.HIGH_FIDELITY:
+            params = self._get_high_fidelity_params(codec_name, level)
+        elif category == EncoderCategory.STANDARD:
+            params = self._get_standard_params(codec_name, level)
+        else:
+            params = self._get_low_quality_params(codec_name, level)
+        
+        return {
+            'input_requirements': {
+                'min_bit_depth': fmt['bit_depth'],
+                'recommended_pix_fmt': fmt['format'],
+                'bpp': fmt['bpp']
+            },
+            'encoding_stage': {
+                'codec': codec_name,
+                'parameters': params,
+                'quality_target': optimal['quality_prediction']
+            },
+            'output_specifications': {
+                'level': level.name,
+                'expected_quality': optimal['quality_prediction']['overall'],
+                'bottleneck': optimal['quality_prediction']['bottleneck']
+            },
+            'quality_assurance': {
+                'should_check_bpp': True,
+                'should_verify_bit_depth': True,
+                'recommended_validation': 'psnr' if level.value >= 3 else 'vmaf'
+            }
+        }
+
+    def _get_lossless_params(self, codec_name: str, level: HifiLevel) -> str:
+        """获取无损编码器参数"""
+        if 'ffv1' in codec_name:
+            return "-c:v ffv1 -level 3 -coder 1 -context 1 -g 1 -slices 24"
+        elif codec_name in ['utvideo', 'magicyuv', 'huffyuv']:
+            return f"-c:v {codec_name}"
+        elif 'prores' in codec_name:
+            if level == HifiLevel.MASTER:
+                return "-c:v prores_ks -profile:v 4444xq -bits_per_mb 8192"
+            else:
+                return "-c:v prores_ks -profile:v 4444"
+        elif 'png' in codec_name:
+            return "-c:v png -pred mixed"
+        else:
+            return f"-c:v {codec_name} -qp 0"  # 无损模式
+    
+    def _get_high_fidelity_params(self, codec_name: str, level: HifiLevel) -> str:
+        """获取高保真编码器参数"""
+        if 'dnxhd' in codec_name:
+            if level == HifiLevel.ARCHIVAL:
+                return "-c:v dnxhd -profile:v dnxhr_hqx"
+            else:
+                return "-c:v dnxhd -profile:v dnxhr_sq"
+        elif 'jpeg2000' in codec_name:
+            return "-c:v jpeg2000 -pred 1 -qfactor 1.0"
+        else:
+            return f"-c:v {codec_name} -q:v 1"
+    
+    def _get_standard_params(self, codec_name: str, level: HifiLevel) -> str:
+        """获取标准编码器参数"""
+        if 'av1' in codec_name:
+            if 'svtav1' in codec_name:
+                crf = 15 if level.value >= 4 else 18
+                return f"-c:v libsvtav1 -preset 4 -crf {crf}"
+            else:
+                return "-c:v libaom-av1 -cpu-used 4 -crf 18"
+        elif 'hevc' in codec_name:
+            return "-c:v libx265 -preset slow -crf 18 -profile:v main10"
+        elif 'h264' in codec_name:
+            crf = 16 if level.value >= 3 else 18
+            profile = "high444p" if level.value >= 3 else "high"
+            return f"-c:v libx264 -preset slow -crf {crf} -profile:v {profile}"
+        elif 'vp9' in codec_name:
+            return "-c:v libvpx-vp9 -quality good -cpu-used 2 -crf 20"
+        else:
+            return f"-c:v {codec_name} -b:v 50M"
+    
+    def _get_low_quality_params(self, codec_name: str, level: HifiLevel) -> str:
+        """获取低质量编码器参数（降级兼容）"""
+        return f"-c:v {codec_name} -b:v 10M -g 12 -flags +low_delay"
+    
+    def _generate_audio_pipeline(self, optimal: Dict) -> Dict:
+        """生成音频编码管道（简化版）"""
+        codec_name = optimal['codec_name']
+        
+        return {
+            'input_requirements': {
+                'sample_fmt': optimal.get('recommended_format', {}).get('format', 's16'),
+                'bit_depth': optimal.get('recommended_format', {}).get('bit_depth', 16)
+            },
+            'encoding_stage': {
+                'codec': codec_name,
+                'parameters': f"-c:a {codec_name} -strict experimental"
+            },
+            'output_specifications': {
+                'level': optimal['target_level']
+            },
+            'quality_assurance': {
+                'should_check_sample_rate': True,
+                'should_verify_bit_depth': True
+            }
+        }
+
+# ==============================================================================
+# 使用示例
+# ==============================================================================
+
+# 在任何操作系统都有效的写法：
+script_dir = Path(__file__).parent.resolve()  # resolve() 获取绝对路径
+codecs_path = script_dir / "codecs.json"
+formats_path = script_dir / "signal_formats.json"
+
+def example_usage():
+    """完整使用示例"""
+    
+    # 初始化系统
+    qcs = BPP_DrivenQualityControl(
+        codecs_path=codecs_path,
+        formats_path=formats_path
+    )
+    
+    # 示例1：查询工作室级最优视频编码器
+    print("=" * 60)
+    print("🎬 工作室级 (STUDIO) 视频编码方案")
+    print("=" * 60)
+    
+    constraints = {
+        'resolution': (1920, 1080),
+        'fps': 30.0,
+        'bitrate_mbps': 100,
+        'content_complexity': 1.2
+    }
+    
+    result = qcs.query_optimal_encoder(
+        level=HifiLevel.STUDIO,
+        media_type='video',
+        constraints=constraints
+    )
+    
+    print(f"推荐编码器: {result['codec_name']}")
+    print(f"推荐格式: {result['recommended_format']['format']} (BPP={result['recommended_format']['bpp']:.2f})")
+    print(f"品质预测:")
+    print(f"  - 综合品质: {result['quality_prediction']['overall']:.3f}")
+    print(f"  - 空间品质: {result['quality_prediction']['spatial']:.3f}")
+    print(f"  - 时间品质: {result['quality_prediction']['temporal']:.3f}")
+    print(f"  - 压缩品质: {result['quality_prediction']['compression']:.3f}")
+    print(f"  - 瓶颈: {result['quality_prediction']['bottleneck']}")
+    print(f"备选编码器: {[e['codec_name'] for e in result['alternative_encoders']]}")
+    
+    # 生成完整管道（传递相同的constraints）
+    pipeline = qcs.generate_encoding_pipeline(HifiLevel.STUDIO, 'video', constraints=constraints)
+    print(f"\n完整编码管道:")
+    print(f"  输入要求: {pipeline['input_requirements']}")
+    print(f"  编码参数: {pipeline['encoding_stage']['parameters']}")
+    print(f"  质量保障: {pipeline['quality_assurance']}")
+
+if __name__ == "__main__":
+    example_usage()
